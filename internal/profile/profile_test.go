@@ -352,3 +352,72 @@ func TestReferenceProfilePrecedenceAndRetention(t *testing.T) {
 		t.Fatalf("unexpected filtering or retention: %+v, %v", r.Sources, err)
 	}
 }
+
+func TestSirdalReferenceComposition(t *testing.T) {
+	root, err := filepath.Abs("../../packs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	index := catalog(t, root)
+	for _, tc := range []struct {
+		group, id, locale, status string
+	}{
+		{"starter", "sirdal-local", "nn", "deployable"},
+		{"starter", "sirdal-small-business", "nb", "deployable"},
+		{"starter", "sirdal-it-professional", "en", "deployable"},
+		{"examples", "sirdal-church", "nn", "illustrative"},
+		{"examples", "sirdal-tourism", "nn", "illustrative"},
+		{"examples", "sirdal-nonprofit", "nn", "illustrative"},
+		{"examples", "sirdal-preparedness", "nn", "illustrative"},
+	} {
+		t.Run(tc.id, func(t *testing.T) {
+			p := parse(t, readFile(t, "../../profiles/"+tc.group+"/"+tc.id+".yaml"))
+			r, err := Compose(p, index)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if r.Profile.PreferredLanguage != tc.locale || r.Profile.Status != tc.status ||
+				r.Profile.GeographicScope.Name["nn"] != "Sirdal kommune" || len(r.Profile.Name) != 3 {
+				t.Fatalf("profile localization or status: %+v", r.Profile)
+			}
+			lock := r.Lock()
+			var found bool
+			for _, release := range lock.Packs {
+				if release.ID == "sirdal" && release.Version == "0.1.1" && len(release.SHA256) == 64 {
+					found = true
+				}
+			}
+			if !found || r.Provenance().ProfileStatus != tc.status {
+				t.Fatal("missing Sirdal release checksum or profile status")
+			}
+			var bookmarks, feeds int
+			for _, entry := range r.Provenance().Sources {
+				if entry.Pack.ID == "sirdal" {
+					bookmarks++
+					if entry.Type != "manual-link" || entry.Verification.Status != "verified" ||
+						entry.Verification.EvidenceURL == "" || entry.Language == "" ||
+						entry.PackScope.Kind != "municipality" || entry.Attribution.Publisher == "" {
+						t.Fatalf("lost Sirdal provenance: %+v", entry)
+					}
+				} else if entry.Type == "rss" || entry.Type == "atom" {
+					feeds++
+				}
+			}
+			if bookmarks == 0 {
+				t.Fatal("expected at least one Sirdal bookmark")
+			}
+			var out bytes.Buffer
+			err = r.WriteOPML(&out)
+			if tc.status == "illustrative" {
+				if err == nil || out.Len() != 0 {
+					t.Fatal("illustrative profile exported subscriptions")
+				}
+			} else if err != nil || feeds == 0 || strings.Count(out.String(), `type="rss"`) != feeds {
+				t.Fatalf("OPML should include only inherited feeds: %v, %s", err, out.String())
+			}
+			if err := r.ValidateLock(bytes.NewReader(encode(t, lock))); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+}

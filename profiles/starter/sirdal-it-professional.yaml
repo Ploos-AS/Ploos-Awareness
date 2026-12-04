@@ -1,0 +1,42 @@
+schema_version: '0.1'
+id: sirdal-it-professional
+version: 0.1.0
+status: deployable
+name:
+  en: Sirdal IT Professional
+  nb: Sirdal IT-fagperson
+  nn: Sirdal IT-fagperson
+description:
+  en: Municipal information and Norwegian and international digital security sources.
+  nb: Kommuneinformasjon og norske og internasjonale kilder til digital sikkerhet.
+  nn: Kommuneinformasjon og norske og internasjonale kjelder til digital tryggleik.
+packs:
+  - id: sirdal
+    version: 0.1.1
+  - id: norway
+    version: 0.1.1
+  - id: it
+    version: 0.1.0
+preferred_language: en
+timezone: Europe/Oslo
+geographic_scope:
+  kind: municipality
+  country: 'NO'
+  name:
+    en: Sirdal municipality
+    nb: Sirdal kommune
+    nn: Sirdal kommune
+enabled_categories:
+  - sirdal/municipal-notices
+  - sirdal/business-development
+  - sirdal/traffic
+  - sirdal/preparedness
+  - norway/digital-security
+  - it/cybersecurity
+  - norway/government-announcements
+dashboard_section_order:
+  - it/cybersecurity
+  - norway/digital-security
+  - sirdal/municipal-notices
+notification_preferences:
+  enabled: false

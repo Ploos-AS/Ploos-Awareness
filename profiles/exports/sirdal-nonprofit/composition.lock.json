@@ -1,0 +1,19 @@
+{
+  "lock_version": "0.1",
+  "profile_id": "sirdal-nonprofit",
+  "profile_version": "0.1.0",
+  "profile_status": "illustrative",
+  "profile_sha256": "bd38455466ba34e2bc43bdbe0ff1351875234dae3ad6d091a060b0ad58b7a216",
+  "packs": [
+    {
+      "id": "nonprofit",
+      "version": "0.1.0",
+      "sha256": "57deeeecd659f8e991833148b4a0259fb33910787c315371a067630f0b928959"
+    },
+    {
+      "id": "sirdal",
+      "version": "0.1.1",
+      "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+    }
+  ]
+}

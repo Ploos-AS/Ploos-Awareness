@@ -1,0 +1,19 @@
+{
+  "lock_version": "0.1",
+  "profile_id": "sirdal-local",
+  "profile_version": "0.1.0",
+  "profile_status": "deployable",
+  "profile_sha256": "004eec32fe6a3d3fd8d949d6d33fc4740d9bbf155294a102fbbf6fb3d9c72b8e",
+  "packs": [
+    {
+      "id": "norway",
+      "version": "0.1.1",
+      "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+    },
+    {
+      "id": "sirdal",
+      "version": "0.1.1",
+      "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+    }
+  ]
+}

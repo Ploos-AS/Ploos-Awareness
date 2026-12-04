@@ -1,0 +1,332 @@
+{
+  "schema_version": "0.1",
+  "profile_id": "sirdal-local",
+  "profile_version": "0.1.0",
+  "profile_status": "deployable",
+  "sources": [
+    {
+      "ref": "norway/dsb-news",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Direktoratet for samfunnssikkerhet og beredskap",
+        "url": "https://www.dsb.no/"
+      },
+      "license": {
+        "identifier": "DSB RSS terms",
+        "terms_url": "https://www.dsb.no/rss/",
+        "notes": "Clearly credit Direktoratet for samfunnssikkerhet og beredskap, link visibly to dsb.no, and separate its content from other material."
+      },
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/government-updates",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Regjeringen.no",
+        "url": "https://www.regjeringen.no/no/aktuelt/rss/id2581966/"
+      },
+      "license": {
+        "identifier": "Publisher RSS subscription",
+        "terms_url": "https://www.regjeringen.no/no/om-nettstedet/hjelp/rss/id476715/",
+        "notes": "Local RSS reading with original links. No blanket republication rights; review the rights on each item and its media."
+      },
+      "retention_days": 30
+    },
+    {
+      "ref": "sirdal/agder-grants",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Agder fylkeskommune",
+        "url": "https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "sirdal/agder-updates",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Agder fylkeskommune",
+        "url": "https://agderfk.no/aktuelt/"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://agderfk.no/aktuelt/",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "sirdal/avisen-agder",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Avisen Agder",
+        "url": "https://www.avisenagder.no/sirdal/"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.avisenagder.no/sirdal/",
+        "notes": "Direct link only. Access and any subscription requirements are handled by Avisen Agder."
+      }
+    },
+    {
+      "ref": "sirdal/met-weather",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Meteorologisk institutt",
+        "url": "https://www.met.no/vaer-og-klima"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.met.no/vaer-og-klima",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "sirdal/municipal-announcements",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Sirdal kommune",
+        "url": "https://www.sirdal.kommune.no/kunngjoringer"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.sirdal.kommune.no/kunngjoringer",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "sirdal/municipal-culture",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Sirdal kommune",
+        "url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "sirdal/municipal-grants",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Sirdal kommune",
+        "url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "sirdal/municipal-news",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Sirdal kommune",
+        "url": "https://www.sirdal.kommune.no/nyhetsarkiv"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.sirdal.kommune.no/nyhetsarkiv",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "sirdal/municipal-preparedness",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Sirdal kommune",
+        "url": "https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "sirdal/nrk-sorlandet",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "NRK Sørlandet",
+        "url": "https://tv.nrk.no/serie/distriktsnyheter-soerlandet"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://info.nrk.no/kontakt/distriktskontor/",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "sirdal/road-conditions",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Statens vegvesen",
+        "url": "https://www.vegvesen.no/trafikk/hvaskjer"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.vegvesen.no/trafikk/hvaskjer",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "sirdal/sirdal-business-association",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Sirdal Næringsforening",
+        "url": "https://www.sirdalnaeringsforening.no/"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.sirdalnaeringsforening.no/",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "sirdal/sirdalmedia",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "SirdalMedia",
+        "url": "https://sirdalmedia.no/"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://sirdalmedia.no/",
+        "notes": "Direct link only. Subscriber articles remain subject to SirdalMedia access and usage terms."
+      }
+    },
+    {
+      "ref": "sirdal/sirdalsvekst",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Sirdalsvekst KF",
+        "url": "https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "sirdal/varsom",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Varsom (NVE and partners)",
+        "url": "https://www.varsom.no/"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.varsom.no/",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "sirdal/visit-sirdal",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "attribution": {
+        "publisher": "Visit Sirdal 365",
+        "url": "https://visitsirdal365.no/"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://visitsirdal365.no/",
+        "notes": "Direct link with publisher credit only. No content collection or redistribution."
+      }
+    }
+  ],
+  "packs": [
+    {
+      "id": "norway",
+      "version": "0.1.1",
+      "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033",
+      "status": "usable",
+      "license": "MIT"
+    },
+    {
+      "id": "sirdal",
+      "version": "0.1.1",
+      "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f",
+      "status": "usable",
+      "license": "MIT"
+    }
+  ]
+}

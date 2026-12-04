@@ -1,0 +1,19 @@
+{
+  "lock_version": "0.1",
+  "profile_id": "sirdal-church",
+  "profile_version": "0.1.1",
+  "profile_status": "illustrative",
+  "profile_sha256": "cdeecd4e53596c8039def7f5193dc33040c90bc4d1fb895b36658e09236e0a9e",
+  "packs": [
+    {
+      "id": "church",
+      "version": "0.1.0",
+      "sha256": "1f25d95fd16b19aea09bd045617fb1af757c09fe94bedbd56dc644e54b6a5bbb"
+    },
+    {
+      "id": "sirdal",
+      "version": "0.1.1",
+      "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+    }
+  ]
+}

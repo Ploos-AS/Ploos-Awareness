@@ -1,8 +1,9 @@
 # Dashboard configuration
 
-Set `AWARENESS_LOCALE=en` for English or `AWARENESS_LOCALE=nb` for Norwegian
-Bokmål in `.env`. The configurations live under `config/glance/en` and
-`config/glance/nb`. Set `AWARENESS_TZ` to an IANA timezone and rerun
+Set `AWARENESS_LOCALE=en` for English, `nb` for Norwegian Bokmål, or `nn`
+for Norwegian Nynorsk in `.env`. The configurations live under
+`config/glance/en`, `config/glance/nb`, and `config/glance/nn`. Set
+`AWARENESS_TZ` to an IANA timezone and rerun
 `./scripts/awareness start`. It defaults to `Europe/Oslo`. The clock labels
 the site timezone alongside the browser clock. Glance's built-in controls
 and upstream feed items keep their original language.
@@ -17,6 +18,9 @@ and upstream feed items keep their original language.
   national news, government, business, digital security and public
   information. It marks freshness as unconfirmed.
   [Norway source register](norway-pack.md)
+- **Sirdal** links to local, municipal and regional news, business and
+  funding resources, events, weather, traffic and public preparedness.
+  [Sirdal source register](sirdal-pack.md)
 - **Operational status** checks local HTTP reachability for FreshRSS,
   RSS-Bridge, and RSSHub. Use the lifecycle status command for Redis and
   container health.

@@ -1,0 +1,264 @@
+server:
+  assets-path: /app/config/assets
+
+theme:
+  custom-css-file: /assets/norway.css
+
+branding:
+  app-name: Ploos Awareness
+  logo-text: Ploos Awareness
+
+pages:
+  - name: I dag
+    slug: today
+    columns:
+      - size: small
+        widgets:
+          - type: clock
+            title: Lokal tid
+            hour-format: 24h
+            timezones:
+              - timezone: ${TZ}
+                label: Lokal tid
+          - type: calendar
+            title: Kalender
+            first-day-of-week: monday
+      - size: full
+        widgets:
+          - type: bookmarks
+            title: Start her
+            groups:
+              - links:
+                  - title: Abonnement i FreshRSS
+                    url: ${FRESHRSS_URL}
+                  - title: Siste publiseringar frå Statistisk sentralbyrå
+                    url: https://www.ssb.no
+          - type: rss
+            title: Siste offentlege oppdateringar
+            cache: 30m
+            limit: 8
+            feeds:
+              - title: Statistisk sentralbyrå (SSB)
+                url: https://www.ssb.no/rss/
+              - title: UK National Cyber Security Centre
+                url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
+  - name: Nyhende
+    slug: news
+    columns:
+      - size: full
+        widgets:
+          - type: rss
+            title: Nasjonale oppdateringar
+            cache: 30m
+            feeds:
+              - title: Statistisk sentralbyrå (SSB)
+                url: https://www.ssb.no/rss/
+  - name: Lokalt
+    slug: local
+    columns:
+      - size: full
+        widgets:
+          - type: bookmarks
+            title: Kommunale oppdateringar (Oslo som eksempel)
+            groups:
+              - links:
+                  - title: Nyhende og pressemeldingar frå Oslo kommune
+                    url: https://aktuelt.oslo.kommune.no/
+  - name: Næringsliv
+    slug: business
+    columns:
+      - size: full
+        widgets:
+          - type: rss
+            title: Arbeid og lønn
+            cache: 30m
+            feeds:
+              - title: Statistisk sentralbyrå (SSB)
+                url: https://www.ssb.no/rss/arbeid-og-lonn
+  - name: Teknologi
+    slug: technology
+    columns:
+      - size: full
+        widgets:
+          - type: rss
+            title: Nyhende og råd om digital tryggleik
+            cache: 30m
+            feeds:
+              - title: UK National Cyber Security Centre
+                url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
+  - name: Driftsstatus
+    slug: status
+    columns:
+      - size: full
+        widgets:
+          - type: monitor
+            title: Tilgjenge for interne tenester
+            cache: 1m
+            sites:
+              - title: FreshRSS
+                url: ${FRESHRSS_URL}
+                check-url: http://freshrss/
+              - title: RSS-Bridge
+                url: /status
+                check-url: http://rss-bridge/
+              - title: RSSHub
+                url: /status
+                check-url: http://rsshub:1200/
+  - name: Norge
+    slug: norway
+    head-widgets:
+      - type: html
+        source: |
+          <p>Kjeldeutdrag. Aktualitet er ikkje stadfesta. Opne kjelda for gjeldande informasjon. Følg offisielle varslingskanalar i naudssituasjonar.</p>
+    columns:
+      - size: small
+        widgets:
+          - type: bookmarks
+            title: Nasjonale nyheter
+            groups:
+              - links:
+                  - title: Nyhende frå NRK
+                    url: https://www.nrk.no/
+          - type: bookmarks
+            title: Digital tryggleik
+            groups:
+              - links:
+                  - title: Varsler fra NSM
+                    url: https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/
+          - type: bookmarks
+            title: Offentleg informasjon
+            groups:
+              - links:
+                  - title: Driftsmeldingar frå Brønnøysundregistrene
+                    url: https://www.brreg.no/driftsmeldinger/
+                  - title: Farevarsel frå Meteorologisk institutt
+                    url: https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler
+                  - title: Trafikk frå Statens vegvesen
+                    url: https://www.vegvesen.no/trafikk
+                  - title: Tilskotsordningar på Tilskudd.no
+                    url: https://tilskudd.lottstift.no/ordninger
+                  - title: Direktoratet for samfunnssikkerhet og beredskap (DSB)
+                    url: https://www.dsb.no/
+      - size: full
+        widgets:
+          - type: rss
+            title: Kunngjeringar frå regjeringa
+            css-class: norway-feed
+            style: vertical-list
+            preserve-order: true
+            cache: 30m
+            limit: 6
+            feeds:
+              - title: Regjeringen.no
+                url: https://www.regjeringen.no/no/rss/Rss/2581966/
+          - type: rss
+            title: Næringsliv og økonomi · SSBs publiseringskalender
+            css-class: norway-feed
+            style: vertical-list
+            preserve-order: true
+            cache: 60m
+            limit: 6
+            feeds:
+              - title: Statistics Norway
+                url: https://www.ssb.no/rss/statkal
+          - type: rss
+            title: Nasjonal statistikk · SSB
+            css-class: norway-feed
+            style: vertical-list
+            preserve-order: true
+            cache: 30m
+            limit: 6
+            feeds:
+              - title: Statistics Norway
+                url: https://www.ssb.no/rss/
+          - type: rss
+            title: Beredskapsnyhende · DSB
+            css-class: norway-feed
+            style: vertical-list
+            preserve-order: true
+            cache: 60m
+            limit: 6
+            feeds:
+              - title: Direktoratet for samfunnssikkerhet og beredskap
+                url: https://www.dsb.no/rss/rss-dsb---aktuelt/
+          - type: rss
+            title: Høyringar · DSB
+            css-class: norway-feed
+            style: vertical-list
+            preserve-order: true
+            cache: 120m
+            limit: 6
+            feeds:
+              - title: Direktoratet for samfunnssikkerhet og beredskap
+                url: https://www.dsb.no/rss/rss-dsb---horinger/
+  - name: Sirdal
+    slug: sirdal
+    head-widgets:
+      - type: html
+        source: <p>Opne kjelda for gjeldande informasjon. Vel stad i den aktuelle
+          tenesta.</p><p>Tonstad · Tjørhom · Sinnes · Suleskard · Øvre Sirdal</p>
+    columns:
+      - size: full
+        widgets:
+          - type: bookmarks
+            title: Lokale nyhende
+            groups:
+              - links:
+                  - title: Nyhende frå Sirdal kommune
+                    url: https://www.sirdal.kommune.no/nyhetsarkiv
+                  - title: SirdalMedia · lokale nyhende
+                    url: https://sirdalmedia.no/
+                  - title: Avisen Agder · lokale nyhende
+                    url: https://www.avisenagder.no/sirdal/
+          - type: bookmarks
+            title: Kommunale kunngjeringar
+            groups:
+              - links:
+                  - title: Planar og kunngjeringar
+                    url: https://www.sirdal.kommune.no/kunngjoringer
+          - type: bookmarks
+            title: Regionale nyhende
+            groups:
+              - links:
+                  - title: Nytt frå Agder fylkeskommune
+                    url: https://agderfk.no/aktuelt/
+                  - title: Distriktsnyhende frå NRK Sørlandet
+                    url: https://tv.nrk.no/serie/distriktsnyheter-soerlandet
+          - type: bookmarks
+            title: Næringsmoglegheiter
+            groups:
+              - links:
+                  - title: Næringsstøtte frå Sirdalsvekst
+                    url: https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst
+                  - title: Sirdal Næringsforening
+                    url: https://www.sirdalnaeringsforening.no/
+                  - title: Tilskotsordningar i Sirdal
+                    url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger
+                  - title: Tilskot frå Agder fylkeskommune
+                    url: https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/
+      - size: small
+        widgets:
+          - type: bookmarks
+            title: Arrangement
+            groups:
+              - links:
+                  - title: Kino og kulturarrangement
+                    url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus
+                  - title: Visit Sirdal 365
+                    url: https://visitsirdal365.no/
+          - type: bookmarks
+            title: Vêr og trafikk
+            groups:
+              - links:
+                  - title: Vêrinformasjon frå Meteorologisk institutt
+                    url: https://www.met.no/vaer-og-klima
+                  - title: Trafikkart frå Statens vegvesen
+                    url: https://www.vegvesen.no/trafikk/hvaskjer
+          - type: bookmarks
+            title: Offentleg beredskap
+            groups:
+              - links:
+                  - title: Beredskap i Sirdal kommune
+                    url: https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap
+                  - title: Naturfarevarsel frå Varsom
+                    url: https://www.varsom.no/

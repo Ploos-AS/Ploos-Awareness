@@ -1,0 +1,48 @@
+schema_version: '0.1'
+id: sirdal-small-business
+version: 0.1.0
+status: deployable
+name:
+  en: Sirdal Small Business
+  nb: Sirdal småbedrift
+  nn: Sirdal småverksemd
+description:
+  en: Business funding, municipal plans and national releases for local employers.
+  nb: Næringsstøtte, kommunale planer og nasjonal statistikk for lokale arbeidsgivere.
+  nn: Næringsstøtte, kommunale planar og nasjonal statistikk for lokale arbeidsgjevarar.
+packs:
+  - id: sirdal
+    version: 0.1.1
+  - id: norway
+    version: 0.1.1
+  - id: business
+    version: 0.1.0
+preferred_language: nb
+timezone: Europe/Oslo
+geographic_scope:
+  kind: municipality
+  country: 'NO'
+  name:
+    en: Sirdal municipality
+    nb: Sirdal kommune
+    nn: Sirdal kommune
+enabled_categories:
+  - sirdal/local-news
+  - sirdal/municipal-notices
+  - sirdal/regional-news
+  - sirdal/business-development
+  - sirdal/weather
+  - sirdal/traffic
+  - sirdal/preparedness
+  - sirdal/events
+  - sirdal/tourism
+  - sirdal/funding
+  - norway/business-economy
+  - norway/government-announcements
+  - business/labour-and-wages
+dashboard_section_order:
+  - sirdal/business-development
+  - sirdal/municipal-notices
+  - business/labour-and-wages
+notification_preferences:
+  enabled: false

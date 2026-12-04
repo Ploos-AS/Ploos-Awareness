@@ -1,0 +1,28 @@
+schema_version: '0.1'
+id: sirdal-nonprofit
+version: 0.1.0
+status: illustrative
+name:
+  en: Sirdal Nonprofit
+  nb: Sirdal frivillighet
+  nn: Sirdal frivillig verksemd
+description:
+  en: Example for volunteer organizations and local funding.
+  nb: Eksempel for frivillige organisasjoner og lokal finansiering.
+  nn: Døme for frivillige organisasjonar og lokal finansiering.
+packs:
+  - id: sirdal
+    version: 0.1.1
+  - id: nonprofit
+    version: 0.1.0
+preferred_language: nn
+timezone: Europe/Oslo
+geographic_scope:
+  kind: municipality
+  country: 'NO'
+  name:
+    en: Sirdal municipality
+    nb: Sirdal kommune
+    nn: Sirdal kommune
+notification_preferences:
+  enabled: false

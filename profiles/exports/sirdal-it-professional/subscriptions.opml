@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Ploos Awareness subscriptions</title>
+  </head>
+  <body>
+    <outline text="IT">
+      <outline text="UK National Cyber Security Centre" type="rss" xmlUrl="https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml" htmlUrl="https://www.ncsc.gov.uk/information/rss-feeds"></outline>
+    </outline>
+    <outline text="Norway">
+      <outline text="Regjeringen.no updates" type="rss" xmlUrl="https://www.regjeringen.no/no/rss/Rss/2581966/" htmlUrl="https://www.regjeringen.no/no/aktuelt/rss/id2581966/"></outline>
+    </outline>
+  </body>
+</opml>

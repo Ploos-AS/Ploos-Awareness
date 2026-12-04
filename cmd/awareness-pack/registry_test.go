@@ -26,8 +26,8 @@ func TestRegistryCommands(t *testing.T) {
 		{"versions", []string{"it"}, []string{`"0.1.0"`}},
 		{"search", []string{"NÆRINGSLIV"}, []string{`"id": "business"`}},
 		{"resolve", []string{"norway"}, []string{`"id": "norway"`}},
-		{"validate", nil, []string{"Validated 10 pack(s), 11 version(s)."}},
-		{"export", nil, []string{`"registry_version": "0.1"`, `"source_count": 14`}},
+		{"validate", nil, []string{"Validated 10 pack(s), 12 version(s)."}},
+		{"export", nil, []string{`"registry_version": "0.1"`, `"source_count": 30`}},
 	}
 	for i, tc := range cases {
 		t.Run(fmt.Sprintf("%s-%d", tc.command, i), func(t *testing.T) {

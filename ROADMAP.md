@@ -10,7 +10,8 @@
 - Run the first reference stack with Glance, FreshRSS, private feed generators,
   and a separate Caddy ingress configuration.
 - Validate Ploos Edge installation against its module contract.
-- Pilot additional municipal sources for Local. Exercise backup, restore,
+- Apply the Sirdal source verification and authoring pattern to other
+  Norwegian municipality packs. Exercise backup, restore,
   retention, and degraded-source behavior during network outages.
 
 ## Pack specification and distribution

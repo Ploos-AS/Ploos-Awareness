@@ -1,0 +1,843 @@
+{
+  "schema_version": "0.1",
+  "profile_id": "sirdal-tourism",
+  "profile_version": "0.1.1",
+  "profile_status": "illustrative",
+  "sources": [
+    {
+      "ref": "sirdal/agder-grants",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "agder-grants",
+        "name": {
+          "en": "Agder county grants",
+          "nb": "Tilskudd fra Agder fylkeskommune",
+          "nn": "Tilskot frå Agder fylkeskommune"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/",
+        "category": "funding",
+        "attribution": {
+          "publisher": "Agder fylkeskommune",
+          "url": "https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/agder-updates",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "agder-updates",
+        "name": {
+          "en": "Agder county updates",
+          "nb": "Nytt fra Agder fylkeskommune",
+          "nn": "Nytt frå Agder fylkeskommune"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://agderfk.no/aktuelt/",
+        "category": "regional-news",
+        "attribution": {
+          "publisher": "Agder fylkeskommune",
+          "url": "https://agderfk.no/aktuelt/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://agderfk.no/aktuelt/",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://agderfk.no/aktuelt/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://agderfk.no/aktuelt/",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/avisen-agder",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "avisen-agder",
+        "name": {
+          "en": "Avisen Agder · local coverage",
+          "nb": "Avisen Agder · lokale nyheter",
+          "nn": "Avisen Agder · lokale nyhende"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.avisenagder.no/sirdal/",
+        "category": "local-news",
+        "attribution": {
+          "publisher": "Avisen Agder",
+          "url": "https://www.avisenagder.no/sirdal/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.avisenagder.no/sirdal/",
+          "notes": "Direct link only. Access and any subscription requirements are handled by Avisen Agder."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.avisenagder.no/sirdal/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.avisenagder.no/sirdal/",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/met-weather",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "met-weather",
+        "name": {
+          "en": "MET weather information",
+          "nb": "Værinformasjon fra Meteorologisk institutt",
+          "nn": "Vêrinformasjon frå Meteorologisk institutt"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.met.no/vaer-og-klima",
+        "category": "weather",
+        "attribution": {
+          "publisher": "Meteorologisk institutt",
+          "url": "https://www.met.no/vaer-og-klima"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.met.no/vaer-og-klima",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.met.no/vaer-og-klima",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.met.no/vaer-og-klima",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/municipal-announcements",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "municipal-announcements",
+        "name": {
+          "en": "Sirdal plans and notices",
+          "nb": "Planer og kunngjøringer",
+          "nn": "Planar og kunngjeringar"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.sirdal.kommune.no/kunngjoringer",
+        "category": "municipal-notices",
+        "attribution": {
+          "publisher": "Sirdal kommune",
+          "url": "https://www.sirdal.kommune.no/kunngjoringer"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.sirdal.kommune.no/kunngjoringer",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.sirdal.kommune.no/kunngjoringer",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.sirdal.kommune.no/kunngjoringer",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/municipal-culture",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "municipal-culture",
+        "name": {
+          "en": "Cinema and cultural events",
+          "nb": "Kino og kulturarrangementer",
+          "nn": "Kino og kulturarrangement"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus",
+        "category": "events",
+        "attribution": {
+          "publisher": "Sirdal kommune",
+          "url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/municipal-grants",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "municipal-grants",
+        "name": {
+          "en": "Sirdal grants and funding",
+          "nb": "Tilskuddsordninger i Sirdal",
+          "nn": "Tilskotsordningar i Sirdal"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger",
+        "category": "funding",
+        "attribution": {
+          "publisher": "Sirdal kommune",
+          "url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/municipal-news",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "municipal-news",
+        "name": {
+          "en": "Sirdal municipal news",
+          "nb": "Nyheter fra Sirdal kommune",
+          "nn": "Nyhende frå Sirdal kommune"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.sirdal.kommune.no/nyhetsarkiv",
+        "category": "local-news",
+        "attribution": {
+          "publisher": "Sirdal kommune",
+          "url": "https://www.sirdal.kommune.no/nyhetsarkiv"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.sirdal.kommune.no/nyhetsarkiv",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.sirdal.kommune.no/nyhetsarkiv",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.sirdal.kommune.no/nyhetsarkiv",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/municipal-preparedness",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "municipal-preparedness",
+        "name": {
+          "en": "Sirdal emergency preparedness",
+          "nb": "Beredskap i Sirdal kommune",
+          "nn": "Beredskap i Sirdal kommune"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap",
+        "category": "preparedness",
+        "attribution": {
+          "publisher": "Sirdal kommune",
+          "url": "https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/nrk-sorlandet",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "nrk-sorlandet",
+        "name": {
+          "en": "NRK Sørlandet regional news",
+          "nb": "Distriktsnyheter fra NRK Sørlandet",
+          "nn": "Distriktsnyhende frå NRK Sørlandet"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://tv.nrk.no/serie/distriktsnyheter-soerlandet",
+        "category": "regional-news",
+        "attribution": {
+          "publisher": "NRK Sørlandet",
+          "url": "https://tv.nrk.no/serie/distriktsnyheter-soerlandet"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://info.nrk.no/kontakt/distriktskontor/",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://tv.nrk.no/serie/distriktsnyheter-soerlandet",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://tv.nrk.no/serie/distriktsnyheter-soerlandet",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/road-conditions",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "road-conditions",
+        "name": {
+          "en": "Statens vegvesen traffic map",
+          "nb": "Trafikkart fra Statens vegvesen",
+          "nn": "Trafikkart frå Statens vegvesen"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.vegvesen.no/trafikk/hvaskjer",
+        "category": "traffic",
+        "attribution": {
+          "publisher": "Statens vegvesen",
+          "url": "https://www.vegvesen.no/trafikk/hvaskjer"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.vegvesen.no/trafikk/hvaskjer",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.vegvesen.no/trafikk/hvaskjer",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.vegvesen.no/trafikk/hvaskjer",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/sirdal-business-association",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "sirdal-business-association",
+        "name": {
+          "en": "Sirdal business association",
+          "nb": "Sirdal Næringsforening",
+          "nn": "Sirdal Næringsforening"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.sirdalnaeringsforening.no/",
+        "category": "business-development",
+        "attribution": {
+          "publisher": "Sirdal Næringsforening",
+          "url": "https://www.sirdalnaeringsforening.no/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.sirdalnaeringsforening.no/",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.sirdalnaeringsforening.no/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.sirdalnaeringsforening.no/",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/sirdalmedia",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "sirdalmedia",
+        "name": {
+          "en": "SirdalMedia · local coverage",
+          "nb": "SirdalMedia · lokale nyheter",
+          "nn": "SirdalMedia · lokale nyhende"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://sirdalmedia.no/",
+        "category": "local-news",
+        "attribution": {
+          "publisher": "SirdalMedia",
+          "url": "https://sirdalmedia.no/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://sirdalmedia.no/",
+          "notes": "Direct link only. Subscriber articles remain subject to SirdalMedia access and usage terms."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://sirdalmedia.no/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://sirdalmedia.no/",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/sirdalsvekst",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "sirdalsvekst",
+        "name": {
+          "en": "Sirdalsvekst business support",
+          "nb": "Næringsstøtte fra Sirdalsvekst",
+          "nn": "Næringsstøtte frå Sirdalsvekst"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst",
+        "category": "business-development",
+        "attribution": {
+          "publisher": "Sirdalsvekst KF",
+          "url": "https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/varsom",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "varsom",
+        "name": {
+          "en": "Varsom natural hazard warnings",
+          "nb": "Naturfarevarsler fra Varsom",
+          "nn": "Naturfarevarsel frå Varsom"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.varsom.no/",
+        "category": "preparedness",
+        "attribution": {
+          "publisher": "Varsom (NVE and partners)",
+          "url": "https://www.varsom.no/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.varsom.no/",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.varsom.no/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.varsom.no/",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/visit-sirdal",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "visit-sirdal",
+        "name": {
+          "en": "Visit Sirdal 365",
+          "nb": "Visit Sirdal 365",
+          "nn": "Visit Sirdal 365"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://visitsirdal365.no/",
+        "localized_urls": {
+          "en": "https://visitsirdal365.no/en/"
+        },
+        "category": "tourism",
+        "attribution": {
+          "publisher": "Visit Sirdal 365",
+          "url": "https://visitsirdal365.no/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://visitsirdal365.no/",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://visitsirdal365.no/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://visitsirdal365.no/",
+      "priority": "normal"
+    }
+  ]
+}

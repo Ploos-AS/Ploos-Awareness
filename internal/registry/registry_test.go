@@ -210,21 +210,22 @@ func TestReferenceCatalog(t *testing.T) {
 	}
 	r := load(t, dir)
 	stats := r.Statistics()
-	if stats.PackCount != 10 || stats.VersionCount != 11 || stats.SourceCount != 14 || stats.VerifiedSources != 14 ||
-		stats.UnverifiedSources != 0 || len(stats.GeographicCoverage) != 3 {
+	if stats.PackCount != 10 || stats.VersionCount != 12 || stats.SourceCount != 30 || stats.VerifiedSources != 30 ||
+		stats.UnverifiedSources != 0 || len(stats.GeographicCoverage) != 4 {
 		t.Fatalf("unexpected built-in catalogue statistics: %+v", stats)
 	}
 	for _, filter := range []struct {
 		filter Filter
 		want   []string
 	}{
-		{Filter{Status: "usable", Verification: "verified"}, []string{"business", "it", "norway", "norway"}},
-		{Filter{Category: "geographic", Language: "nb", Country: "no"}, []string{"norway", "norway", "sirdal"}},
+		{Filter{Status: "usable", Verification: "verified"}, []string{"business", "it", "norway", "norway", "sirdal"}},
+		{Filter{Category: "geographic", Language: "nb", Country: "no"}, []string{"norway", "norway", "sirdal", "sirdal"}},
 		{Filter{Scope: "municipality", ScopeName: "SIRDAL KOMMUNE", Status: "illustrative"}, []string{"sirdal"}},
 		{Filter{Text: "NÆRINGSLIV", Language: "en", Status: "usable"}, []string{"business"}},
 		{Filter{Text: "farming"}, []string{"agriculture"}},
 		{Filter{Text: "grant opportunities"}, []string{"nonprofit"}},
 		{Filter{Verification: "unverified"}, []string{}},
+		{Filter{Text: "4228", Language: "nn", Status: "usable"}, []string{"sirdal"}},
 		{Filter{Verification: "none"}, []string{"agriculture", "church", "construction", "nonprofit", "preparedness", "sirdal", "tourism"}},
 	} {
 		found := make([]string, 0)
