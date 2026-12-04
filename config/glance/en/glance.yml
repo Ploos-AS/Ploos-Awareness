@@ -1,3 +1,9 @@
+server:
+  assets-path: /app/config/assets
+
+theme:
+  custom-css-file: /assets/norway.css
+
 branding:
   app-name: Ploos Awareness
   logo-text: Ploos Awareness
@@ -98,3 +104,90 @@ pages:
               - title: RSSHub
                 url: /status
                 check-url: http://rsshub:1200/
+  - name: Norway
+    slug: norway
+    head-widgets:
+      - type: html
+        source: |
+          <p>Publisher excerpts. Freshness is unconfirmed. Open the publisher for current information. Follow official emergency notification channels.</p>
+    columns:
+      - size: small
+        widgets:
+          - type: bookmarks
+            title: National news
+            groups:
+              - links:
+                  - title: NRK national news
+                    url: https://www.nrk.no/
+          - type: bookmarks
+            title: Digital security
+            groups:
+              - links:
+                  - title: NSM advisories
+                    url: https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/
+          - type: bookmarks
+            title: Public information
+            groups:
+              - links:
+                  - title: Brønnøysund Register Centre service status
+                    url: https://www.brreg.no/driftsmeldinger/
+                  - title: MET weather warning information
+                    url: https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler
+                  - title: Statens vegvesen traffic service
+                    url: https://www.vegvesen.no/trafikk
+                  - title: Tilskudd.no grants
+                    url: https://tilskudd.lottstift.no/ordninger
+                  - title: Direktoratet for samfunnssikkerhet og beredskap (DSB)
+                    url: https://www.dsb.no/
+      - size: full
+        widgets:
+          - type: rss
+            title: Government announcements
+            css-class: norway-feed
+            style: vertical-list
+            preserve-order: true
+            cache: 30m
+            limit: 6
+            feeds:
+              - title: Regjeringen.no
+                url: https://www.regjeringen.no/no/rss/Rss/2581966/
+          - type: rss
+            title: Business and economy · SSB release calendar
+            css-class: norway-feed
+            style: vertical-list
+            preserve-order: true
+            cache: 60m
+            limit: 6
+            feeds:
+              - title: Statistics Norway
+                url: https://www.ssb.no/en/rss/statkal
+          - type: rss
+            title: National statistics · SSB
+            css-class: norway-feed
+            style: vertical-list
+            preserve-order: true
+            cache: 30m
+            limit: 6
+            feeds:
+              - title: Statistics Norway
+                url: https://www.ssb.no/en/rss/
+          - type: rss
+            title: Preparedness news · DSB
+            css-class: norway-feed
+            style: vertical-list
+            preserve-order: true
+            cache: 60m
+            limit: 6
+            feeds:
+              - title: Direktoratet for samfunnssikkerhet og beredskap
+                url: https://www.dsb.no/rss/rss-dsb---aktuelt/
+          - type: rss
+            title: Regulatory consultations · DSB
+            css-class: norway-feed
+            style: vertical-list
+            preserve-order: true
+            cache: 120m
+            limit: 6
+            feeds:
+              - title: Direktoratet for samfunnssikkerhet og beredskap
+                url: https://www.dsb.no/rss/rss-dsb---horinger/

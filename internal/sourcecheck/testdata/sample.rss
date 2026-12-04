@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Lokale testnyheter</title>
+    <link>https://publisher.example/</link>
+    <description>Syntetisk teststrøm</description>
+    <item><title>Example headline</title><link>https://publisher.example/one</link></item>
+    <item><title>Second headline</title><link>https://publisher.example/two</link></item>
+  </channel>
+</rss>

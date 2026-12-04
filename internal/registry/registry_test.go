@@ -210,7 +210,7 @@ func TestReferenceCatalog(t *testing.T) {
 	}
 	r := load(t, dir)
 	stats := r.Statistics()
-	if stats.PackCount != 10 || stats.SourceCount != 3 || stats.VerifiedSources != 3 ||
+	if stats.PackCount != 10 || stats.VersionCount != 11 || stats.SourceCount != 14 || stats.VerifiedSources != 14 ||
 		stats.UnverifiedSources != 0 || len(stats.GeographicCoverage) != 3 {
 		t.Fatalf("unexpected built-in catalogue statistics: %+v", stats)
 	}
@@ -218,8 +218,8 @@ func TestReferenceCatalog(t *testing.T) {
 		filter Filter
 		want   []string
 	}{
-		{Filter{Status: "usable", Verification: "verified"}, []string{"business", "it", "norway"}},
-		{Filter{Category: "geographic", Language: "nb", Country: "no"}, []string{"norway", "sirdal"}},
+		{Filter{Status: "usable", Verification: "verified"}, []string{"business", "it", "norway", "norway"}},
+		{Filter{Category: "geographic", Language: "nb", Country: "no"}, []string{"norway", "norway", "sirdal"}},
 		{Filter{Scope: "municipality", ScopeName: "SIRDAL KOMMUNE", Status: "illustrative"}, []string{"sirdal"}},
 		{Filter{Text: "NÆRINGSLIV", Language: "en", Status: "usable"}, []string{"business"}},
 		{Filter{Text: "farming"}, []string{"agriculture"}},

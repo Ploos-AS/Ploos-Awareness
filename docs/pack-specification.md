@@ -58,7 +58,9 @@ rules, and sources.
 - Use `manual-link` for a link that operators open themselves.
 
 The `url` is the default endpoint. Optional `localized_urls` maps declared
-languages to publisher variants of the same source. Polled sources declare
+languages to publisher variants of the same source. Optional `language`
+identifies the default endpoint's content language, independently of pack
+translations. Polled sources declare
 `refresh_minutes` from 5 to 10,080, `stale_after_minutes` from 5 to
 43,200, and `retention_days` from 1 to 365. Set freshness at or beyond
 the refresh interval and retention at or beyond the freshness threshold.

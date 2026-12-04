@@ -1,0 +1,64 @@
+schema_version: '0.1'
+status: usable
+id: norway
+version: 0.1.0
+name:
+  en: Norway
+  nb: Norge
+description:
+  en: Recent national releases from Statistics Norway.
+  nb: Siste nasjonale publiseringer fra Statistisk sentralbyrå.
+publisher:
+  name: Ploos AS
+license: MIT
+category: geographic
+languages:
+  - en
+  - nb
+geographic_scope:
+  kind: country
+  country: 'NO'
+dependencies: []
+information_categories:
+  - id: national-statistics
+    name:
+      en: National statistics
+      nb: Nasjonal statistikk
+sources:
+  - id: ssb-national-releases
+    name:
+      en: Statistics Norway — national releases
+      nb: SSB – nasjonale publiseringer
+    type: rss
+    url: https://www.ssb.no/rss/
+    localized_urls:
+      en: https://www.ssb.no/en/rss/
+    category: national-statistics
+    attribution:
+      publisher: Statistics Norway
+      url: https://www.ssb.no/diverse/rss
+    license:
+      identifier: CC-BY-4.0
+      terms_url: https://www.ssb.no/en/diverse/lisens
+      notes: Credit the publisher, link the license, and indicate material changes. Check
+        third-party rights.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.ssb.no/en/diverse/rss
+      reviewed_on: '2026-12-04'
+    priority: normal
+    refresh_minutes: 30
+    stale_after_minutes: 120
+    retention_days: 30
+priority: normal
+tags:
+  - statistics
+dashboard_sections:
+  - id: national-statistics
+    name:
+      en: National statistics
+      nb: Nasjonal statistikk
+    categories:
+      - national-statistics
+notification_rules: []

@@ -8,6 +8,9 @@ feed. No publisher articles are bundled here.
 
 ## Norway
 
+The [Norway Pack source register](../docs/norway-pack.md) documents the
+expanded release, excluded candidates, and review procedure.
+
 **Statistics Norway (SSB)** publishes recent statistical releases. Subscribe
 to `https://www.ssb.no/rss/` in Norwegian or `https://www.ssb.no/en/rss/`
 in English. Use this feed for an overview of national releases. SSB notes

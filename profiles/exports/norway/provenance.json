@@ -1,0 +1,376 @@
+{
+  "schema_version": "0.1",
+  "profile_id": "norway",
+  "profile_version": "0.1.1",
+  "profile_status": "deployable",
+  "sources": [
+    {
+      "ref": "business/ssb-labour-and-wages",
+      "pack": {
+        "id": "business",
+        "version": "0.1.0",
+        "sha256": "b6ecb2b7897438c3362a6a4012fe714b3740ddac78e1d431657c50e0643b45b2"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "rss",
+      "url": "https://www.ssb.no/rss/arbeid-og-lonn",
+      "localized_urls": {
+        "en": "https://www.ssb.no/en/rss/arbeid-og-lonn"
+      },
+      "effective_url": "https://www.ssb.no/rss/arbeid-og-lonn",
+      "attribution": {
+        "publisher": "Statistics Norway",
+        "url": "https://www.ssb.no/arbeid-og-lonn"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.ssb.no/en/diverse/rss",
+        "reviewed_on": "2026-12-04"
+      }
+    },
+    {
+      "ref": "norway/brreg-status-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://www.brreg.no/driftsmeldinger/",
+      "effective_url": "https://www.brreg.no/driftsmeldinger/",
+      "attribution": {
+        "publisher": "Brønnøysundregistrene",
+        "url": "https://www.brreg.no/driftsmeldinger/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.brreg.no/driftsmeldinger/",
+        "reviewed_on": "2026-12-04"
+      }
+    },
+    {
+      "ref": "norway/dsb-consultations",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "rss",
+      "language": "nb",
+      "url": "https://www.dsb.no/rss/rss-dsb---horinger/",
+      "effective_url": "https://www.dsb.no/rss/rss-dsb---horinger/",
+      "attribution": {
+        "publisher": "Direktoratet for samfunnssikkerhet og beredskap",
+        "url": "https://www.dsb.no/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.dsb.no/rss/",
+        "reviewed_on": "2026-12-04"
+      }
+    },
+    {
+      "ref": "norway/dsb-news",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "rss",
+      "language": "nb",
+      "url": "https://www.dsb.no/rss/rss-dsb---aktuelt/",
+      "effective_url": "https://www.dsb.no/rss/rss-dsb---aktuelt/",
+      "attribution": {
+        "publisher": "Direktoratet for samfunnssikkerhet og beredskap",
+        "url": "https://www.dsb.no/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.dsb.no/rss/",
+        "reviewed_on": "2026-12-04"
+      }
+    },
+    {
+      "ref": "norway/government-updates",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "rss",
+      "language": "no",
+      "url": "https://www.regjeringen.no/no/rss/Rss/2581966/",
+      "effective_url": "https://www.regjeringen.no/no/rss/Rss/2581966/",
+      "attribution": {
+        "publisher": "Regjeringen.no",
+        "url": "https://www.regjeringen.no/no/aktuelt/rss/id2581966/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.regjeringen.no/no/aktuelt/rss/id2581966/",
+        "reviewed_on": "2026-12-04"
+      }
+    },
+    {
+      "ref": "norway/met-weather-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler",
+      "effective_url": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler",
+      "attribution": {
+        "publisher": "Meteorologisk institutt",
+        "url": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler/deling-av-farevarsel",
+        "reviewed_on": "2026-12-04"
+      }
+    },
+    {
+      "ref": "norway/nrk-news-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "no",
+      "url": "https://www.nrk.no/",
+      "effective_url": "https://www.nrk.no/",
+      "attribution": {
+        "publisher": "NRK",
+        "url": "https://www.nrk.no/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://info.nrk.no/nyheter/",
+        "reviewed_on": "2026-12-04"
+      }
+    },
+    {
+      "ref": "norway/nsm-advisories-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/",
+      "effective_url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/",
+      "attribution": {
+        "publisher": "Nasjonal sikkerhetsmyndighet",
+        "url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://nsm.no/hold-deg-oppdatert/",
+        "reviewed_on": "2026-12-04"
+      }
+    },
+    {
+      "ref": "norway/ssb-national-releases",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "rss",
+      "language": "nb",
+      "url": "https://www.ssb.no/rss/",
+      "localized_urls": {
+        "en": "https://www.ssb.no/en/rss/"
+      },
+      "effective_url": "https://www.ssb.no/rss/",
+      "attribution": {
+        "publisher": "Statistics Norway",
+        "url": "https://www.ssb.no/diverse/rss"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.ssb.no/en/diverse/rss",
+        "reviewed_on": "2026-12-04"
+      }
+    },
+    {
+      "ref": "norway/ssb-release-calendar",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "rss",
+      "language": "nb",
+      "url": "https://www.ssb.no/rss/statkal",
+      "localized_urls": {
+        "en": "https://www.ssb.no/en/rss/statkal"
+      },
+      "effective_url": "https://www.ssb.no/rss/statkal",
+      "attribution": {
+        "publisher": "Statistics Norway",
+        "url": "https://www.ssb.no/diverse/rss"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.ssb.no/diverse/rss",
+        "reviewed_on": "2026-12-04"
+      }
+    },
+    {
+      "ref": "norway/tilskudd-grants-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nn",
+      "url": "https://tilskudd.lottstift.no/ordninger",
+      "effective_url": "https://tilskudd.lottstift.no/ordninger",
+      "attribution": {
+        "publisher": "Lotteri- og stiftelsestilsynet",
+        "url": "https://tilskudd.lottstift.no/ordninger"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://tilskudd.lottstift.no/om-tilskudd-no",
+        "reviewed_on": "2026-12-04"
+      }
+    },
+    {
+      "ref": "norway/vegvesen-traffic-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://www.vegvesen.no/trafikk",
+      "effective_url": "https://www.vegvesen.no/trafikk",
+      "attribution": {
+        "publisher": "Statens vegvesen",
+        "url": "https://www.vegvesen.no/trafikk"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2021/08/slar-sammen-veimeldingstjenester-pa-vegvesen.no",
+        "reviewed_on": "2026-12-04"
+      }
+    }
+  ]
+}

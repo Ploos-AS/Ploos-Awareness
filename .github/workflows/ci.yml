@@ -101,8 +101,8 @@ jobs:
           with open(sys.argv[1], encoding="utf-8") as index:
               catalog = json.load(index)
           stats = catalog["statistics"]
-          assert (stats["pack_count"], stats["version_count"]) == (10, 10)
-          assert (stats["source_count"], stats["verified_sources"], stats["unverified_sources"]) == (3, 3, 0)
+          assert (stats["pack_count"], stats["version_count"]) == (10, 11)
+          assert (stats["source_count"], stats["verified_sources"], stats["unverified_sources"]) == (14, 14, 0)
           assert sum(item["status"] == "illustrative" for item in catalog["releases"]) == 7
           PY
       - name: Validate profiles, deterministic exports and lockfiles
@@ -124,8 +124,15 @@ jobs:
             exit 1
           fi
           test ! -s "$RUNNER_TEMP/illustrative.opml"
+      - name: Check reproducible Norway profile artifacts
+        shell: bash
+        run: |
+          scripts/generate-norway-exports "$RUNNER_TEMP/awareness-pack" "$RUNNER_TEMP/norway-exports"
+          cmp packs/starter.opml "$RUNNER_TEMP/norway-exports/starter.opml"
+          rm "$RUNNER_TEMP/norway-exports/starter.opml"
+          diff -ru profiles/exports "$RUNNER_TEMP/norway-exports"
       - name: ShellCheck
-        run: shellcheck scripts/awareness
+        run: shellcheck scripts/awareness scripts/generate-norway-exports
       - name: Scan for secrets
         run: |
           docker run --rm --network none -v "$PWD:/workspace:ro" \
@@ -142,9 +149,11 @@ jobs:
         shell: bash
         run: |
           scripts/awareness start
-          for page in today news local business technology status; do
+          for page in today news local business technology status norway; do
             curl --max-time 30 --fail --silent --show-error "http://localhost:8080/$page" >/dev/null
           done
+          curl --max-time 30 --fail --silent --show-error "http://localhost:8080/assets/norway.css" > "$RUNNER_TEMP/norway.css"
+          grep -Fq '.norway-feed .list-horizontal-text' "$RUNNER_TEMP/norway.css"
           curl --max-time 30 --fail --silent --show-error --location "http://localhost:8081/" >/dev/null
           AWARENESS_LOCALE=nb AWARENESS_TZ=America/New_York scripts/awareness start
           curl --max-time 30 --fail --silent --show-error "http://localhost:8080/today" > "$RUNNER_TEMP/today.html"

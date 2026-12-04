@@ -1,6 +1,6 @@
 schema_version: '0.1'
 id: small-business
-version: 0.1.0
+version: 0.1.1
 status: deployable
 name:
   en: Small Business
@@ -14,7 +14,7 @@ packs:
   - id: it
     version: 0.1.0
   - id: norway
-    version: 0.1.0
+    version: 0.1.1
 preferred_language: nb
 timezone: Europe/Oslo
 geographic_scope:
@@ -27,5 +27,7 @@ refresh_interval_overrides:
 dashboard_section_order:
   - business/labour-and-wages
   - it/cybersecurity
+  - norway/business-economy
+  - norway/government-announcements
 retention_preferences:
   max_days: 14

@@ -349,3 +349,9 @@ func Compose(packs []Pack) error {
 	}
 	return checkSourceDuplicates(sortedPacks(packs))
 }
+
+// ValidatePublicURL applies the credential-free publisher URL policy.
+func ValidatePublicURL(value string) error {
+	_, err := normalizedURL(value, "")
+	return err
+}

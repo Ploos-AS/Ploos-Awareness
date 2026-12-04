@@ -1,6 +1,6 @@
 schema_version: '0.1'
 id: it-professional
-version: 0.1.0
+version: 0.1.1
 status: deployable
 name:
   en: IT Professional
@@ -12,7 +12,7 @@ packs:
   - id: it
     version: 0.1.0
   - id: norway
-    version: 0.1.0
+    version: 0.1.1
 preferred_language: en
 timezone: Europe/Oslo
 geographic_scope:
@@ -21,3 +21,8 @@ source_priority_overrides:
   it/ncsc-public-updates: high
 dashboard_section_order:
   - it/cybersecurity
+  - norway/digital-security
+enabled_categories:
+  - it/cybersecurity
+  - norway/digital-security
+  - norway/national-statistics

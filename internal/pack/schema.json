@@ -401,6 +401,9 @@
             "manual-link"
           ]
         },
+        "language": {
+          "$ref": "#/$defs/language"
+        },
         "url": {
           "$ref": "#/$defs/url"
         },

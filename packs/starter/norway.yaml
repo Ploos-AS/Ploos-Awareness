@@ -1,13 +1,13 @@
 schema_version: '0.1'
 status: usable
 id: norway
-version: 0.1.0
+version: 0.1.1
 name:
   en: Norway
   nb: Norge
 description:
-  en: Recent national releases from Statistics Norway.
-  nb: Siste nasjonale publiseringer fra Statistisk sentralbyrå.
+  en: Norwegian public announcements, statistics and publisher links for organizations.
+  nb: Norske offentlige kunngjøringer, statistikk og kildelenker for virksomheter.
 publisher:
   name: Ploos AS
 license: MIT
@@ -24,6 +24,46 @@ information_categories:
     name:
       en: National statistics
       nb: Nasjonal statistikk
+  - id: national-news
+    name:
+      en: National news
+      nb: Nasjonale nyheter
+  - id: government-announcements
+    name:
+      en: Government announcements
+      nb: Kunngjøringer fra regjeringen
+  - id: public-administration
+    name:
+      en: Public administration
+      nb: Offentlig forvaltning
+  - id: business-economy
+    name:
+      en: Business and economy
+      nb: Næringsliv og økonomi
+  - id: digital-security
+    name:
+      en: Digital security
+      nb: Digital sikkerhet
+  - id: preparedness
+    name:
+      en: Public preparedness
+      nb: Samfunnsberedskap
+  - id: weather
+    name:
+      en: Weather information
+      nb: Værinformasjon
+  - id: traffic
+    name:
+      en: Traffic information
+      nb: Trafikkinformasjon
+  - id: regulatory-updates
+    name:
+      en: Regulatory updates
+      nb: Regelverksoppdateringer
+  - id: funding
+    name:
+      en: Grants and funding
+      nb: Tilskudd og finansiering
 sources:
   - id: ssb-national-releases
     name:
@@ -40,8 +80,8 @@ sources:
     license:
       identifier: CC-BY-4.0
       terms_url: https://www.ssb.no/en/diverse/lisens
-      notes: Credit the publisher, link the license, and indicate material changes. Check
-        third-party rights.
+      notes: Credit the publisher, link the license, and indicate material changes.
+        Check third-party rights.
     verification:
       status: verified
       method: publisher-documentation
@@ -51,9 +91,241 @@ sources:
     refresh_minutes: 30
     stale_after_minutes: 120
     retention_days: 30
+    language: nb
+  - id: government-updates
+    name:
+      en: Regjeringen.no updates
+      nb: Oppdateringer fra Regjeringen.no
+    type: rss
+    url: https://www.regjeringen.no/no/rss/Rss/2581966/
+    language: no
+    category: government-announcements
+    attribution:
+      publisher: Regjeringen.no
+      url: https://www.regjeringen.no/no/aktuelt/rss/id2581966/
+    license:
+      identifier: Publisher RSS subscription
+      terms_url: https://www.regjeringen.no/no/om-nettstedet/hjelp/rss/id476715/
+      notes: Local RSS reading with original links. No blanket republication rights;
+        review the rights on each item and its media.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.regjeringen.no/no/aktuelt/rss/id2581966/
+      reviewed_on: '2026-12-04'
+    priority: normal
+    refresh_minutes: 30
+    stale_after_minutes: 120
+    retention_days: 30
+  - id: ssb-release-calendar
+    name:
+      en: Statistics Norway — upcoming releases
+      nb: SSB – kommende publiseringer
+    type: rss
+    url: https://www.ssb.no/rss/statkal
+    localized_urls:
+      en: https://www.ssb.no/en/rss/statkal
+    language: nb
+    category: business-economy
+    attribution:
+      publisher: Statistics Norway
+      url: https://www.ssb.no/diverse/rss
+    license:
+      identifier: CC-BY-4.0
+      terms_url: https://www.ssb.no/en/diverse/lisens
+      notes: Credit Statistics Norway, link the license, indicate material changes,
+        and check third-party rights.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.ssb.no/diverse/rss
+      reviewed_on: '2026-12-04'
+    priority: normal
+    refresh_minutes: 60
+    stale_after_minutes: 1440
+    retention_days: 30
+  - id: dsb-news
+    name:
+      en: DSB preparedness news
+      nb: Beredskapsnyheter fra DSB
+    type: rss
+    url: https://www.dsb.no/rss/rss-dsb---aktuelt/
+    language: nb
+    category: preparedness
+    attribution:
+      publisher: Direktoratet for samfunnssikkerhet og beredskap
+      url: https://www.dsb.no/
+    license:
+      identifier: DSB RSS terms
+      terms_url: https://www.dsb.no/rss/
+      notes: Clearly credit Direktoratet for samfunnssikkerhet og beredskap, link
+        visibly to dsb.no, and separate its content from other material.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.dsb.no/rss/
+      reviewed_on: '2026-12-04'
+    priority: normal
+    refresh_minutes: 60
+    stale_after_minutes: 1440
+    retention_days: 30
+  - id: dsb-consultations
+    name:
+      en: DSB consultations
+      nb: Høringer fra DSB
+    type: rss
+    url: https://www.dsb.no/rss/rss-dsb---horinger/
+    language: nb
+    category: regulatory-updates
+    attribution:
+      publisher: Direktoratet for samfunnssikkerhet og beredskap
+      url: https://www.dsb.no/
+    license:
+      identifier: DSB RSS terms
+      terms_url: https://www.dsb.no/rss/
+      notes: Clearly credit Direktoratet for samfunnssikkerhet og beredskap, link
+        visibly to dsb.no, and separate its content from other material.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.dsb.no/rss/
+      reviewed_on: '2026-12-04'
+    priority: normal
+    refresh_minutes: 120
+    stale_after_minutes: 1440
+    retention_days: 30
+  - id: nrk-news-link
+    name:
+      en: NRK national news
+      nb: Nyheter fra NRK
+    type: manual-link
+    url: https://www.nrk.no/
+    language: no
+    category: national-news
+    attribution:
+      publisher: NRK
+      url: https://www.nrk.no/
+    license:
+      identifier: Link-only
+      terms_url: https://info.nrk.no/nyheter/
+      notes: Open the publisher site directly. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://info.nrk.no/nyheter/
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: brreg-status-link
+    name:
+      en: Brønnøysund Register Centre service status
+      nb: Driftsmeldinger fra Brønnøysundregistrene
+    type: manual-link
+    url: https://www.brreg.no/driftsmeldinger/
+    language: nb
+    category: public-administration
+    attribution:
+      publisher: Brønnøysundregistrene
+      url: https://www.brreg.no/driftsmeldinger/
+    license:
+      identifier: Link-only
+      terms_url: https://www.brreg.no/driftsmeldinger/
+      notes: Open the publisher site directly. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.brreg.no/driftsmeldinger/
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: nsm-advisories-link
+    name:
+      en: NSM advisories
+      nb: Varsler fra NSM
+    type: manual-link
+    url: https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/
+    language: nb
+    category: digital-security
+    attribution:
+      publisher: Nasjonal sikkerhetsmyndighet
+      url: https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/
+    license:
+      identifier: Link-only
+      terms_url: https://nsm.no/hold-deg-oppdatert/
+      notes: Open the publisher site directly. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://nsm.no/hold-deg-oppdatert/
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: met-weather-link
+    name:
+      en: MET weather warning information
+      nb: Farevarsler fra Meteorologisk institutt
+    type: manual-link
+    url: https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler
+    language: nb
+    category: weather
+    attribution:
+      publisher: Meteorologisk institutt
+      url: https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler
+    license:
+      identifier: Link-only
+      terms_url: https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler/deling-av-farevarsel
+      notes: Open the publisher site directly. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler/deling-av-farevarsel
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: vegvesen-traffic-link
+    name:
+      en: Statens vegvesen traffic service
+      nb: Trafikk fra Statens vegvesen
+    type: manual-link
+    url: https://www.vegvesen.no/trafikk
+    language: nb
+    category: traffic
+    attribution:
+      publisher: Statens vegvesen
+      url: https://www.vegvesen.no/trafikk
+    license:
+      identifier: Link-only
+      terms_url: https://www.vegvesen.no/om-oss/presse/aktuelt/2021/08/slar-sammen-veimeldingstjenester-pa-vegvesen.no
+      notes: Open the publisher site directly. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.vegvesen.no/om-oss/presse/aktuelt/2021/08/slar-sammen-veimeldingstjenester-pa-vegvesen.no
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: tilskudd-grants-link
+    name:
+      en: Tilskudd.no grants
+      nb: Tilskuddsordninger på Tilskudd.no
+    type: manual-link
+    url: https://tilskudd.lottstift.no/ordninger
+    language: nn
+    category: funding
+    attribution:
+      publisher: Lotteri- og stiftelsestilsynet
+      url: https://tilskudd.lottstift.no/ordninger
+    license:
+      identifier: Link-only
+      terms_url: https://tilskudd.lottstift.no/om-tilskudd-no
+      notes: Open the publisher site directly. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://tilskudd.lottstift.no/om-tilskudd-no
+      reviewed_on: '2026-12-04'
+    priority: normal
 priority: normal
 tags:
   - statistics
+  - government
+  - business
+  - preparedness
 dashboard_sections:
   - id: national-statistics
     name:
@@ -61,4 +333,39 @@ dashboard_sections:
       nb: Nasjonal statistikk
     categories:
       - national-statistics
+  - id: national-news
+    name:
+      en: National news
+      nb: Nasjonale nyheter
+    categories:
+      - national-news
+  - id: government-announcements
+    name:
+      en: Government announcements
+      nb: Kunngjøringer fra regjeringen
+    categories:
+      - government-announcements
+  - id: business-economy
+    name:
+      en: Business and economy
+      nb: Næringsliv og økonomi
+    categories:
+      - business-economy
+  - id: digital-security
+    name:
+      en: Digital security
+      nb: Digital sikkerhet
+    categories:
+      - digital-security
+  - id: public-information
+    name:
+      en: Public information
+      nb: Offentlig informasjon
+    categories:
+      - public-administration
+      - preparedness
+      - weather
+      - traffic
+      - regulatory-updates
+      - funding
 notification_rules: []

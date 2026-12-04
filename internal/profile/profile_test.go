@@ -333,9 +333,10 @@ func TestReferenceProfilePrecedenceAndRetention(t *testing.T) {
 	}
 	index := catalog(t, root)
 	p := parse(t, readFile(t, "../../profiles/starter/small-business.yaml"))
-	if r, err := Compose(p, index); err != nil || len(r.DashboardSections) != 3 ||
+	if r, err := Compose(p, index); err != nil || len(r.DashboardSections) != 8 ||
 		r.DashboardSections[0].Ref != "business/labour-and-wages" ||
-		r.DashboardSections[1].Ref != "it/cybersecurity" || r.DashboardSections[2].Ref != "norway/national-statistics" {
+		r.DashboardSections[1].Ref != "it/cybersecurity" || r.DashboardSections[2].Ref != "norway/business-economy" ||
+		r.DashboardSections[3].Ref != "norway/government-announcements" {
 		t.Fatalf("section ordering: %+v, %v", r.DashboardSections, err)
 	}
 	p.DashboardSectionOrder = nil

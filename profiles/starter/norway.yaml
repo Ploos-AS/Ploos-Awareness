@@ -1,16 +1,16 @@
 schema_version: '0.1'
 id: norway
-version: 0.1.0
+version: 0.1.1
 status: deployable
 name:
   en: Norway
   nb: Norge
 description:
-  en: National statistics and labour market updates.
-  nb: Nasjonal statistikk og nytt om arbeidsmarkedet.
+  en: Norwegian government, business and public information.
+  nb: Informasjon om regjeringen, næringsliv og offentlige tjenester i Norge.
 packs:
   - id: norway
-    version: 0.1.0
+    version: 0.1.1
   - id: business
     version: 0.1.0
 preferred_language: nb
@@ -19,6 +19,11 @@ geographic_scope:
   kind: country
   country: 'NO'
 dashboard_section_order:
+  - norway/national-news
+  - norway/government-announcements
+  - norway/business-economy
+  - norway/digital-security
+  - norway/public-information
   - norway/national-statistics
   - business/labour-and-wages
 notification_preferences:
