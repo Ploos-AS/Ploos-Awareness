@@ -7,11 +7,11 @@
 
 ## Reference deployment
 
-- Compare Glance and Homepage against bilingual attribution and freshness needs.
-- Validate a Compose-based standalone deployment and its Ploos Edge integration.
-- Pilot RSS and Atom with the Norway and Local concepts. Verify that invalid or
-  unavailable feeds leave the last-known-good data available until expiry.
-- Test backup, restore, retention, and operation during a network outage.
+- Run the first reference stack with Glance, FreshRSS, private feed generators,
+  and a separate Caddy ingress configuration.
+- Validate Ploos Edge installation against its module contract.
+- Pilot additional municipal sources for Local. Exercise backup, restore,
+  retention, and degraded-source behavior during network outages.
 
 ## Awareness workflows
 

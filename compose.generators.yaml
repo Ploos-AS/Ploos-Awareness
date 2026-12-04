@@ -1,0 +1,15 @@
+# Opt-in after reviewing bridges/routes and setting host egress policy.
+services:
+  rss-bridge:
+    networks:
+      bridge-egress: {}
+
+  rsshub:
+    environment:
+      ACCESS_KEY: ${AWARENESS_RSSHUB_ACCESS_KEY:?Set a unique RSSHub access key to enable generator egress}
+    networks:
+      hub-egress: {}
+
+networks:
+  bridge-egress: {}
+  hub-egress: {}

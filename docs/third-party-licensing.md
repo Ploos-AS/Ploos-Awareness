@@ -1,8 +1,9 @@
 # Third-party licensing
 
-Ploos Awareness is MIT-licensed. The following candidates are under review.
-Their own licenses apply to their software. Before release, review the exact
-version, image, base layers, dependencies, plugins, and bundled assets.
+Ploos Awareness is MIT-licensed. This review covers the reference stack and
+future candidates. Each upstream software license applies to its own
+component. Before release, review the exact version, image, base layers,
+dependencies, plugins, and bundled assets.
 Record SPDX identifiers and artifact digests, retain required license and
 notice files, and document how corresponding source will be supplied when
 required. Review source content terms separately from software licenses.
@@ -51,3 +52,27 @@ isolation, offline operation, secret handling, and commercial distribution.
   enterprise terms. Its free internal-use terms have restrictions relevant
   to resale, paid hosting, and customer-facing workflow configuration.
   Exclude it from the reference stack. [License FAQ](https://docs.n8n.io/sustainable-use-license/)
+
+## Standalone image versions
+
+The Compose files select these upstream Linux amd64 images. A digest is
+included where the registry manifest was verified. Each listed tag is
+version-specific. The repository contains configuration and references
+to upstream images. If distributing an offline bundle, audit the exact
+artifacts and ship the required notices and corresponding source.
+
+<!-- markdownlint-disable MD013 -->
+
+| Service | Image version | Software license |
+| --- | --- | --- |
+| Glance | `glanceapp/glance:v0.8.8` | AGPL-3.0 |
+| FreshRSS | `freshrss/freshrss:1.31.0-alpine` | AGPL-3.0 |
+| RSS-Bridge | `rssbridge/rss-bridge:2025-08-05` | Unlicense, with separately licensed dependencies |
+| RSSHub | `diygod/rsshub:2026-11-30`, browser-free variant | AGPL-3.0 |
+| Redis | `redis:8.8.4-alpine` | AGPL-3.0 option elected for this stack |
+| Caddy | `caddy:2.11.9-alpine` | Apache-2.0 |
+
+<!-- markdownlint-enable MD013 -->
+
+[Redis licensing options](https://redis.io/legal/licenses/) and
+[publisher source terms](../packs/README.md)

@@ -1,0 +1,148 @@
+name: ploos-awareness
+
+x-service: &service
+  platform: linux/amd64
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+
+x-health: &health
+  interval: 30s
+  timeout: 5s
+  retries: 3
+  start_period: 15s
+
+services:
+  glance:
+    <<: *service
+    image: glanceapp/glance:v0.8.8
+    environment:
+      TZ: ${AWARENESS_TZ:-Europe/Oslo}
+      FRESHRSS_URL: ${AWARENESS_FRESHRSS_URL:-http://localhost:8081}
+    volumes:
+      - type: bind
+        source: ./config/glance/${AWARENESS_LOCALE:-en}
+        target: /app/config
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /usr/share/zoneinfo
+        target: /usr/share/zoneinfo
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - frontend
+      - observations
+      - glance-egress
+    healthcheck:
+      <<: *health
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/]
+    mem_limit: 128m
+
+  freshrss:
+    <<: *service
+    image: freshrss/freshrss:1.31.0-alpine@sha256:2cf8cb46b968cd39f0690938c66c3bf6604404b5125904a35d439c68c006991e
+    environment:
+      TZ: ${AWARENESS_TZ:-Europe/Oslo}
+      CRON_MIN: "7,37"
+      ENABLE_ACCESS_LOG: "0"
+      TRUSTED_PROXY: "0"
+    volumes:
+      - freshrss-data:/var/www/FreshRSS/data
+      - freshrss-extensions:/var/www/FreshRSS/extensions
+    networks:
+      - frontend
+      - observations
+      - freshrss-egress
+    healthcheck:
+      <<: *health
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1/]
+    mem_limit: 384m
+
+  rss-bridge:
+    <<: *service
+    image: rssbridge/rss-bridge:2025-08-05@sha256:569f01f3faecd0d34d702e01b34eb0a769f7bedb84caf6dff29821d18b46f971
+    environment:
+      RSSBRIDGE_SYSTEM_TIMEZONE: ${AWARENESS_TZ:-Europe/Oslo}
+    volumes:
+      - type: bind
+        source: ./config/rss-bridge
+        target: /config
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      observations: {}
+    healthcheck:
+      <<: *health
+      test: [CMD, php, -r, 'exit(@file_get_contents("http://127.0.0.1/") === false ? 1 : 0);']
+    mem_limit: 192m
+
+  rsshub:
+    <<: *service
+    image: diygod/rsshub:2026-11-30@sha256:edc3d4d1334d7262092cff1962967dce08468cc027cc25b287a44d1559649242
+    environment:
+      TZ: ${AWARENESS_TZ:-Europe/Oslo}
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=256
+      CACHE_TYPE: redis
+      REDIS_URL: redis://redis:6379/
+      DEBUG_INFO: "false"
+      LOGGER_LEVEL: warn
+      NO_LOGFILES: "true"
+      ALLOW_USER_HOTLINK_TEMPLATE: "false"
+      ALLOW_USER_SUPPLY_UNSAFE_DOMAIN: "false"
+    networks:
+      observations: {}
+      cache: {}
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      <<: *health
+      test: [CMD, curl, --fail, --silent, --output, /dev/null, http://127.0.0.1:1200/]
+      start_period: 30s
+    mem_limit: 512m
+
+  redis:
+    <<: *service
+    image: redis:8.8.4-alpine@sha256:c027ae0f677dcf73d74038256f5b88c9ba7b11ccbfae97e96a9f091208d36125
+    command:
+      - redis-server
+      - --maxmemory
+      - 64mb
+      - --maxmemory-policy
+      - allkeys-lru
+      - --appendonly
+      - "no"
+      - --save
+      - ""
+    tmpfs:
+      - /data
+    networks:
+      - cache
+    healthcheck:
+      <<: *health
+      test: [CMD, redis-cli, ping]
+    mem_limit: 128m
+
+networks:
+  frontend:
+    internal: true
+  observations:
+    internal: true
+  cache:
+    internal: true
+  glance-egress: {}
+  freshrss-egress: {}
+
+volumes:
+  freshrss-data:
+  freshrss-extensions:

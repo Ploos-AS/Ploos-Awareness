@@ -1,33 +1,72 @@
 # Deployment
 
-The Compose reference deployment is planned. The repository currently
-provides architecture and operational requirements.
+The reference host is Linux amd64 with Docker Engine, Docker Compose v2
+supporting `up --wait`, and the host's `tzdata` installed. Use a current
+Engine with loopback port isolation. Run from a checkout on that host.
+
+## Quick start
+
+```sh
+cp .env.example .env
+./scripts/awareness validate
+./scripts/awareness start
+./scripts/awareness status
+```
+
+Open <http://localhost:8080> for Glance and <http://localhost:8081> for
+FreshRSS. Complete the [FreshRSS setup](freshrss.md) before importing the
+starter subscriptions. The launcher waits for container health checks.
+Use `./scripts/awareness stop` to stop containers while keeping their data.
+`validate` renders Compose without starting or pulling containers.
 
 ## Standalone
 
-Run on a Linux host with an open-source container engine and Compose
-implementation. The operator provides persistent storage, local ingress,
-access control, and backups. Evaluate Caddy for TLS termination and proxying.
-Expose only authenticated user-facing endpoints. Use locally trusted
-certificates for private deployments that operate without internet access.
+The launcher combines `compose.yaml` and `compose.standalone.yaml`.
+Caddy routes Glance and FreshRSS on two distinct IPv4 loopback ports. Change
+their host ports and hostnames in `.env` and rerun `start`. Use hostnames
+that resolve to loopback on the browser host, such as separate names under
+`.localhost` or entries in your hosts file. Keep them as bare DNS names
+without schemes or ports.
 
-## Ploos Edge
+The reference uses local HTTP. For remote administration, use a trusted
+tunnel to the loopback listeners. For broader access, arrange authenticated
+HTTPS in a separate ingress configuration after completing initial setup.
+The default Glance dashboard has no login because it is available only
+to local users. Access to the loopback listeners confers that same trust.
 
-Deploy the same Compose-defined application with Edge-provided ingress and
-lifecycle services where available. Document explicit mappings for hostnames,
-storage, credentials, and networks and prevent conflicts with standalone
-ingress. Keep application state and source policy scoped to the module.
-Validate the integration contract with Ploos Edge before publishing a module.
+FreshRSS uses named volumes for configuration, its SQLite database, and
+extensions. Stop FreshRSS before backing up these volumes to obtain a
+consistent on-disk copy. Back up the local configuration and protect
+credentials and exported feeds. Retain copies of the previous image
+references and backups before upgrading. Restore onto a compatible version
+and check feed retention before resuming ingestion.
 
-## Operations
+Glance configuration persists in read-only bind mounts. Its cache is
+process-local. RSS-Bridge uses a disposable cache and Redis uses a bounded
+in-memory cache dedicated to RSSHub. For offline installation, stage the
+pinned images with `docker compose pull` using both Compose files, transfer
+them using `docker save` and `docker load`, and then start the stack locally.
 
-Before deployment, set locale, time zone, retention, allowed destinations,
-and credential mounts. Review component and image licensing, then pin images
-by digest. Document offline image staging and rollback procedures. Internet
-access is needed only for configured external sources or services and for
-obtaining artifacts that have yet to be staged.
+## Ploos Edge integration
 
-Test local dashboard access, daily briefing generation, and cache behavior
-with the uplink disabled. Back up configuration and persistent volumes
-consistently, protect the backups, and test restoring onto a replacement
-host. Check retention and rotate credentials after a recovery as applicable.
+`compose.yaml` provides the application boundary with zero host port
+mappings. A future Edge module runs the base file with an Edge-owned overlay.
+Attach Edge ingress to the app's `frontend` network, route Glance on
+`glance:8080` and FreshRSS on `freshrss:80`, and set
+`AWARENESS_FRESHRSS_URL` to the browser-facing reader URL. Prefer dedicated
+hostnames with authentication and TLS at Edge ingress.
+
+Keep `observations` and `cache` private to this module and preserve the
+FreshRSS volumes across upgrades. Edge can own lifecycle operations using
+the Compose health checks and set locale and timezone in its module
+configuration. An Edge module manifest and an exercised installation
+contract are future work.
+
+## Resource requirements
+
+Start with 2 vCPUs, 2 GiB RAM, and 5 GiB of free disk for a small site.
+This is a planning estimate. Container memory ceilings total 1,472 MiB
+and Redis evicts cached data at 64 MiB. The deployment uses SQLite and
+the RSSHub image without a bundled browser. Monitor `docker stats` and
+disk growth once feeds are loaded. Use FreshRSS archiving settings to
+bound retained entries and limit installed extensions.

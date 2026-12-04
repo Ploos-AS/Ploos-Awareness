@@ -1,0 +1,44 @@
+services:
+  glance:
+    environment:
+      FRESHRSS_URL: http://${AWARENESS_FRESHRSS_HOST:-localhost}:${AWARENESS_FRESHRSS_PORT:-8081}
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    platform: linux/amd64
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      GLANCE_HOST: ${AWARENESS_GLANCE_HOST:-localhost}
+      FRESHRSS_HOST: ${AWARENESS_FRESHRSS_HOST:-localhost}
+    ports:
+      - "127.0.0.1:${AWARENESS_GLANCE_PORT:-8080}:8080"
+      - "127.0.0.1:${AWARENESS_FRESHRSS_PORT:-8081}:8081"
+    volumes:
+      - type: bind
+        source: ./config/caddy/Caddyfile
+        target: /etc/caddy/Caddyfile
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /config
+      - /data
+    networks:
+      - listener
+      - frontend
+    healthcheck:
+      test: [CMD-SHELL, 'wget -q -O /dev/null --header "Host: $$GLANCE_HOST" http://127.0.0.1:8080/healthz && wget -q -O /dev/null --header "Host: $$FRESHRSS_HOST" http://127.0.0.1:8081/healthz']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  listener: {}

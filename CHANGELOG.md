@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added the Linux amd64 standalone reference stack, English and Norwegian
+  dashboards, FreshRSS starter subscriptions, and lifecycle commands.
+- Added container configuration, smoke testing, and secret scanning to CI.
+
 - Established the MIT-licensed project and its local-first architecture.
 - Defined ten awareness pack concepts and evaluated reference stack candidates.
 - Added Markdown and repository structure checks for pushes and pull requests.

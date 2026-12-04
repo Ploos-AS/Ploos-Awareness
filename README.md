@@ -18,13 +18,28 @@ without a cloud account or AI provider.
 **Ploos Awareness is not a replacement for official emergency notification
 systems.** Follow official alerts and instructions directly.
 
-This repository currently contains the design and contribution baseline.
-Services, connectors, and installable packages are planned.
+The standalone reference stack runs on Linux amd64. It includes a bilingual
+Glance dashboard, persistent FreshRSS subscriptions, and private feed
+generators. Start with Docker Engine, Docker Compose v2, and host timezone
+data installed.
+
+```sh
+cp .env.example .env
+./scripts/awareness validate
+./scripts/awareness start
+```
+
+Open <http://localhost:8080> for the dashboard and <http://localhost:8081>
+for the [FreshRSS setup](docs/freshrss.md). See the
+[deployment guide](docs/deployment.md) for ports, resources, upgrades,
+and Ploos Edge integration.
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
 - [Roadmap](ROADMAP.md)
+- [Dashboard configuration](docs/dashboard.md)
+- [Private feed generators](docs/feed-generators.md)
 - [Data sources](docs/data-sources.md)
 - [Awareness packs](docs/awareness-packs.md)
 - [Deployment](docs/deployment.md)
