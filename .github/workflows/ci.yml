@@ -79,7 +79,7 @@ jobs:
           for locale in en nb; do
             AWARENESS_LOCALE="$locale" "${compose[@]}" run --rm --no-deps glance config:validate
           done
-          "${compose[@]}" run --rm --no-deps caddy validate --config /etc/caddy/Caddyfile
+          "${compose[@]}" run --rm --no-deps caddy caddy validate --config /etc/caddy/Caddyfile
       - name: Smoke test standalone deployment
         shell: bash
         run: |
