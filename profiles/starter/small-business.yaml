@@ -1,0 +1,31 @@
+schema_version: '0.1'
+id: small-business
+version: 0.1.0
+status: deployable
+name:
+  en: Small Business
+  nb: Småbedrift
+description:
+  en: Trade, labour and cybersecurity updates for a small organization.
+  nb: Næringsliv, arbeidsmarked og digital sikkerhet for en liten organisasjon.
+packs:
+  - id: business
+    version: 0.1.0
+  - id: it
+    version: 0.1.0
+  - id: norway
+    version: 0.1.0
+preferred_language: nb
+timezone: Europe/Oslo
+geographic_scope:
+  kind: country
+  country: 'NO'
+source_priority_overrides:
+  business/ssb-labour-and-wages: high
+refresh_interval_overrides:
+  business/ssb-labour-and-wages: 60
+dashboard_section_order:
+  - business/labour-and-wages
+  - it/cybersecurity
+retention_preferences:
+  max_days: 14

@@ -41,6 +41,9 @@ format, schema, and Go CLI. Packs are reviewed and exported locally.
 The illustrative templates declare categories and dashboard sections for
 seven scenarios without proposing unreviewed sources.
 
+Use a [versioned awareness profile](pack-composition.md) to compose
+local releases with source settings and a reproducible checksum lockfile.
+
 ## Reference subscriptions
 
 The runnable stack ships three starter categories as

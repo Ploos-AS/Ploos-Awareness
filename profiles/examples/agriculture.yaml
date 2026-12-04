@@ -1,0 +1,20 @@
+schema_version: '0.1'
+id: agriculture
+version: 0.1.0
+status: illustrative
+name:
+  en: Agriculture
+  nb: Landbruk
+description:
+  en: Example profile for farm guidance and national releases.
+  nb: Eksempelprofil for landbruksråd og nasjonale publiseringer.
+packs:
+  - id: agriculture
+    version: 0.1.0
+  - id: norway
+    version: 0.1.0
+preferred_language: nb
+timezone: Europe/Oslo
+geographic_scope:
+  kind: country
+  country: 'NO'

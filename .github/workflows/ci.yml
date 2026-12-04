@@ -52,6 +52,8 @@ jobs:
             go.sum
             docs/pack-specification.md
             docs/pack-registry.md
+            docs/pack-composition.md
+            internal/profile/schema.json
             internal/pack/schema.json
           )
 
@@ -103,6 +105,25 @@ jobs:
           assert (stats["source_count"], stats["verified_sources"], stats["unverified_sources"]) == (3, 3, 0)
           assert sum(item["status"] == "illustrative" for item in catalog["releases"]) == 7
           PY
+      - name: Validate profiles, deterministic exports and lockfiles
+        shell: bash
+        run: |
+          cli="$RUNNER_TEMP/awareness-pack"
+          for profile in profiles/*/*.yaml; do
+            "$cli" profile validate "$profile"
+          done
+          profile=profiles/starter/small-business.yaml
+          for command in resolve inventory provenance licensing opml lock; do
+            "$cli" profile "$command" -dir packs/starter -dir packs/examples "$profile" > "$RUNNER_TEMP/$command"
+            "$cli" profile "$command" -dir packs/examples -dir packs/starter "$profile" > "$RUNNER_TEMP/$command.reordered"
+            cmp "$RUNNER_TEMP/$command" "$RUNNER_TEMP/$command.reordered"
+          done
+          "$cli" profile validate-lock "$profile" "$RUNNER_TEMP/lock"
+          if "$cli" profile opml profiles/examples/sirdal-church.yaml > "$RUNNER_TEMP/illustrative.opml"; then
+            echo "Illustrative profile unexpectedly produced OPML" >&2
+            exit 1
+          fi
+          test ! -s "$RUNNER_TEMP/illustrative.opml"
       - name: ShellCheck
         run: shellcheck scripts/awareness
       - name: Scan for secrets

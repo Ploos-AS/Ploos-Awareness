@@ -260,7 +260,26 @@ func (r *Registry) Resolve(id, version string) ([]Release, error) {
 	return r.resolve(ref{release.ID, release.Version})
 }
 
-func (r *Registry) resolve(start ref) ([]Release, error) {
+// ResolveSelection resolves all exact roots in one dependency graph.
+func (r *Registry) ResolveSelection(selection []pack.Dependency) ([]Release, error) {
+	roots := make([]ref, 0, len(selection))
+	for _, root := range selection {
+		key := ref{root.ID, root.Version}
+		if _, exists := r.byRef[key]; !exists {
+			return nil, fmt.Errorf("unknown release %q", key.String())
+		}
+		roots = append(roots, key)
+	}
+	slices.SortFunc(roots, func(a, b ref) int {
+		if a.id != b.id {
+			return cmp.Compare(a.id, b.id)
+		}
+		return compareVersions(a.version, b.version)
+	})
+	return r.resolve(roots...)
+}
+
+func (r *Registry) resolve(roots ...ref) ([]Release, error) {
 	var ordered []Release
 	active := make(map[ref]bool)
 	seen := make(map[ref]bool)
@@ -294,8 +313,10 @@ func (r *Registry) resolve(start ref) ([]Release, error) {
 		ordered = append(ordered, release)
 		return nil
 	}
-	if err := visit(start); err != nil {
-		return nil, err
+	for _, root := range roots {
+		if err := visit(root); err != nil {
+			return nil, err
+		}
 	}
 	return ordered, nil
 }

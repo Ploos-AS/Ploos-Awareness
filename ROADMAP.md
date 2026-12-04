@@ -17,6 +17,8 @@
 
 - Validate v0.1 manifests and generate a source inventory and importable OPML.
 - Discover and inspect versioned releases through the local registry.
+- Compose and review offline profiles with exact-version lockfiles.
+- Evaluate profile imports and integration with the Ploos Edge module.
 - Review and populate illustrative packs using publisher evidence and terms.
 - Explore remote registries, signed metadata, and customer-specific
   update channels before implementing automated installation.

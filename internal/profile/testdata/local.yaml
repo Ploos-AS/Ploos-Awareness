@@ -1,0 +1,18 @@
+# Synthetic profile over the existing synthetic sample pack fixture.
+schema_version: "0.1"
+id: local-test
+version: 1.0.0
+status: deployable
+name: {en: Local test, nb: Lokal test}
+description: {en: Offline test profile, nb: Frakoblet testprofil}
+packs:
+  - {id: sample-pack, version: 1.2.3}
+preferred_language: nb
+timezone: Europe/Oslo
+geographic_scope: {kind: country, country: "NO"}
+enabled_categories: [sample-pack/status]
+source_priority_overrides: {sample-pack/demo-feed: high}
+refresh_interval_overrides: {sample-pack/demo-feed: 15}
+dashboard_section_order: [sample-pack/detail]
+notification_preferences: {enabled: true, minimum_priority: normal}
+retention_preferences: {max_days: 1}

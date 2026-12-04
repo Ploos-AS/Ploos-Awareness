@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ploos Awareness Profile Specification v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "status",
+    "name",
+    "description",
+    "packs",
+    "preferred_language",
+    "timezone",
+    "geographic_scope"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "status": {
+      "enum": [
+        "deployable",
+        "illustrative"
+      ]
+    },
+    "name": {
+      "$ref": "#/$defs/localized"
+    },
+    "description": {
+      "$ref": "#/$defs/localized"
+    },
+    "packs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dependency"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "preferred_language": {
+      "$ref": "#/$defs/language"
+    },
+    "timezone": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^([A-Za-z][A-Za-z0-9_+-]*/)+[A-Za-z0-9_+-]+$|^UTC$"
+    },
+    "geographic_scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "enabled_categories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/qualified_id"
+      },
+      "uniqueItems": true
+    },
+    "disabled_sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/qualified_id"
+      },
+      "uniqueItems": true
+    },
+    "source_priority_overrides": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/qualified_id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/priority"
+      }
+    },
+    "refresh_interval_overrides": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/qualified_id"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 10080
+      }
+    },
+    "dashboard_section_order": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/qualified_id"
+      },
+      "uniqueItems": true
+    },
+    "notification_preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "minimum_priority": {
+          "$ref": "#/$defs/priority"
+        }
+      }
+    },
+    "retention_preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_days"
+      ],
+      "properties": {
+        "max_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 42,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 6,
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+    },
+    "localized": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/language"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "global",
+            "country",
+            "region",
+            "municipality",
+            "custom"
+          ]
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2,
+          "pattern": "^[A-Z]{2}$"
+        },
+        "name": {
+          "$ref": "#/$defs/localized"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "country",
+                  "region",
+                  "municipality"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "country"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "region",
+                  "municipality",
+                  "custom"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "name"
+            ]
+          }
+        }
+      ]
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        }
+      }
+    },
+    "qualified_id": {
+      "type": "string",
+      "maxLength": 161,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*/[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "priority": {
+      "enum": [
+        "low",
+        "normal",
+        "high"
+      ]
+    }
+  }
+}

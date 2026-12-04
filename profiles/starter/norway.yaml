@@ -1,0 +1,25 @@
+schema_version: '0.1'
+id: norway
+version: 0.1.0
+status: deployable
+name:
+  en: Norway
+  nb: Norge
+description:
+  en: National statistics and labour market updates.
+  nb: Nasjonal statistikk og nytt om arbeidsmarkedet.
+packs:
+  - id: norway
+    version: 0.1.0
+  - id: business
+    version: 0.1.0
+preferred_language: nb
+timezone: Europe/Oslo
+geographic_scope:
+  kind: country
+  country: 'NO'
+dashboard_section_order:
+  - norway/national-statistics
+  - business/labour-and-wages
+notification_preferences:
+  enabled: false
