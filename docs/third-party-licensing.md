@@ -76,3 +76,11 @@ artifacts and ship the required notices and corresponding source.
 
 [Redis licensing options](https://redis.io/legal/licenses/) and
 [publisher source terms](../packs/README.md)
+
+## Pack validator libraries
+
+The build uses santhosh-tekuri/jsonschema v5.3.1 under Apache-2.0 and
+go-yaml v3.0.1 under Apache-2.0 with MIT-licensed ported files. Keep their
+upstream license and notice texts with redistributed binaries as required.
+[JSON Schema library](https://github.com/santhosh-tekuri/jsonschema/tree/v5.3.1)
+and [YAML library](https://github.com/go-yaml/yaml/tree/v3.0.1)

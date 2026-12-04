@@ -1,0 +1,584 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ploos Awareness Pack Specification v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "name",
+    "description",
+    "publisher",
+    "license",
+    "category",
+    "languages",
+    "geographic_scope",
+    "dependencies",
+    "information_categories",
+    "sources",
+    "priority",
+    "tags",
+    "dashboard_sections",
+    "notification_rules"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "name": {
+      "$ref": "#/$defs/localized"
+    },
+    "description": {
+      "$ref": "#/$defs/localized"
+    },
+    "publisher": {
+      "$ref": "#/$defs/publisher"
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "category": {
+      "enum": [
+        "geographic",
+        "industry",
+        "organization",
+        "operational",
+        "preparedness",
+        "technology",
+        "custom"
+      ]
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/language"
+      }
+    },
+    "geographic_scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dependency"
+      }
+    },
+    "information_categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/information_category"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "priority": {
+      "enum": [
+        "low",
+        "normal",
+        "high"
+      ]
+    },
+    "tags": {
+      "$ref": "#/$defs/ids"
+    },
+    "dashboard_sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "notification_rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/notification"
+      }
+    },
+    "configuration_requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/configuration_requirement"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 42,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 6,
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+    },
+    "localized": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/language"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "global",
+            "country",
+            "region",
+            "municipality",
+            "custom"
+          ]
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2,
+          "pattern": "^[A-Z]{2}$"
+        },
+        "name": {
+          "$ref": "#/$defs/localized"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "country",
+                  "region",
+                  "municipality"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "country"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "region",
+                  "municipality",
+                  "custom"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "name"
+            ]
+          }
+        }
+      ]
+    },
+    "publisher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        }
+      }
+    },
+    "information_category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/localized"
+        }
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "url"
+      ],
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "source_license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identifier",
+        "terms_url"
+      ],
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "terms_url": {
+          "$ref": "#/$defs/url"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unverified",
+            "verified"
+          ]
+        },
+        "method": {
+          "enum": [
+            "publisher-documentation",
+            "response-inspected"
+          ]
+        },
+        "evidence_url": {
+          "$ref": "#/$defs/url"
+        },
+        "reviewed_on": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "method",
+              "evidence_url",
+              "reviewed_on"
+            ]
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "url",
+        "category",
+        "attribution",
+        "license",
+        "verification",
+        "priority"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/localized"
+        },
+        "type": {
+          "enum": [
+            "rss",
+            "atom",
+            "json-api",
+            "xml-api",
+            "website-monitoring",
+            "rss-bridge",
+            "rsshub",
+            "manual-link"
+          ]
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "localized_urls": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/language"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/url"
+          }
+        },
+        "category": {
+          "$ref": "#/$defs/id"
+        },
+        "attribution": {
+          "$ref": "#/$defs/attribution"
+        },
+        "license": {
+          "$ref": "#/$defs/source_license"
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "priority": {
+          "enum": [
+            "low",
+            "normal",
+            "high"
+          ]
+        },
+        "tags": {
+          "$ref": "#/$defs/ids"
+        },
+        "refresh_minutes": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 10080
+        },
+        "stale_after_minutes": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 43200
+        },
+        "retention_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "configuration": {
+          "$ref": "#/$defs/ids"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "manual-link"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "refresh_minutes"
+                  ]
+                },
+                {
+                  "required": [
+                    "stale_after_minutes"
+                  ]
+                },
+                {
+                  "required": [
+                    "retention_days"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "refresh_minutes",
+              "stale_after_minutes",
+              "retention_days"
+            ]
+          }
+        }
+      ]
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "categories"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/localized"
+        },
+        "categories": {
+          "$ref": "#/$defs/nonempty_ids"
+        }
+      }
+    },
+    "notification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "event",
+        "sources",
+        "priority"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "event": {
+          "enum": [
+            "new-item",
+            "source-stale",
+            "source-unavailable"
+          ]
+        },
+        "sources": {
+          "$ref": "#/$defs/nonempty_ids"
+        },
+        "priority": {
+          "enum": [
+            "low",
+            "normal",
+            "high"
+          ]
+        }
+      }
+    },
+    "configuration_requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "kind",
+        "required"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/localized"
+        },
+        "description": {
+          "$ref": "#/$defs/localized"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "secret"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "nonempty_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    }
+  }
+}

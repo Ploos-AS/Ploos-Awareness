@@ -1,0 +1,64 @@
+schema_version: '0.1'
+id: business
+version: 0.1.0
+name:
+  en: Business
+  nb: Næringsliv
+description:
+  en: Labour market and wage releases for Norwegian businesses.
+  nb: Publiseringer om arbeidsmarked og lønn for norsk næringsliv.
+publisher:
+  name: Ploos AS
+license: MIT
+category: industry
+languages:
+  - en
+  - nb
+geographic_scope:
+  kind: country
+  country: 'NO'
+dependencies: []
+information_categories:
+  - id: labour-and-wages
+    name:
+      en: Labour and wages
+      nb: Arbeid og lønn
+sources:
+  - id: ssb-labour-and-wages
+    name:
+      en: Statistics Norway — labour and wages
+      nb: SSB – arbeid og lønn
+    type: rss
+    url: https://www.ssb.no/rss/arbeid-og-lonn
+    localized_urls:
+      en: https://www.ssb.no/en/rss/arbeid-og-lonn
+    category: labour-and-wages
+    attribution:
+      publisher: Statistics Norway
+      url: https://www.ssb.no/arbeid-og-lonn
+    license:
+      identifier: CC-BY-4.0
+      terms_url: https://www.ssb.no/en/diverse/lisens
+      notes: Credit the publisher, link the license, and indicate material changes. Check
+        third-party rights.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.ssb.no/en/diverse/rss
+      reviewed_on: '2026-12-04'
+    priority: normal
+    refresh_minutes: 30
+    stale_after_minutes: 120
+    retention_days: 30
+priority: normal
+tags:
+  - labour
+  - statistics
+dashboard_sections:
+  - id: labour-and-wages
+    name:
+      en: Labour and wages
+      nb: Arbeid og lønn
+    categories:
+      - labour-and-wages
+notification_rules: []

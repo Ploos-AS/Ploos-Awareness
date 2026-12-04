@@ -1,0 +1,60 @@
+schema_version: '0.1'
+id: it
+version: 0.1.0
+name:
+  en: IT
+  nb: IT
+description:
+  en: Public cybersecurity news and guidance from the UK NCSC.
+  nb: Offentlige nyheter og råd om digital sikkerhet fra britiske NCSC.
+publisher:
+  name: Ploos AS
+license: MIT
+category: technology
+languages:
+  - en
+  - nb
+geographic_scope:
+  kind: global
+dependencies: []
+information_categories:
+  - id: cybersecurity
+    name:
+      en: Cybersecurity
+      nb: Digital sikkerhet
+sources:
+  - id: ncsc-public-updates
+    name:
+      en: UK National Cyber Security Centre
+      nb: UK National Cyber Security Centre
+    type: rss
+    url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
+    category: cybersecurity
+    attribution:
+      publisher: UK National Cyber Security Centre
+      url: https://www.ncsc.gov.uk/information/rss-feeds
+    license:
+      identifier: OGL-UK-3.0
+      terms_url: https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions
+      notes: Acknowledge the source and link the license. Review third-party material and
+        logo exclusions.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.ncsc.gov.uk/information/rss-feeds
+      reviewed_on: '2026-12-04'
+    priority: normal
+    refresh_minutes: 30
+    stale_after_minutes: 120
+    retention_days: 30
+priority: normal
+tags:
+  - cybersecurity
+dashboard_sections:
+  - id: cybersecurity
+    name:
+      en: Cybersecurity
+      nb: Digital sikkerhet
+    categories:
+      - cybersecurity
+notification_rules: []

@@ -13,6 +13,13 @@
 - Pilot additional municipal sources for Local. Exercise backup, restore,
   retention, and degraded-source behavior during network outages.
 
+## Pack specification and distribution
+
+- Validate v0.1 manifests and generate a source inventory and importable OPML.
+- Review and populate illustrative packs using publisher evidence and terms.
+- Define signed distribution, local overrides, and update review before
+  implementing automated installation.
+
 ## Awareness workflows
 
 - Add website change monitoring, public API integration, and operational status.

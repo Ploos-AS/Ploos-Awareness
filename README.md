@@ -42,6 +42,7 @@ and Ploos Edge integration.
 - [Private feed generators](docs/feed-generators.md)
 - [Data sources](docs/data-sources.md)
 - [Awareness packs](docs/awareness-packs.md)
+- [Pack Specification v0.1](docs/pack-specification.md)
 - [Deployment](docs/deployment.md)
 - [Third-party licensing](docs/third-party-licensing.md)
 - [Privacy](docs/privacy.md)

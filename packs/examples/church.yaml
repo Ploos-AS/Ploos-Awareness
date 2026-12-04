@@ -1,0 +1,36 @@
+schema_version: '0.1'
+id: church
+version: 0.1.0
+name:
+  en: Church
+  nb: Kirke
+description:
+  en: Plan public church news and event notices while excluding member or pastoral records.
+  nb: Planlegg offentlige kirkenyheter og arrangementer uten medlems- eller sjelesorgopplysninger.
+publisher:
+  name: Ploos AS
+license: MIT
+category: organization
+languages:
+  - en
+  - nb
+geographic_scope:
+  kind: global
+dependencies: []
+information_categories:
+  - id: public-events
+    name:
+      en: Public events
+      nb: Offentlige arrangementer
+sources: []
+priority: normal
+tags:
+  - community
+dashboard_sections:
+  - id: public-events
+    name:
+      en: Public events
+      nb: Offentlige arrangementer
+    categories:
+      - public-events
+notification_rules: []

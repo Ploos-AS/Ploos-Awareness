@@ -1,0 +1,36 @@
+schema_version: '0.1'
+id: agriculture
+version: 0.1.0
+name:
+  en: Agriculture
+  nb: Landbruk
+description:
+  en: Plan a view of public crop guidance, animal health notices and subsidy deadlines.
+  nb: Planlegg en oversikt over offentlige dyrkingsråd, dyrehelsemeldinger og tilskuddsfrister.
+publisher:
+  name: Ploos AS
+license: MIT
+category: industry
+languages:
+  - en
+  - nb
+geographic_scope:
+  kind: global
+dependencies: []
+information_categories:
+  - id: farm-guidance
+    name:
+      en: Farm guidance
+      nb: Landbruksråd
+sources: []
+priority: normal
+tags:
+  - farming
+dashboard_sections:
+  - id: farm-guidance
+    name:
+      en: Farm guidance
+      nb: Landbruksråd
+    categories:
+      - farm-guidance
+notification_rules: []

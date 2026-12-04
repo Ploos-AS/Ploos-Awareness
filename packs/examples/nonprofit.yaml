@@ -1,0 +1,36 @@
+schema_version: '0.1'
+id: nonprofit
+version: 0.1.0
+name:
+  en: Nonprofit
+  nb: Ideell organisasjon
+description:
+  en: Track public grant opportunities and application deadlines.
+  nb: Følg offentlige tilskuddsordninger og søknadsfrister.
+publisher:
+  name: Ploos AS
+license: MIT
+category: organization
+languages:
+  - en
+  - nb
+geographic_scope:
+  kind: global
+dependencies: []
+information_categories:
+  - id: funding
+    name:
+      en: Funding
+      nb: Finansiering
+sources: []
+priority: normal
+tags:
+  - grants
+dashboard_sections:
+  - id: funding
+    name:
+      en: Funding
+      nb: Finansiering
+    categories:
+      - funding
+notification_rules: []

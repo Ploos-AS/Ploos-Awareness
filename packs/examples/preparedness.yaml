@@ -1,0 +1,36 @@
+schema_version: '0.1'
+id: preparedness
+version: 0.1.0
+name:
+  en: Preparedness
+  nb: Beredskap
+description:
+  en: Plan a view of official public guidance. Use official channels for emergencies.
+  nb: Planlegg en oversikt over offentlige råd. Bruk offisielle varslingskanaler ved en krise.
+publisher:
+  name: Ploos AS
+license: MIT
+category: preparedness
+languages:
+  - en
+  - nb
+geographic_scope:
+  kind: global
+dependencies: []
+information_categories:
+  - id: public-guidance
+    name:
+      en: Public guidance
+      nb: Offentlige råd
+sources: []
+priority: normal
+tags:
+  - preparedness
+dashboard_sections:
+  - id: public-guidance
+    name:
+      en: Public guidance
+      nb: Offentlige råd
+    categories:
+      - public-guidance
+notification_rules: []

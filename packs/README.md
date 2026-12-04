@@ -1,7 +1,8 @@
 # Starter awareness packs
 
-[starter.opml](starter.opml) contains the three categories below. The
-endpoints are taken from publisher documentation. The Glance locale
+The [Norway](starter/norway.yaml), [Business](starter/business.yaml),
+and [IT](starter/it.yaml) manifests generate [starter.opml](starter.opml).
+The endpoints are taken from publisher documentation. The Glance locale
 files use the corresponding SSB language feeds and the original UK NCSC
 feed. No publisher articles are bundled here.
 
@@ -46,3 +47,11 @@ from republication without appropriate permission.
 The Local page links to the Oslo municipality news and press releases
 website. It is a bookmark and does not retrieve or redistribute content.
 [Oslo municipality](https://aktuelt.oslo.kommune.no/)
+
+## Illustrative packs
+
+The [examples](examples/sirdal.yaml) cover Sirdal, Church, Nonprofit, Tourism,
+Agriculture, Construction, and Preparedness. They have empty source lists
+until local publishers and terms are reviewed. See
+[Pack Specification v0.1](../docs/pack-specification.md) to validate
+manifests and regenerate the starter OPML.
