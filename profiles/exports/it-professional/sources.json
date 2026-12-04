@@ -1,0 +1,154 @@
+{
+  "schema_version": "0.1",
+  "profile_id": "it-professional",
+  "profile_version": "0.1.1",
+  "profile_status": "deployable",
+  "sources": [
+    {
+      "ref": "it/ncsc-public-updates",
+      "pack": {
+        "id": "it",
+        "version": "0.1.0",
+        "sha256": "bbe9f81601f3c938f7c1a361b2710fcc473d89d153731655fc4b2d700a080bb4"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "global"
+      },
+      "declared": {
+        "id": "ncsc-public-updates",
+        "name": {
+          "en": "UK National Cyber Security Centre",
+          "nb": "UK National Cyber Security Centre"
+        },
+        "type": "rss",
+        "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+        "category": "cybersecurity",
+        "attribution": {
+          "publisher": "UK National Cyber Security Centre",
+          "url": "https://www.ncsc.gov.uk/information/rss-feeds"
+        },
+        "license": {
+          "identifier": "OGL-UK-3.0",
+          "terms_url": "https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions",
+          "notes": "Acknowledge the source and link the license. Review third-party material and logo exclusions."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.ncsc.gov.uk/information/rss-feeds",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal",
+        "refresh_minutes": 30,
+        "stale_after_minutes": 120,
+        "retention_days": 30
+      },
+      "effective_url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+      "priority": "high",
+      "refresh_minutes": 30,
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/nsm-advisories-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "nsm-advisories-link",
+        "name": {
+          "en": "NSM advisories",
+          "nb": "Varsler fra NSM"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/",
+        "category": "digital-security",
+        "attribution": {
+          "publisher": "Nasjonal sikkerhetsmyndighet",
+          "url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://nsm.no/hold-deg-oppdatert/",
+          "notes": "Open the publisher site directly. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://nsm.no/hold-deg-oppdatert/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/",
+      "priority": "normal"
+    },
+    {
+      "ref": "norway/ssb-national-releases",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ssb-national-releases",
+        "name": {
+          "en": "Statistics Norway — national releases",
+          "nb": "SSB – nasjonale publiseringer"
+        },
+        "language": "nb",
+        "type": "rss",
+        "url": "https://www.ssb.no/rss/",
+        "localized_urls": {
+          "en": "https://www.ssb.no/en/rss/"
+        },
+        "category": "national-statistics",
+        "attribution": {
+          "publisher": "Statistics Norway",
+          "url": "https://www.ssb.no/diverse/rss"
+        },
+        "license": {
+          "identifier": "CC-BY-4.0",
+          "terms_url": "https://www.ssb.no/en/diverse/lisens",
+          "notes": "Credit the publisher, link the license, and indicate material changes. Check third-party rights."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.ssb.no/en/diverse/rss",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal",
+        "refresh_minutes": 30,
+        "stale_after_minutes": 120,
+        "retention_days": 30
+      },
+      "effective_url": "https://www.ssb.no/en/rss/",
+      "priority": "normal",
+      "refresh_minutes": 30,
+      "retention_days": 30
+    }
+  ]
+}

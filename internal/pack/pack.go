@@ -86,6 +86,7 @@ type notification struct {
 
 type Source struct {
 	named
+	Language          string       `json:"language,omitempty"`
 	Type              string       `json:"type"`
 	URL               string       `json:"url"`
 	LocalizedURLs     localized    `json:"localized_urls,omitempty"`

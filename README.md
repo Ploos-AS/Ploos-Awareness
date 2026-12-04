@@ -45,6 +45,7 @@ and Ploos Edge integration.
 - [Pack Specification v0.1](docs/pack-specification.md)
 - [Pack Registry v0.1](docs/pack-registry.md)
 - [Pack Composition v0.1](docs/pack-composition.md)
+- [Norway Pack v0.1](docs/norway-pack.md)
 - [Deployment](docs/deployment.md)
 - [Third-party licensing](docs/third-party-licensing.md)
 - [Privacy](docs/privacy.md)

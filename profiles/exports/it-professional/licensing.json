@@ -1,0 +1,77 @@
+{
+  "schema_version": "0.1",
+  "profile_id": "it-professional",
+  "profile_version": "0.1.1",
+  "profile_status": "deployable",
+  "sources": [
+    {
+      "ref": "it/ncsc-public-updates",
+      "pack": {
+        "id": "it",
+        "version": "0.1.0",
+        "sha256": "bbe9f81601f3c938f7c1a361b2710fcc473d89d153731655fc4b2d700a080bb4"
+      },
+      "attribution": {
+        "publisher": "UK National Cyber Security Centre",
+        "url": "https://www.ncsc.gov.uk/information/rss-feeds"
+      },
+      "license": {
+        "identifier": "OGL-UK-3.0",
+        "terms_url": "https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions",
+        "notes": "Acknowledge the source and link the license. Review third-party material and logo exclusions."
+      },
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/nsm-advisories-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Nasjonal sikkerhetsmyndighet",
+        "url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://nsm.no/hold-deg-oppdatert/",
+        "notes": "Open the publisher site directly. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "norway/ssb-national-releases",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Statistics Norway",
+        "url": "https://www.ssb.no/diverse/rss"
+      },
+      "license": {
+        "identifier": "CC-BY-4.0",
+        "terms_url": "https://www.ssb.no/en/diverse/lisens",
+        "notes": "Credit the publisher, link the license, and indicate material changes. Check third-party rights."
+      },
+      "retention_days": 30
+    }
+  ],
+  "packs": [
+    {
+      "id": "it",
+      "version": "0.1.0",
+      "sha256": "bbe9f81601f3c938f7c1a361b2710fcc473d89d153731655fc4b2d700a080bb4",
+      "status": "usable",
+      "license": "MIT"
+    },
+    {
+      "id": "norway",
+      "version": "0.1.1",
+      "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033",
+      "status": "usable",
+      "license": "MIT"
+    }
+  ]
+}

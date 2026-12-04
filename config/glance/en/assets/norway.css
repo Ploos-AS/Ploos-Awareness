@@ -1,0 +1,4 @@
+/* Glance can assign the fetch time to undated items. */
+.norway-feed .list-horizontal-text > li:first-child {
+    display: none;
+}

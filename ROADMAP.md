@@ -19,6 +19,9 @@
 - Discover and inspect versioned releases through the local registry.
 - Compose and review offline profiles with exact-version lockfiles.
 - Evaluate profile imports and integration with the Ploos Edge module.
+- Maintain the Norway Pack using publisher evidence and opt-in feed checks.
+- Evaluate alert expiry and publisher access rules before adding MET, NVE,
+  traffic, or public-register adapters.
 - Review and populate illustrative packs using publisher evidence and terms.
 - Explore remote registries, signed metadata, and customer-specific
   update channels before implementing automated installation.

@@ -1,0 +1,24 @@
+{
+  "lock_version": "0.1",
+  "profile_id": "small-business",
+  "profile_version": "0.1.1",
+  "profile_status": "deployable",
+  "profile_sha256": "63cc25bfe622ce744db59bc9f4a60bfa5174e0572b5d2676de1706eb0a9ed4fc",
+  "packs": [
+    {
+      "id": "business",
+      "version": "0.1.0",
+      "sha256": "b6ecb2b7897438c3362a6a4012fe714b3740ddac78e1d431657c50e0643b45b2"
+    },
+    {
+      "id": "it",
+      "version": "0.1.0",
+      "sha256": "bbe9f81601f3c938f7c1a361b2710fcc473d89d153731655fc4b2d700a080bb4"
+    },
+    {
+      "id": "norway",
+      "version": "0.1.1",
+      "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+    }
+  ]
+}

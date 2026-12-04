@@ -13,6 +13,10 @@ and upstream feed items keep their original language.
   Substitute a verified link or feed for your municipality.
 - **Business** follows labour and wage statistics.
 - **Technology** follows public cybersecurity guidance and news.
+- **Norway / Norge** groups publisher excerpts and direct links for
+  national news, government, business, digital security and public
+  information. It marks freshness as unconfirmed.
+  [Norway source register](norway-pack.md)
 - **Operational status** checks local HTTP reachability for FreshRSS,
   RSS-Bridge, and RSSHub. Use the lifecycle status command for Redis and
   container health.

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Expanded the Norway Pack with publisher-documented feeds and bookmarks,
+  a bilingual Glance view, and generated artifacts for three profiles.
+- Added an opt-in RSS and Atom checker with network and response limits.
+
 - Added offline pack composition with versioned YAML profiles, validated
   overrides, deterministic reports, FreshRSS OPML, and checksum lockfiles.
 - Added three deployable and six illustrative reference profiles.

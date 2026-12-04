@@ -1,0 +1,234 @@
+{
+  "schema_version": "0.1",
+  "profile_id": "norway",
+  "profile_version": "0.1.1",
+  "profile_status": "deployable",
+  "sources": [
+    {
+      "ref": "business/ssb-labour-and-wages",
+      "pack": {
+        "id": "business",
+        "version": "0.1.0",
+        "sha256": "b6ecb2b7897438c3362a6a4012fe714b3740ddac78e1d431657c50e0643b45b2"
+      },
+      "attribution": {
+        "publisher": "Statistics Norway",
+        "url": "https://www.ssb.no/arbeid-og-lonn"
+      },
+      "license": {
+        "identifier": "CC-BY-4.0",
+        "terms_url": "https://www.ssb.no/en/diverse/lisens",
+        "notes": "Credit the publisher, link the license, and indicate material changes. Check third-party rights."
+      },
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/brreg-status-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Brønnøysundregistrene",
+        "url": "https://www.brreg.no/driftsmeldinger/"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.brreg.no/driftsmeldinger/",
+        "notes": "Open the publisher site directly. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "norway/dsb-consultations",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Direktoratet for samfunnssikkerhet og beredskap",
+        "url": "https://www.dsb.no/"
+      },
+      "license": {
+        "identifier": "DSB RSS terms",
+        "terms_url": "https://www.dsb.no/rss/",
+        "notes": "Clearly credit Direktoratet for samfunnssikkerhet og beredskap, link visibly to dsb.no, and separate its content from other material."
+      },
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/dsb-news",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Direktoratet for samfunnssikkerhet og beredskap",
+        "url": "https://www.dsb.no/"
+      },
+      "license": {
+        "identifier": "DSB RSS terms",
+        "terms_url": "https://www.dsb.no/rss/",
+        "notes": "Clearly credit Direktoratet for samfunnssikkerhet og beredskap, link visibly to dsb.no, and separate its content from other material."
+      },
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/government-updates",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Regjeringen.no",
+        "url": "https://www.regjeringen.no/no/aktuelt/rss/id2581966/"
+      },
+      "license": {
+        "identifier": "Publisher RSS subscription",
+        "terms_url": "https://www.regjeringen.no/no/om-nettstedet/hjelp/rss/id476715/",
+        "notes": "Local RSS reading with original links. No blanket republication rights; review the rights on each item and its media."
+      },
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/met-weather-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Meteorologisk institutt",
+        "url": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler/deling-av-farevarsel",
+        "notes": "Open the publisher site directly. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "norway/nrk-news-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "NRK",
+        "url": "https://www.nrk.no/"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://info.nrk.no/nyheter/",
+        "notes": "Open the publisher site directly. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "norway/nsm-advisories-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Nasjonal sikkerhetsmyndighet",
+        "url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://nsm.no/hold-deg-oppdatert/",
+        "notes": "Open the publisher site directly. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "norway/ssb-national-releases",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Statistics Norway",
+        "url": "https://www.ssb.no/diverse/rss"
+      },
+      "license": {
+        "identifier": "CC-BY-4.0",
+        "terms_url": "https://www.ssb.no/en/diverse/lisens",
+        "notes": "Credit the publisher, link the license, and indicate material changes. Check third-party rights."
+      },
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/ssb-release-calendar",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Statistics Norway",
+        "url": "https://www.ssb.no/diverse/rss"
+      },
+      "license": {
+        "identifier": "CC-BY-4.0",
+        "terms_url": "https://www.ssb.no/en/diverse/lisens",
+        "notes": "Credit Statistics Norway, link the license, indicate material changes, and check third-party rights."
+      },
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/tilskudd-grants-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Lotteri- og stiftelsestilsynet",
+        "url": "https://tilskudd.lottstift.no/ordninger"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://tilskudd.lottstift.no/om-tilskudd-no",
+        "notes": "Open the publisher site directly. No content collection or redistribution."
+      }
+    },
+    {
+      "ref": "norway/vegvesen-traffic-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "attribution": {
+        "publisher": "Statens vegvesen",
+        "url": "https://www.vegvesen.no/trafikk"
+      },
+      "license": {
+        "identifier": "Link-only",
+        "terms_url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2021/08/slar-sammen-veimeldingstjenester-pa-vegvesen.no",
+        "notes": "Open the publisher site directly. No content collection or redistribution."
+      }
+    }
+  ],
+  "packs": [
+    {
+      "id": "business",
+      "version": "0.1.0",
+      "sha256": "b6ecb2b7897438c3362a6a4012fe714b3740ddac78e1d431657c50e0643b45b2",
+      "status": "usable",
+      "license": "MIT"
+    },
+    {
+      "id": "norway",
+      "version": "0.1.1",
+      "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033",
+      "status": "usable",
+      "license": "MIT"
+    }
+  ]
+}

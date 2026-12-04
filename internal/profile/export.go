@@ -68,6 +68,7 @@ type Provenance struct {
 	PackLanguages []string             `json:"pack_languages"`
 	PackScope     pack.GeographicScope `json:"pack_geographic_scope"`
 	Type          string               `json:"type"`
+	Language      string               `json:"language,omitempty"`
 	URL           string               `json:"url"`
 	LocalizedURLs map[string]string    `json:"localized_urls,omitempty"`
 	EffectiveURL  string               `json:"effective_url"`
@@ -79,7 +80,7 @@ func (r Resolved) Provenance() Report[Provenance] {
 	lines := make([]Provenance, 0, len(r.Sources))
 	for _, source := range r.Sources {
 		lines = append(lines, Provenance{source.Ref, source.Pack, source.PackLanguages, source.PackScope,
-			source.Declared.Type, source.Declared.URL, source.Declared.LocalizedURLs, source.EffectiveURL,
+			source.Declared.Type, source.Declared.Language, source.Declared.URL, source.Declared.LocalizedURLs, source.EffectiveURL,
 			source.Declared.Attribution, source.Declared.Verification})
 	}
 	return report(r, lines)

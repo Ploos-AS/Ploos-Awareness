@@ -1,0 +1,19 @@
+{
+  "lock_version": "0.1",
+  "profile_id": "it-professional",
+  "profile_version": "0.1.1",
+  "profile_status": "deployable",
+  "profile_sha256": "f7b6f6f8f4825f703e34e1195f11aba447110f32936b3034cef23a83e2c0ac2a",
+  "packs": [
+    {
+      "id": "it",
+      "version": "0.1.0",
+      "sha256": "bbe9f81601f3c938f7c1a361b2710fcc473d89d153731655fc4b2d700a080bb4"
+    },
+    {
+      "id": "norway",
+      "version": "0.1.1",
+      "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+    }
+  ]
+}
