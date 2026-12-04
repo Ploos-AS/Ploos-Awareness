@@ -1,0 +1,53 @@
+# Third-party licensing
+
+Ploos Awareness is MIT-licensed. The following candidates are under review.
+Their own licenses apply to their software. Before release, review the exact
+version, image, base layers, dependencies, plugins, and bundled assets.
+Record SPDX identifiers and artifact digests, retain required license and
+notice files, and document how corresponding source will be supplied when
+required. Review source content terms separately from software licenses.
+
+## Reference stack candidates
+
+<!-- markdownlint-disable MD013 -->
+
+| Candidate | Published upstream terms | Adoption consideration |
+| --- | --- | --- |
+| Homepage | GPL-3.0 | Evaluate as a separately deployed dashboard. Account for corresponding source and notices on redistribution. [Upstream](https://github.com/gethomepage/homepage) |
+| Glance | AGPL-3.0 | Evaluate for feed dashboards. Modified versions offered over a network carry a corresponding-source offer obligation. [Upstream](https://github.com/glanceapp/glance) |
+| FreshRSS | AGPL-3.0 | Evaluate for feed aggregation. Review extensions separately and plan corresponding-source delivery. [Upstream](https://github.com/FreshRSS/FreshRSS) |
+| RSS-Bridge | Unlicense | Permissive upstream terms. Review bundled libraries and each source's terms before enabling a bridge. [Upstream](https://github.com/RSS-Bridge/rss-bridge) |
+| RSSHub | AGPL-3.0 | Evaluate routes individually for access terms and upstream dependencies. Plan corresponding-source delivery. [Upstream](https://github.com/DIYgod/RSSHub) |
+| ChangeDetection.io | Apache-2.0 on upstream master | Verify the pinned tag because licensing can change. Check the separate font, reserved brand assets, and browser image terms. [License](https://github.com/dgtlmoon/changedetection.io/blob/master/LICENSE) and [notice](https://github.com/dgtlmoon/changedetection.io/blob/master/NOTICE) |
+| ntfy | Apache-2.0 or GPL-2.0 | Evaluate under Apache-2.0 and audit bundled assets, including separately licensed notification sounds. Keep local delivery independent of hosted push services. [Upstream](https://github.com/binwiederhier/ntfy#license) |
+| Uptime Kuma | MIT | Retain upstream notices and review image contents before redistributing. [Upstream](https://github.com/louislam/uptime-kuma) |
+| Caddy | Apache-2.0 | Evaluate the standard build. Review additional modules and the image separately. [Upstream](https://github.com/caddyserver/caddy) |
+
+<!-- markdownlint-enable MD013 -->
+
+For GPL and AGPL candidates, review how services are integrated and distributed.
+A separate container or HTTP interface alone does not settle whether
+components form a combined work. Distinguish internal operation, customer
+distribution, and network access to modified AGPL software.
+
+## Automation engines
+
+Keep automation optional. First evaluate scheduling and delivery with a
+small native Go component. Compare external engines separately for execution
+isolation, offline operation, secret handling, and commercial distribution.
+
+- **Node-RED** is a visual flow candidate under Apache-2.0. Its upstream
+  terms permit commercial use and redistribution subject to license
+  conditions. Audit each contributed node. [Upstream](https://github.com/node-red/node-red#copyright-and-license)
+- **Activepieces** offers an MIT Community Edition and separately licensed
+  enterprise features. Verify the exact artifact and omit enterprise modules
+  from any distribution. [Upstream](https://github.com/activepieces/activepieces#license)
+- **Windmill** publishes an AGPLv3 build path without the enterprise feature
+  flag. Upstream advertises separate commercial terms for managed service,
+  resale, and product integration of its prebuilt Community Edition.
+  Consider only the open-source build path, with AGPL obligations reviewed.
+  [Upstream](https://github.com/windmill-labs/windmill#license)
+- **n8n** uses the source-available Sustainable Use License and separate
+  enterprise terms. Its free internal-use terms have restrictions relevant
+  to resale, paid hosting, and customer-facing workflow configuration.
+  Exclude it from the reference stack. [License FAQ](https://docs.n8n.io/sustainable-use-license/)

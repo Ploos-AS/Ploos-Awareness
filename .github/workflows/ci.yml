@@ -1,0 +1,51 @@
+name: Repository checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repository:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check required paths
+        shell: bash
+        run: |
+          required_paths=(
+            README.md
+            LICENSE
+            SECURITY.md
+            CONTRIBUTING.md
+            CHANGELOG.md
+            ROADMAP.md
+            .gitignore
+            docs/architecture.md
+            docs/data-sources.md
+            docs/awareness-packs.md
+            docs/privacy.md
+            docs/security.md
+            docs/deployment.md
+            docs/third-party-licensing.md
+            docs/adr/0001-local-first.md
+            docs/adr/0002-compose-first.md
+            docs/adr/0003-source-provenance.md
+            .github/workflows/ci.yml
+          )
+
+          status=0
+          for path in "${required_paths[@]}"; do
+            if [[ ! -f "$path" || ! -s "$path" || -L "$path" ]]; then
+              echo "::error file=$path::Expected a nonempty regular file"
+              status=1
+            fi
+          done
+          exit "$status"
+      - name: Lint Markdown
+        run: npx --yes markdownlint-cli2@0.18.1 "**/*.md" "#node_modules"
