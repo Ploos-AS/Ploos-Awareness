@@ -1,0 +1,53 @@
+# Synthetic fixture. Reserved .example domains are never contacted.
+schema_version: "0.1"
+id: sample-pack
+version: 1.2.3
+name: {en: Sample pack, nb: Eksempelpakke}
+description: {en: Synthetic manifest, nb: Syntetisk manifest}
+publisher: {name: Sample publisher, url: "https://publisher.example/"}
+license: MIT
+category: operational
+languages: [en, nb]
+geographic_scope: {kind: municipality, country: "NO", name: {en: Sample, nb: Eksempel}}
+dependencies: []
+information_categories:
+  - {id: status, name: {en: Status, nb: Status}}
+sources:
+  - id: demo-feed
+    name: {en: Release notes & changes, nb: Endringer}
+    type: atom
+    url: https://publisher.example/atom
+    localized_urls: {nb: "https://publisher.example/nb/atom"}
+    category: status
+    attribution: {publisher: Sample publisher, url: "https://publisher.example/news"}
+    license: {identifier: CC-BY-4.0, terms_url: "https://publisher.example/terms"}
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://publisher.example/docs
+      reviewed_on: "2026-01-01"
+    priority: normal
+    refresh_minutes: 5
+    stale_after_minutes: 60
+    retention_days: 2
+  - id: demo-link
+    name: {en: Manual link, nb: Manuell lenke}
+    type: manual-link
+    url: https://publisher.example/notice
+    category: status
+    attribution: {publisher: Sample publisher, url: "https://publisher.example/news"}
+    license: {identifier: CC-BY-4.0, terms_url: "https://publisher.example/terms"}
+    verification: {status: unverified}
+    priority: low
+priority: normal
+tags: [sample]
+dashboard_sections:
+  - {id: detail, name: {en: Details, nb: Detaljer}, categories: [status]}
+notification_rules:
+  - {id: alert, event: new-item, sources: [demo-feed], priority: normal}
+configuration_requirements:
+  - id: api-access
+    name: {en: API access, nb: API-tilgang}
+    description: {en: Set a local secret, nb: Angi en lokal hemmelighet}
+    kind: secret
+    required: false

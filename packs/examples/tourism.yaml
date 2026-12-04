@@ -1,0 +1,46 @@
+schema_version: '0.1'
+id: tourism
+version: 0.1.0
+name:
+  en: Tourism
+  nb: Reiseliv
+description:
+  en: Plan a regional view of visitor notices, route disruptions and seasonal opening times.
+  nb: Planlegg en regional oversikt over besøksmeldinger, ruteavvik og sesongåpninger.
+publisher:
+  name: Ploos AS
+license: MIT
+category: industry
+languages:
+  - en
+  - nb
+geographic_scope:
+  kind: global
+dependencies: []
+information_categories:
+  - id: visitor-updates
+    name:
+      en: Visitor updates
+      nb: Besøksinformasjon
+sources: []
+priority: normal
+tags:
+  - visitors
+dashboard_sections:
+  - id: visitor-updates
+    name:
+      en: Visitor updates
+      nb: Besøksinformasjon
+    categories:
+      - visitor-updates
+notification_rules: []
+configuration_requirements:
+  - id: destination-name
+    name:
+      en: Destination
+      nb: Reisemål
+    description:
+      en: The destination or region this instance covers.
+      nb: Reisemålet eller regionen denne instansen dekker.
+    kind: text
+    required: false

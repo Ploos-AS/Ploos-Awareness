@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added Pack Specification v0.1, an offline Go validator, deterministic
+  FreshRSS OPML and JSON exports, three starter packs, and seven
+  illustrative pack templates.
+
 - Added the Linux amd64 standalone reference stack, English and Norwegian
   dashboards, FreshRSS starter subscriptions, and lifecycle commands.
 - Added container configuration, smoke testing, and secret scanning to CI.

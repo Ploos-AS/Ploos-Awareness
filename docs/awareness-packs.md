@@ -34,6 +34,13 @@ Ploos Awareness is not a replacement for official emergency notification
 systems. The Preparedness pack directs users to official channels for
 urgent updates and instructions.
 
+## Pack Specification v0.1
+
+Use the [authoring and validation guide](pack-specification.md) for the YAML
+format, schema, and Go CLI. Packs are reviewed and exported locally.
+The illustrative templates declare categories and dashboard sections for
+seven scenarios without proposing unreviewed sources.
+
 ## Reference subscriptions
 
 The runnable stack ships three starter categories as

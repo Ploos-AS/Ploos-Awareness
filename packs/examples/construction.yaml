@@ -1,0 +1,36 @@
+schema_version: '0.1'
+id: construction
+version: 0.1.0
+name:
+  en: Construction
+  nb: Bygg og anlegg
+description:
+  en: Plan a view of planning notices, standards updates and public tenders.
+  nb: Planlegg en oversikt over planvarsler, oppdaterte standarder og offentlige anbud.
+publisher:
+  name: Ploos AS
+license: MIT
+category: industry
+languages:
+  - en
+  - nb
+geographic_scope:
+  kind: global
+dependencies: []
+information_categories:
+  - id: planning
+    name:
+      en: Planning and tenders
+      nb: Planlegging og anbud
+sources: []
+priority: normal
+tags:
+  - tenders
+dashboard_sections:
+  - id: planning
+    name:
+      en: Planning and tenders
+      nb: Planlegging og anbud
+    categories:
+      - planning
+notification_rules: []

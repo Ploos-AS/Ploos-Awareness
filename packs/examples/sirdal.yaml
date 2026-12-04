@@ -1,0 +1,40 @@
+schema_version: '0.1'
+id: sirdal
+version: 0.1.0
+name:
+  en: Sirdal
+  nb: Sirdal
+description:
+  en: Plan a local dashboard for municipal notices, road updates and community events.
+  nb: Planlegg en lokal oversikt over kommunale meldinger, veinyheter og arrangementer.
+publisher:
+  name: Ploos AS
+license: MIT
+category: geographic
+languages:
+  - en
+  - nb
+geographic_scope:
+  kind: municipality
+  country: 'NO'
+  name:
+    en: Sirdal municipality
+    nb: Sirdal kommune
+dependencies: []
+information_categories:
+  - id: municipal-notices
+    name:
+      en: Municipal notices
+      nb: Kommunale meldinger
+sources: []
+priority: normal
+tags:
+  - local
+dashboard_sections:
+  - id: municipal-notices
+    name:
+      en: Municipal notices
+      nb: Kommunale meldinger
+    categories:
+      - municipal-notices
+notification_rules: []

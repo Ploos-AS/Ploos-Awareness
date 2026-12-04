@@ -1,0 +1,18 @@
+schema_version: "0.1"
+id: unsafe-fixture
+version: 0.1.0
+name: {en: Unsafe}
+description: {en: Synthetic fixture}
+publisher: {name: Sample, url: "file:///etc/passwd"}
+license: MIT
+category: custom
+languages: [en]
+geographic_scope: {kind: global}
+dependencies: []
+information_categories:
+  - {id: safety, name: {en: Safety}}
+sources: []
+priority: normal
+tags: []
+dashboard_sections: []
+notification_rules: []

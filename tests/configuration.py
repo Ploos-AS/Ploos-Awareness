@@ -110,7 +110,7 @@ def verify_dashboard_and_packs():
     opml = ElementTree.parse("packs/starter.opml").getroot()
     assert opml.tag == "opml" and opml.get("version") == "2.0" and opml.findtext("head/title")
     packs = opml.findall("body/outline")
-    assert [pack.attrib["text"] for pack in packs] == ["Norway / Norge", "Business / Næringsliv", "IT"]
+    assert [pack.attrib["text"] for pack in packs] == ["Næringsliv", "IT", "Norge"]
     subscriptions = [feed for pack in packs for feed in pack.findall("outline")]
     urls = {feed.attrib["xmlUrl"] for feed in subscriptions}
     assert len(urls) == len(subscriptions) and urls == feeds_by_locale["nb"]
