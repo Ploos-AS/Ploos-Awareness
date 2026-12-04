@@ -85,17 +85,17 @@ bin/awareness-pack profile validate-lock "$profile" composition.lock.json
 ```
 
 The resolved profile and reports include the profile status and active
-source records, including unverified records with their status intact. OPML uses the FreshRSS
-exporter and includes only verified direct RSS and Atom sources without
-configuration references. Illustrative profiles can be inspected and
-reported on, and cannot generate OPML. The reports describe configuration
+source records, including unverified records with their status intact. OPML
+uses the FreshRSS exporter and includes only verified direct RSS and Atom
+sources without configuration references. Illustrative profiles support
+inspection and reporting. OPML export requires a deployable profile. The
+reports describe configuration
 and preferences. They do not apply settings, schedule requests, or deliver
 notifications.
 
 The lockfile records the profile identity, version, status, and SHA-256
-digest,
-plus every resolved pack ID, exact version, and SHA-256 digest. It covers
-the exact input bytes, including whitespace. Validation compares the
+digest, plus every resolved pack ID, exact version, and SHA-256 digest.
+It covers the exact input bytes, including whitespace. Validation compares the
 provided JSON byte for byte to the canonical generated lockfile. Keep the
 generated file unedited and regenerate it deliberately when inputs change.
 The checksums detect drift and do not authenticate publishers.
