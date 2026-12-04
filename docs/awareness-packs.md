@@ -33,3 +33,12 @@ preserve operator overrides when upgrading a pack.
 Ploos Awareness is not a replacement for official emergency notification
 systems. The Preparedness pack directs users to official channels for
 urgent updates and instructions.
+
+## Reference subscriptions
+
+The runnable stack ships three starter categories as
+[OPML](../packs/starter.opml). Norway follows national statistics, Business
+follows Norwegian labour and wage releases, and IT follows UK NCSC news
+and guidance. See the [source register](../packs/README.md) for endpoint
+evidence and usage terms. OPML import creates subscriptions and categories.
+Dashboard configuration stays in the Glance locale files.

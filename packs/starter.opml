@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Ploos Awareness starter subscriptions</title>
+  </head>
+  <body>
+    <outline text="Norway / Norge">
+      <outline type="rss" text="Statistics Norway — national releases"
+        xmlUrl="https://www.ssb.no/rss/" htmlUrl="https://www.ssb.no/diverse/rss"/>
+    </outline>
+    <outline text="Business / Næringsliv">
+      <outline type="rss" text="Statistics Norway — labour and wages"
+        xmlUrl="https://www.ssb.no/rss/arbeid-og-lonn" htmlUrl="https://www.ssb.no/arbeid-og-lonn"/>
+    </outline>
+    <outline text="IT">
+      <outline type="rss" text="UK National Cyber Security Centre"
+        xmlUrl="https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml" htmlUrl="https://www.ncsc.gov.uk/information/rss-feeds"/>
+    </outline>
+  </body>
+</opml>

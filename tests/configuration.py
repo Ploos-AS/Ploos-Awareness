@@ -1,0 +1,132 @@
+"""Validate reference files and the resolved Compose configurations."""
+
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+from urllib.parse import urlsplit
+from xml.etree import ElementTree
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+COMPOSE = ["docker", "compose", "--env-file", ".env.example", "-f", "compose.yaml"]
+
+
+class UniqueKeysLoader(yaml.SafeLoader):
+    """Reject duplicate explicit keys while allowing YAML anchor overrides."""
+
+    def flatten_mapping(self, node):
+        keys = set()
+        for key, _ in node.value:
+            if key.value in keys:
+                raise ValueError(f"Duplicate YAML key {key.value!r} at {key.start_mark}")
+            keys.add(key.value)
+        super().flatten_mapping(node)
+
+
+def resolved(*overlays, **settings):
+    commands = COMPOSE.copy()
+    for overlay in overlays:
+        commands.extend(["-f", overlay])
+    return json.loads(subprocess.check_output(
+        [*commands, "config", "--format", "json"], text=True,
+        env={**os.environ, **settings},
+    ))
+
+
+def verify_compose():
+    base = resolved()
+    defaults = resolved("compose.standalone.yaml")
+    apps = {"glance", "freshrss", "rss-bridge", "rsshub", "redis"}
+    assert set(base["services"]) == apps
+    assert set(defaults["services"]) == apps | {"caddy"}
+
+    for name, service in defaults["services"].items():
+        assert re.fullmatch(r".+:v?\d+(?:[.-][\w]+)+(?:@sha256:[0-9a-f]{64})?", service["image"]), name
+        assert service["platform"] == "linux/amd64", name
+        assert not service.get("privileged") and not service.get("network_mode"), name
+        assert not any("sock" in str(mount) for mount in service.get("volumes", [])), name
+        assert "healthcheck" in service and "mem_limit" in service, name
+        if name != "caddy":
+            assert not service.get("ports"), name
+    assert not any(s.get("ports") for s in base["services"].values())
+    caddy_ports = defaults["services"]["caddy"]["ports"]
+    assert len(caddy_ports) == 2
+    assert all(port["host_ip"] == "127.0.0.1" for port in caddy_ports)
+
+    for name in ["rss-bridge", "rsshub", "redis"]:
+        networks = defaults["services"][name]["networks"]
+        assert all(defaults["networks"][n].get("internal") for n in networks), name
+    assert {name for name, service in base["services"].items() if "cache" in service["networks"]} == {"rsshub", "redis"}
+
+    persistent_mounts = {
+        mount["target"] for mount in base["services"]["freshrss"]["volumes"]
+        if mount["type"] == "volume"
+    }
+    assert persistent_mounts == {"/var/www/FreshRSS/data", "/var/www/FreshRSS/extensions"}
+
+    localized = resolved(
+        "compose.standalone.yaml", AWARENESS_LOCALE="nb", AWARENESS_TZ="America/New_York",
+        AWARENESS_FRESHRSS_HOST="reader.localhost", AWARENESS_FRESHRSS_PORT="9081",
+    )["services"]["glance"]
+    assert localized["environment"]["TZ"] == "America/New_York"
+    assert localized["environment"]["FRESHRSS_URL"] == "http://reader.localhost:9081"
+    assert any(mount["source"].endswith("/config/glance/nb") for mount in localized["volumes"])
+
+    generators = ["-f", "compose.generators.yaml"]
+    without_key = subprocess.run(
+        [*COMPOSE, *generators, "config", "--quiet"],
+        env={**os.environ, "AWARENESS_RSSHUB_ACCESS_KEY": ""},
+        text=True, capture_output=True,
+    )
+    assert without_key.returncode != 0 and "AWARENESS_RSSHUB_ACCESS_KEY" in without_key.stderr
+    enabled = resolved("compose.generators.yaml", AWARENESS_RSSHUB_ACCESS_KEY="test-fixture")
+    assert set(enabled["services"]["rsshub"]["networks"]) == {"observations", "cache", "hub-egress"}
+    assert set(enabled["services"]["rss-bridge"]["networks"]) == {"observations", "bridge-egress"}
+    assert not any(s.get("ports") for s in enabled["services"].values())
+    assert not Path("config/rss-bridge/whitelist.txt").read_text().strip()
+
+
+def verify_dashboard_and_packs():
+    pages = {
+        "en": ["Today", "News", "Local", "Business", "Technology", "Operational status"],
+        "nb": ["I dag", "Nyheter", "Lokalt", "Næringsliv", "Teknologi", "Driftsstatus"],
+    }
+    slugs = ["today", "news", "local", "business", "technology", "status"]
+    feeds_by_locale = {}
+    for locale, names in pages.items():
+        dashboard = yaml.load(Path(f"config/glance/{locale}/glance.yml").read_text(), Loader=UniqueKeysLoader)
+        assert [page["name"] for page in dashboard["pages"]] == names
+        assert [page["slug"] for page in dashboard["pages"]] == slugs
+        widgets = [widget for page in dashboard["pages"] for col in page["columns"] for widget in col["widgets"]]
+        feeds = [feed for widget in widgets for feed in widget.get("feeds", [])]
+        assert all(feed["title"] and urlsplit(feed["url"]).scheme == "https" for feed in feeds)
+        assert any(widget.get("timezones", [{}])[0].get("timezone") == "${TZ}" for widget in widgets)
+        feeds_by_locale[locale] = {feed["url"] for feed in feeds}
+
+    opml = ElementTree.parse("packs/starter.opml").getroot()
+    assert opml.tag == "opml" and opml.get("version") == "2.0" and opml.findtext("head/title")
+    packs = opml.findall("body/outline")
+    assert [pack.attrib["text"] for pack in packs] == ["Norway / Norge", "Business / Næringsliv", "IT"]
+    subscriptions = [feed for pack in packs for feed in pack.findall("outline")]
+    urls = {feed.attrib["xmlUrl"] for feed in subscriptions}
+    assert len(urls) == len(subscriptions) and urls == feeds_by_locale["nb"]
+    assert all(pack.findall("outline") for pack in packs)
+    for feed in subscriptions:
+        assert feed.get("type") == "rss" and feed.get("text")
+        for attr in ("xmlUrl", "htmlUrl"):
+            url = urlsplit(feed.attrib[attr])
+            assert url.scheme == "https" and url.hostname and not url.username and not url.password
+
+
+if __name__ == "__main__":
+    os.chdir(ROOT)
+    for path in [*ROOT.glob("compose*.yaml"), *ROOT.glob("config/glance/*/*.yml"),
+                 *ROOT.glob(".github/workflows/*.yml")]:
+        yaml.load(path.read_text(), Loader=UniqueKeysLoader)
+    verify_compose()
+    verify_dashboard_and_packs()
+    print("Compose topology, YAML, both locales, and OPML passed.")

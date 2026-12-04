@@ -1,0 +1,14 @@
+{
+	admin off
+	auto_https off
+}
+
+http://{$GLANCE_HOST:localhost}:8080 {
+	respond /healthz 200
+	reverse_proxy glance:8080
+}
+
+http://{$FRESHRSS_HOST:localhost}:8081 {
+	respond /healthz 200
+	reverse_proxy freshrss:80
+}

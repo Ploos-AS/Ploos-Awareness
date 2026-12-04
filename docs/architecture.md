@@ -8,7 +8,7 @@ standalone host and in Ploos Edge. Standalone mode supplies its own local
 ingress and administration. Edge mode may supply ingress and lifecycle
 management through explicit interfaces. See [deployment](deployment.md).
 
-Native components will use Go. The initial deployment format will be Compose.
+Native components will use Go. The reference deployment uses Compose.
 The project [records its decisions](adr/0001-local-first.md) in ADRs.
 
 ## Information flow
@@ -46,14 +46,21 @@ also applies to last-known-good data. A briefing built from incomplete data
 explicitly names the affected scope. See [data sources](data-sources.md)
 and [privacy](privacy.md).
 
-## Candidate reference stack
+## Initial reference deployment
 
-Evaluate Glance first for a feed-oriented dashboard and Homepage as an
-alternative for service-oriented views. Compare both against the source
-attribution, freshness, and localization requirements before choosing.
+Glance provides a bilingual dashboard and reads publisher feeds directly.
+FreshRSS stores subscriptions and previously fetched articles in SQLite.
+RSS-Bridge and RSSHub are optional feed producers for reviewed integrations.
+Redis is a private RSSHub cache. The [standalone overlay](deployment.md)
+adds Caddy and loopback listeners while Edge can supply its own ingress.
 
-Evaluate FreshRSS for aggregation, RSS-Bridge and RSSHub for approved sources
-without native feeds, and ChangeDetection.io for page diffs. Evaluate ntfy for
-local notifications, Uptime Kuma for operational probes, and Caddy for
-standalone ingress. Keep components replaceable through documented interfaces.
+Dashboard widgets report article ages and local service reachability.
+Durable source snapshots, per-source freshness policy, automated briefings,
+and notifications remain part of the target information flow.
+
+## Further candidate evaluation
+
+Evaluate Homepage for service-oriented views, ChangeDetection.io for page
+diffs, ntfy for local notifications, and Uptime Kuma for operational probes.
+Keep components replaceable through documented interfaces.
 See the [licensing evaluation](third-party-licensing.md) for adoption gates.

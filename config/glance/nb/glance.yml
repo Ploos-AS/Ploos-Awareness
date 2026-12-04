@@ -1,0 +1,100 @@
+branding:
+  app-name: Ploos Awareness
+  logo-text: Ploos Awareness
+
+pages:
+  - name: I dag
+    slug: today
+    columns:
+      - size: small
+        widgets:
+          - type: clock
+            title: Lokal tid
+            hour-format: 24h
+            timezones:
+              - timezone: ${TZ}
+                label: Lokal tid
+          - type: calendar
+            title: Kalender
+            first-day-of-week: monday
+      - size: full
+        widgets:
+          - type: bookmarks
+            title: Start her
+            groups:
+              - links:
+                  - title: Abonnementer i FreshRSS
+                    url: ${FRESHRSS_URL}
+                  - title: Siste publiseringer fra Statistisk sentralbyrå
+                    url: https://www.ssb.no
+          - type: rss
+            title: Siste offentlige oppdateringer
+            cache: 30m
+            limit: 8
+            feeds:
+              - title: Statistisk sentralbyrå (SSB)
+                url: https://www.ssb.no/rss/
+              - title: UK National Cyber Security Centre
+                url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
+  - name: Nyheter
+    slug: news
+    columns:
+      - size: full
+        widgets:
+          - type: rss
+            title: Nasjonale oppdateringer
+            cache: 30m
+            feeds:
+              - title: Statistisk sentralbyrå (SSB)
+                url: https://www.ssb.no/rss/
+  - name: Lokalt
+    slug: local
+    columns:
+      - size: full
+        widgets:
+          - type: bookmarks
+            title: Kommunale oppdateringer (Oslo som eksempel)
+            groups:
+              - links:
+                  - title: Nyheter og pressemeldinger fra Oslo kommune
+                    url: https://aktuelt.oslo.kommune.no/
+  - name: Næringsliv
+    slug: business
+    columns:
+      - size: full
+        widgets:
+          - type: rss
+            title: Arbeid og lønn
+            cache: 30m
+            feeds:
+              - title: Statistisk sentralbyrå (SSB)
+                url: https://www.ssb.no/rss/arbeid-og-lonn
+  - name: Teknologi
+    slug: technology
+    columns:
+      - size: full
+        widgets:
+          - type: rss
+            title: Nyheter og råd om digital sikkerhet
+            cache: 30m
+            feeds:
+              - title: UK National Cyber Security Centre
+                url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
+  - name: Driftsstatus
+    slug: status
+    columns:
+      - size: full
+        widgets:
+          - type: monitor
+            title: Tilgjengelighet for interne tjenester
+            cache: 1m
+            sites:
+              - title: FreshRSS
+                url: ${FRESHRSS_URL}
+                check-url: http://freshrss/
+              - title: RSS-Bridge
+                url: /status
+                check-url: http://rss-bridge/
+              - title: RSSHub
+                url: /status
+                check-url: http://rsshub:1200/

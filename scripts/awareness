@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+compose=(docker compose -f compose.yaml -f compose.standalone.yaml)
+if [[ -f .env ]]; then
+    compose+=(--env-file .env)
+else
+    compose+=(--env-file .env.example)
+fi
+
+case "${1:-}" in
+    start)
+        exec "${compose[@]}" up -d --wait --wait-timeout 180
+        ;;
+    stop)
+        exec "${compose[@]}" stop
+        ;;
+    status)
+        exec "${compose[@]}" ps --all
+        ;;
+    validate)
+        exec "${compose[@]}" config --quiet
+        ;;
+    *)
+        printf 'Usage: %s {start|stop|status|validate}\n' "$0" >&2
+        exit 2
+        ;;
+esac
