@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+secrets/
+data/
+backups/
+*.pem
+*.key
+*.log
+*.test
+coverage.out
+bin/
+dist/
+node_modules/
+.DS_Store
