@@ -8,6 +8,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/Ploos-AS/Ploos-Awareness/internal/manifest"
 )
 
 func fixture(t *testing.T) string {
@@ -83,7 +85,7 @@ func TestRead(t *testing.T) {
 		})
 	}
 
-	for _, data := range []string{"", data + "\n---\nextra: document\n", strings.Repeat("x", maxManifestBytes+1)} {
+	for _, data := range []string{"", data + "\n---\nextra: document\n", strings.Repeat("x", manifest.MaxBytes+1)} {
 		if _, err := Read(strings.NewReader(data)); err == nil {
 			t.Fatal("accepted empty, multiple, or oversized document")
 		}

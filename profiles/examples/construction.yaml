@@ -1,0 +1,20 @@
+schema_version: '0.1'
+id: construction
+version: 0.1.0
+status: illustrative
+name:
+  en: Construction
+  nb: Bygg og anlegg
+description:
+  en: Example profile for planning, public tenders and labour statistics.
+  nb: Eksempelprofil for planlegging, offentlige anbud og arbeidsmarkedsstatistikk.
+packs:
+  - id: construction
+    version: 0.1.0
+  - id: business
+    version: 0.1.0
+preferred_language: nb
+timezone: Europe/Oslo
+geographic_scope:
+  kind: country
+  country: 'NO'

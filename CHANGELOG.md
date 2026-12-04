@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added offline pack composition with versioned YAML profiles, validated
+  overrides, deterministic reports, FreshRSS OPML, and checksum lockfiles.
+- Added three deployable and six illustrative reference profiles.
+
 - Added Pack Registry v0.1 with offline discovery, versioned releases,
   dependency resolution, filtering, checksums, and JSON export.
 

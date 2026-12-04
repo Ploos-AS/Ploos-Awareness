@@ -44,6 +44,7 @@ and Ploos Edge integration.
 - [Awareness packs](docs/awareness-packs.md)
 - [Pack Specification v0.1](docs/pack-specification.md)
 - [Pack Registry v0.1](docs/pack-registry.md)
+- [Pack Composition v0.1](docs/pack-composition.md)
 - [Deployment](docs/deployment.md)
 - [Third-party licensing](docs/third-party-licensing.md)
 - [Privacy](docs/privacy.md)

@@ -1,0 +1,23 @@
+schema_version: '0.1'
+id: it-professional
+version: 0.1.0
+status: deployable
+name:
+  en: IT Professional
+  nb: IT-fagperson
+description:
+  en: Public cybersecurity guidance and Norwegian statistical context.
+  nb: Offentlige råd om digital sikkerhet og norsk statistikk.
+packs:
+  - id: it
+    version: 0.1.0
+  - id: norway
+    version: 0.1.0
+preferred_language: en
+timezone: Europe/Oslo
+geographic_scope:
+  kind: global
+source_priority_overrides:
+  it/ncsc-public-updates: high
+dashboard_section_order:
+  - it/cybersecurity

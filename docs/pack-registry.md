@@ -54,7 +54,8 @@ given. `versions` lists the versions for one ID.
 requested release. Dependencies require exact local versions. Missing
 releases, cycles, and conflicting versions of the same dependency in one
 closure fail validation. Resolution does not merge sources, combine
-rules, or install packs.
+rules, or install packs. Use [profiles](pack-composition.md) to compose
+a selected closure and review its effective settings.
 
 ## Status, filters, and export
 

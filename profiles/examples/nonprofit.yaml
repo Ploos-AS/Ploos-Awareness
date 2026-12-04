@@ -1,0 +1,20 @@
+schema_version: '0.1'
+id: nonprofit
+version: 0.1.0
+status: illustrative
+name:
+  en: Nonprofit
+  nb: Ideell organisasjon
+description:
+  en: Example profile for funding opportunities and national context.
+  nb: Eksempelprofil for finansieringsmuligheter og nasjonal statistikk.
+packs:
+  - id: nonprofit
+    version: 0.1.0
+  - id: norway
+    version: 0.1.0
+preferred_language: nb
+timezone: Europe/Oslo
+geographic_scope:
+  kind: country
+  country: 'NO'
