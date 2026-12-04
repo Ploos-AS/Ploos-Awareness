@@ -32,7 +32,8 @@ The project [records its decisions](adr/0001-local-first.md) in ADRs.
 
 Store timestamps in UTC and display them in the user's time zone and locale.
 Localize interface labels, source state, briefing templates, and pack metadata
-for English and Norwegian Bokmål. Preserve source text and its language.
+for English and Norwegian Bokmål. Glance also has a Nynorsk configuration.
+Preserve source text and its language.
 
 ## Failure and retention
 
@@ -48,7 +49,7 @@ and [privacy](privacy.md).
 
 ## Initial reference deployment
 
-Glance provides a bilingual dashboard and reads publisher feeds directly.
+Glance provides a localized dashboard and reads publisher feeds directly.
 FreshRSS stores subscriptions and previously fetched articles in SQLite.
 RSS-Bridge and RSSHub are optional feed producers for reviewed integrations.
 Redis is a private RSSHub cache. The [standalone overlay](deployment.md)
