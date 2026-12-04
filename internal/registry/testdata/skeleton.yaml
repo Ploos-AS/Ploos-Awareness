@@ -1,0 +1,27 @@
+# Synthetic base for registry tests. No external endpoints or credentials.
+schema_version: "0.1"
+status: illustrative
+id: sample
+version: 1.0.0
+name:
+  en: Sample local pack
+  nb: Lokal eksempelpakke
+description:
+  en: Sample catalogue metadata
+  nb: Eksempel på katalogmetadata
+publisher: {name: Example publisher}
+license: MIT
+category: geographic
+languages: [en, nb]
+geographic_scope:
+  kind: municipality
+  country: "NO"
+  name: {en: Example municipality, nb: Eksempelkommune}
+dependencies: []
+information_categories:
+  - {id: updates, name: {en: Updates, nb: Oppdateringer}}
+sources: []
+priority: normal
+tags: [sample]
+dashboard_sections: []
+notification_rules: []

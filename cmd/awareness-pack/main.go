@@ -12,7 +12,7 @@ import (
 	"github.com/Ploos-AS/Ploos-Awareness/internal/pack"
 )
 
-const usage = "Usage: awareness-pack {validate|opml [-locale en]|inventory} PACK.yaml [PACK.yaml ...]"
+const usage = "Usage: awareness-pack {validate|opml [-locale en]|inventory} PACK.yaml [PACK.yaml ...]\n" + registryUsage
 
 var localePattern = regexp.MustCompile(`^[a-z]{2,3}(-[A-Z]{2})?$`)
 
@@ -28,6 +28,9 @@ func run(args []string, out io.Writer) error {
 		return errors.New(usage)
 	}
 	command := args[0]
+	if command == "registry" {
+		return registryCommand(args[1:], out)
+	}
 	options := flag.NewFlagSet(command, flag.ContinueOnError)
 	options.SetOutput(io.Discard)
 	var locale string

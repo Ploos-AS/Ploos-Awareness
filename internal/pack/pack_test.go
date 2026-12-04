@@ -125,7 +125,7 @@ func TestURLs(t *testing.T) {
 func TestCompose(t *testing.T) {
 	p := loadPack(t, fixture(t))
 	other := Pack{ID: "dependency", Version: "2.0.0"}
-	p.Dependencies = []dependency{{other.ID, other.Version}}
+	p.Dependencies = []Dependency{{other.ID, other.Version}}
 	if err := Compose([]Pack{p, other}); err != nil {
 		t.Fatal(err)
 	}
@@ -137,7 +137,7 @@ func TestCompose(t *testing.T) {
 		{"missing", []Pack{p}, "requires dependency"},
 		{"wrong-version", []Pack{p, {ID: other.ID, Version: "1.0.0"}}, "requires dependency"},
 		{"duplicate-pack", []Pack{p, p}, "duplicate pack ID"},
-		{"cycle", []Pack{p, {ID: other.ID, Version: other.Version, Dependencies: []dependency{{p.ID, p.Version}}}}, "dependency cycle"},
+		{"cycle", []Pack{p, {ID: other.ID, Version: other.Version, Dependencies: []Dependency{{p.ID, p.Version}}}}, "dependency cycle"},
 		{"duplicate-url", []Pack{p, {ID: other.ID, Version: other.Version, Sources: p.Sources}}, "duplicate source URL"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added Pack Registry v0.1 with offline discovery, versioned releases,
+  dependency resolution, filtering, checksums, and JSON export.
+
 - Added Pack Specification v0.1, an offline Go validator, deterministic
   FreshRSS OPML and JSON exports, three starter packs, and seven
   illustrative pack templates.

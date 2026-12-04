@@ -26,6 +26,12 @@
     "schema_version": {
       "const": "0.1"
     },
+    "status": {
+      "enum": [
+        "illustrative",
+        "usable"
+      ]
+    },
     "id": {
       "$ref": "#/$defs/id"
     },
