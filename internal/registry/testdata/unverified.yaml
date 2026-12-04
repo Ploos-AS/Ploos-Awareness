@@ -1,0 +1,29 @@
+# Synthetic unverified link. No network requests are made.
+schema_version: "0.1"
+status: usable
+id: reference-link
+version: 1.0.0
+name: {en: Reference link}
+description: {en: Example of a locally declared reference}
+publisher: {name: Example publisher}
+license: MIT
+category: custom
+languages: [en]
+geographic_scope: {kind: global}
+dependencies: []
+information_categories:
+  - {id: references, name: {en: References}}
+sources:
+  - id: general-reference
+    name: {en: General reference}
+    type: manual-link
+    url: https://publisher.example/reference
+    category: references
+    attribution: {publisher: Example publisher, url: "https://publisher.example/"}
+    license: {identifier: CC-BY-4.0, terms_url: "https://publisher.example/terms"}
+    verification: {status: unverified}
+    priority: normal
+priority: normal
+tags: [reference]
+dashboard_sections: []
+notification_rules: []

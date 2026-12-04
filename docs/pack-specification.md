@@ -25,6 +25,10 @@ localized name or description. Set `geographic_scope.kind` to `global`,
 municipality scopes require a two-letter uppercase country code. Region,
 municipality, and custom scopes also require a localized scope name.
 
+Declare `status` as `illustrative` or `usable` when publishing to the
+[local registry](pack-registry.md). A usable pack has at least one
+information source. Status is optional for existing standalone manifests.
+
 Use `information_categories` for topic IDs and translated names. Each
 source points to a category. `dashboard_sections` group categories by ID
 and `notification_rules` refer to source IDs. Rules may describe

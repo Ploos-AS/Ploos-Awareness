@@ -1,4 +1,5 @@
 schema_version: '0.1'
+status: illustrative
 id: tourism
 version: 0.1.0
 name:

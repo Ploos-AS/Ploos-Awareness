@@ -16,9 +16,10 @@
 ## Pack specification and distribution
 
 - Validate v0.1 manifests and generate a source inventory and importable OPML.
+- Discover and inspect versioned releases through the local registry.
 - Review and populate illustrative packs using publisher evidence and terms.
-- Define signed distribution, local overrides, and update review before
-  implementing automated installation.
+- Explore remote registries, signed metadata, and customer-specific
+  update channels before implementing automated installation.
 
 ## Awareness workflows
 

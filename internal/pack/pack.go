@@ -43,19 +43,25 @@ type named struct {
 }
 
 type Pack struct {
-	ID                    string         `json:"id"`
-	Version               string         `json:"version"`
-	Name                  localized      `json:"name"`
-	Description           localized      `json:"description"`
-	Publisher             publisher      `json:"publisher"`
-	Languages             []string       `json:"languages"`
-	GeographicScope       scope          `json:"geographic_scope"`
-	Dependencies          []dependency   `json:"dependencies"`
-	InformationCategories []named        `json:"information_categories"`
-	Sources               []Source       `json:"sources"`
-	DashboardSections     []section      `json:"dashboard_sections"`
-	NotificationRules     []notification `json:"notification_rules"`
-	Configuration         []requirement  `json:"configuration_requirements"`
+	SchemaVersion         string          `json:"schema_version"`
+	Status                string          `json:"status,omitempty"`
+	Category              string          `json:"category"`
+	License               string          `json:"license"`
+	Priority              string          `json:"priority"`
+	Tags                  []string        `json:"tags"`
+	ID                    string          `json:"id"`
+	Version               string          `json:"version"`
+	Name                  localized       `json:"name"`
+	Description           localized       `json:"description"`
+	Publisher             publisher       `json:"publisher"`
+	Languages             []string        `json:"languages"`
+	GeographicScope       GeographicScope `json:"geographic_scope"`
+	Dependencies          []Dependency    `json:"dependencies"`
+	InformationCategories []named         `json:"information_categories"`
+	Sources               []Source        `json:"sources"`
+	DashboardSections     []section       `json:"dashboard_sections"`
+	NotificationRules     []notification  `json:"notification_rules"`
+	Configuration         []requirement   `json:"configuration_requirements,omitempty"`
 }
 
 type publisher struct {
@@ -63,11 +69,13 @@ type publisher struct {
 	URL  string `json:"url,omitempty"`
 }
 
-type scope struct {
-	Name localized `json:"name"`
+type GeographicScope struct {
+	Kind    string    `json:"kind"`
+	Country string    `json:"country,omitempty"`
+	Name    localized `json:"name,omitempty"`
 }
 
-type dependency struct {
+type Dependency struct {
 	ID      string `json:"id"`
 	Version string `json:"version"`
 }
@@ -79,13 +87,16 @@ type section struct {
 
 type requirement struct {
 	named
+	Kind        string    `json:"kind"`
+	Required    bool      `json:"required"`
 	Description localized `json:"description"`
 }
 
 type notification struct {
-	ID      string   `json:"id"`
-	Event   string   `json:"event"`
-	Sources []string `json:"sources"`
+	Priority string   `json:"priority"`
+	ID       string   `json:"id"`
+	Event    string   `json:"event"`
+	Sources  []string `json:"sources"`
 }
 
 type Source struct {

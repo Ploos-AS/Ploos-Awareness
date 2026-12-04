@@ -13,6 +13,10 @@ import (
 )
 
 func (p Pack) validate() error {
+	if p.Status == "usable" && len(p.Sources) == 0 {
+		return errors.New("usable pack must declare at least one source")
+	}
+
 	checkName := func(field string, names localized) error {
 		if len(names) != len(p.Languages) {
 			return fmt.Errorf("%s must contain exactly the declared languages", field)
