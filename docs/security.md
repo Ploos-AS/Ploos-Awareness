@@ -54,3 +54,14 @@ password and stores no durable application data.
 Protect `.env`, FreshRSS storage, backups, and subscription exports.
 A generated feed URL can carry a route credential. Do not put these in
 a committed OPML file or a dashboard shared with other users.
+
+## Native engine foundation
+
+The optional Engine Foundation service has no host port and is attached only to
+the internal Compose `observations` network. It is not routed by Caddy. Its
+reference configuration disables outbound access and no live adapter is present.
+Container settings use a non-root UID, read-only root filesystem, dropped
+capabilities, no Docker socket, and a dedicated persistent data volume. Do not
+add ingress until API authentication and an access policy are designed. Future
+network adapters must resolve and re-check destinations through redirects and
+block loopback, private, link-local, and metadata ranges.

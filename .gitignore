@@ -4,6 +4,10 @@
 secrets/
 data/
 backups/
+*.db
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
 *.pem
 *.key
 *.log

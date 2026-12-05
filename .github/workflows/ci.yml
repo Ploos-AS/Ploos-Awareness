@@ -26,6 +26,7 @@ jobs:
             CHANGELOG.md
             ROADMAP.md
             .gitignore
+            .dockerignore
             docs/architecture.md
             docs/data-sources.md
             docs/awareness-packs.md
@@ -61,6 +62,10 @@ jobs:
             tests/configuration.py
             go.mod
             go.sum
+            Dockerfile.engine
+            config/engine.yaml
+            docs/engine/README.md
+            internal/engine/config.schema.json
             docs/pack-specification.md
             docs/pack-registry.md
             docs/pack-composition.md
@@ -88,9 +93,10 @@ jobs:
         with:
           go-version: '1.25.x'
           cache-dependency-path: go.sum
-      - name: Test pack validator and exports
+      - name: Test pack validator, engine and exports
         run: |
-          go test -mod=readonly ./...
+          go test -race -mod=readonly ./...
+          go build -mod=readonly -o "$RUNNER_TEMP/awareness-engine" ./cmd/awareness-engine
           go build -mod=readonly -o "$RUNNER_TEMP/awareness-pack" ./cmd/awareness-pack
           for manifest in packs/starter/*.yaml packs/starter/releases/*.yaml packs/examples/*.yaml; do
             "$RUNNER_TEMP/awareness-pack" validate "$manifest"
@@ -150,6 +156,11 @@ jobs:
         run: |
           docker run --rm --network none -v "$PWD:/workspace:ro" \
             ghcr.io/gitleaks/gitleaks:v8.30.1 dir /workspace --redact
+      - name: Validate engine Compose service and build images
+        run: |
+          docker compose --profile engine config --quiet
+          docker compose --profile engine build awareness-engine
+          docker buildx build --platform linux/arm64 -f Dockerfile.engine .
       - name: Validate upstream configurations
         shell: bash
         run: |
@@ -170,6 +181,8 @@ jobs:
           YAML
           compose=(docker compose -f compose.yaml -f compose.standalone.yaml -f "$RUNNER_TEMP/offline-publishers.yaml")
           "${compose[@]}" up -d --wait --wait-timeout 180
+          docker compose -f compose.yaml --profile engine up -d --build --wait --wait-timeout 90 awareness-engine
+          docker compose -f compose.yaml --profile engine exec -T awareness-engine wget -q -O - http://127.0.0.1:8080/healthz | grep -Fq '"status":"ok"'
           for page in today news local business technology status norway sirdal church business-awareness; do
             curl --max-time 30 --fail --silent --show-error "http://localhost:8080/$page" >/dev/null
           done

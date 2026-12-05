@@ -90,3 +90,16 @@ Skatteetaten feed terms plus each manual publisher link. Pack metadata is MIT
 licensed; that grant does not cover publisher content. Lovdata RSS is excluded
 from the usable business pack because the publisher's service terms restrict
 use to private, noncommercial purposes.
+
+## Native engine SQLite driver
+
+The optional engine pins `modernc.org/sqlite` v1.59.0, a pure-Go SQLite
+driver released under BSD-3-Clause. Its module dependencies include their
+respective licenses; review the pinned module license files and notices before
+redistributing built images. SQLite itself is in the public domain. The driver is
+pinned because it supports the project Go 1.25 baseline; newer releases may
+require a newer Go toolchain.
+
+- [modernc.org/sqlite v1.59.0 source and license](https://github.com/modernc-org/sqlite/tree/v1.59.0)
+- [Go package documentation](https://pkg.go.dev/modernc.org/sqlite@v1.59.0)
+- [Third-party license inventory](https://github.com/modernc-org/sqlite/blob/v1.59.0/LICENSE-3RD-PARTY.md)
