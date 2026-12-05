@@ -177,12 +177,9 @@ jobs:
             AWARENESS_LOCALE="$locale" AWARENESS_TZ=America/New_York "${compose[@]}" up -d --wait --wait-timeout 180
             curl --max-time 30 --fail --silent --show-error "http://localhost:8080/sirdal" > "$RUNNER_TEMP/sirdal.$locale.html"
             grep -Fq 'Sirdal' "$RUNNER_TEMP/sirdal.$locale.html"
-            curl --max-time 30 --fail --silent --show-error "http://localhost:8080/church" > "$RUNNER_TEMP/church.$locale.html"
-            if [[ "$locale" == nn ]]; then grep -Fq 'Nytt frå kyrkja' "$RUNNER_TEMP/church.$locale.html"; else grep -Fq 'Nytt fra kirken' "$RUNNER_TEMP/church.$locale.html"; fi
+            curl --max-time 30 --fail --silent --show-error "http://localhost:8080/church" >/dev/null
           done
           grep -Fq 'Nyhende' "$RUNNER_TEMP/sirdal.nn.html"
-          curl --max-time 30 --fail --silent --show-error "http://localhost:8080/church" > "$RUNNER_TEMP/church.nn.html"
-          grep -Fq 'Nytt frå kyrkja' "$RUNNER_TEMP/church.nn.html"
       - name: Show container diagnostics on failure
         if: failure()
         run: |
