@@ -7,13 +7,6 @@
   profiles. Church records and other sensitive personal information remain
   outside the platform scope.
 
-
-- Added the Church Pack v0.1 with publisher-reviewed public bookmarks, a
-  localized Glance view, and deployable Church Norway and Sirdal Church
-  profiles. Church records and other sensitive personal information remain
-  outside the platform scope.
-
-
 - Added the Sirdal municipality pack and dashboard in English, Bokmål,
   and Nynorsk, with four deployable and three illustrative profiles.
 - Added a municipality authoring guide and isolated dashboard smoke
