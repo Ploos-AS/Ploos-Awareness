@@ -125,6 +125,8 @@ the profile refresh metadata. FreshRSS polling is configured separately.
 
 ## Future integration inventory
 
+<!-- markdownlint-disable MD013 -->
+
 These are candidate work items, not live deadline or opportunity data:
 
 | Need | Candidate publisher or interface | Current status |
@@ -135,6 +137,8 @@ These are candidate work items, not live deadline or opportunity data:
 | Tax reporting deadlines | Skatteetaten business tax calendar RSS | Feed is enabled; no deadline completeness, applicability, or reminder guarantees. |
 | Economic indicators | SSB feeds, Norges Bank statistics and rates | SSB feeds are in Norway and Business packs; Norges Bank is a bookmark. No API adapter. |
 | Business-specific monitoring | Operator-selected publisher or official regulator pages | No website scraping or automatic change monitoring is added here. |
+
+<!-- markdownlint-enable MD013 -->
 
 Future adapters must use documented public endpoints, respect rate and reuse
 terms, avoid customer financial data, and preserve publisher attribution,

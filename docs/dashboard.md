@@ -29,9 +29,10 @@ and upstream feed items keep their original language.
   RSS-Bridge, and RSSHub. Use the lifecycle status command for Redis and
   container health.
 
-Glance displays publisher names, publication ages when supplied, and
-links to original items. Feed widgets refresh on demand with a per-widget cache (30 minutes by default;
-the Business Pack reference widgets use 60 minutes). A widget outage does not take down the navigation or other pages.
+Glance displays publisher names, publication ages when supplied, and links to
+original items. Feed widgets refresh on demand with a per-widget cache (30
+minutes by default; the Business Pack reference widgets use 60 minutes). A widget
+outage does not take down the navigation or other pages.
 Use FreshRSS for subscriptions and durable history, including articles
 already fetched when an upstream source goes offline.
 
