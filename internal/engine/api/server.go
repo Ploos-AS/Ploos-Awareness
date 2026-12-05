@@ -132,7 +132,7 @@ func (s *Server) items(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	q := r.URL.Query()
-	limit, err := queryInt(q.Get("limit"), 50)
+	limit, err := queryInt(q.Get("limit"), min(50, s.MaxPageSize))
 	if err != nil || limit < 1 || limit > s.MaxPageSize {
 		writeError(w, 400, "invalid_pagination", "limit is outside allowed bounds")
 		return

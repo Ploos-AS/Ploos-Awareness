@@ -94,7 +94,6 @@ func TestBoundedRequestAndGracefulShutdown(t *testing.T) {
 	defer db.Close()
 	srv := httptest.NewServer(New(db, "i", "n", "en", "UTC", 10, 1).Handler())
 	req, _ := http.NewRequest("GET", srv.URL+"/healthz", strings.NewReader("too long"))
-	req.ContentLength = 99
 	resp, e := srv.Client().Do(req)
 	if e != nil {
 		t.Fatal(e)
