@@ -1,0 +1,26 @@
+schema_version: "0.1"
+instance:
+  id: standalone-reference
+  name: Ploos Awareness Reference
+profile:
+  file: profiles/starter/norway.yaml
+  lockfile: profiles/exports/norway/composition.lock.json
+  pack_roots:
+    - packs/starter
+language: en
+timezone: Europe/Oslo
+storage:
+  path: /var/lib/awareness/engine.db
+  retention_days: 90
+  source_health_days: 90
+http:
+  listen: 0.0.0.0:8080
+  read_header_timeout_seconds: 5
+  idle_timeout_seconds: 60
+  max_request_bytes: 16384
+  max_page_size: 100
+sources:
+  enabled: []
+network_access:
+  mode: disabled
+  allowed_hosts: []

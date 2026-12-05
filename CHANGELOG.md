@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the optional Go Engine Foundation v0.1: strict deployment configuration using existing deployable profiles and lockfiles, normalized information and health models, pure-Go SQLite persistence, a deterministic fixture adapter, read-only JSON API, and a private non-root Compose service. No polling or live data adapters are included.
+
 - Added Business Pack v0.1.1 with three documented publisher RSS feeds,
   14 direct bookmarks, English/Bokmål/Nynorsk labels, three composed
   business profiles, and deterministic subscription and provenance exports.

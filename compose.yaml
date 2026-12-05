@@ -133,6 +133,49 @@ services:
       test: [CMD, redis-cli, ping]
     mem_limit: 128m
 
+  awareness-engine:
+    image: ploos-awareness-engine:0.1.0
+    build:
+      context: .
+      dockerfile: Dockerfile.engine
+    profiles: [engine]
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    cap_drop: [ALL]
+    user: "65532:65532"
+    environment:
+      TZ: ${AWARENESS_TZ:-Europe/Oslo}
+    command: ["-config", "/etc/awareness/engine.yaml", "-root", "/app"]
+    volumes:
+      - awareness-engine-data:/var/lib/awareness
+      - type: bind
+        source: ./config/engine.yaml
+        target: /etc/awareness/engine.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./profiles
+        target: /app/profiles
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./packs
+        target: /app/packs
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - observations
+    healthcheck:
+      <<: *health
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/readyz]
+    mem_limit: 256m
+    cpus: 0.5
+
 networks:
   frontend:
     internal: true
@@ -146,3 +189,4 @@ networks:
 volumes:
   freshrss-data:
   freshrss-extensions:
+  awareness-engine-data:
