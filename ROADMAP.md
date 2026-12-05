@@ -10,8 +10,7 @@
 - Run the first reference stack with Glance, FreshRSS, private feed generators,
   and a separate Caddy ingress configuration.
 - Validate Ploos Edge installation against its module contract.
-- Maintain the Church Pack source register and review publisher terms.
-- Maintain the Church Pack source register and review publisher terms.
+- Maintain Church and Business Pack source registers and review publisher terms.
 - Apply the Sirdal source verification and authoring pattern to other
   Norwegian municipality packs. Exercise backup, restore,
   retention, and degraded-source behavior during network outages.
@@ -26,10 +25,10 @@
 - Evaluate alert expiry and publisher access rules before adding MET, NVE,
   traffic, or public-register adapters.
 - Review and populate illustrative packs using publisher evidence and terms.
-- Add verified church feeds only when publisher documentation, terms, and
-  runtime support are available.
-- Add verified church feeds only when publisher documentation, terms, and
-  runtime support are available.
+- Add verified organization and business feeds only when publisher
+  documentation, terms, and runtime support are available.
+- Evaluate supported integrations for grant, procurement, regulatory, tax
+  reporting, economic indicator, and business-specific monitoring needs.
 - Explore remote registries, signed metadata, and customer-specific
   update channels before implementing automated installation.
 

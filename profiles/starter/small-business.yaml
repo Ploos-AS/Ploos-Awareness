@@ -1,16 +1,16 @@
 schema_version: '0.1'
 id: small-business
-version: 0.1.1
+version: 0.1.2
 status: deployable
 name:
-  en: Small Business
-  nb: Småbedrift
+  en: Small Business Norway
+  nb: Småbedrift Norge
 description:
   en: Trade, labour and cybersecurity updates for a small organization.
-  nb: Næringsliv, arbeidsmarked og digital sikkerhet for en liten organisasjon.
+  nb: Næringsliv, arbeidsmarked og digital sikkerhet for en liten norsk virksomhet.
 packs:
   - id: business
-    version: 0.1.0
+    version: 0.1.1
   - id: it
     version: 0.1.0
   - id: norway
@@ -24,8 +24,34 @@ source_priority_overrides:
   business/ssb-labour-and-wages: high
 refresh_interval_overrides:
   business/ssb-labour-and-wages: 60
+enabled_categories:
+  - business/business-administration
+  - business/business-news
+  - business/tax-accounting
+  - business/regulatory-updates
+  - business/employment-workplace-safety
+  - business/grants-funding
+  - business/public-procurement
+  - business/privacy-cybersecurity
+  - business/economic-indicators
+  - business/energy
+  - business/training
+  - business/business-development
+  - it/cybersecurity
+  - norway/business-economy
+  - norway/government-announcements
 dashboard_section_order:
-  - business/labour-and-wages
+  - business/business-administration
+  - business/business-news
+  - business/tax-accounting
+  - business/regulatory-updates
+  - business/employment-workplace-safety
+  - business/grants-funding
+  - business/public-procurement
+  - business/privacy-cybersecurity
+  - business/economic-indicators
+  - business/energy
+  - business/training
   - it/cybersecurity
   - norway/business-economy
   - norway/government-announcements

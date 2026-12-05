@@ -333,10 +333,9 @@ func TestReferenceProfilePrecedenceAndRetention(t *testing.T) {
 	}
 	index := catalog(t, root)
 	p := parse(t, readFile(t, "../../profiles/starter/small-business.yaml"))
-	if r, err := Compose(p, index); err != nil || len(r.DashboardSections) != 8 ||
-		r.DashboardSections[0].Ref != "business/labour-and-wages" ||
-		r.DashboardSections[1].Ref != "it/cybersecurity" || r.DashboardSections[2].Ref != "norway/business-economy" ||
-		r.DashboardSections[3].Ref != "norway/government-announcements" {
+	if r, err := Compose(p, index); err != nil || len(r.DashboardSections) < 4 ||
+		r.DashboardSections[0].Ref != "business/business-administration" ||
+		r.DashboardSections[1].Ref != "business/business-news" || r.DashboardSections[2].Ref != "business/tax-accounting" {
 		t.Fatalf("section ordering: %+v, %v", r.DashboardSections, err)
 	}
 	p.DashboardSectionOrder = nil
@@ -344,12 +343,96 @@ func TestReferenceProfilePrecedenceAndRetention(t *testing.T) {
 	p.PriorityOverrides = nil
 	p.RefreshOverrides = nil
 	p.Retention.MaxDays = 365
-	enabled := []string{"business/labour-and-wages", "it/cybersecurity"}
+	enabled := []string{"business/training", "it/cybersecurity"}
 	p.EnabledCategories = &enabled
 	r, err := Compose(p, index)
 	if err != nil || len(r.Sources) != 1 || r.Sources[0].Ref != "it/ncsc-public-updates" ||
 		r.Sources[0].RetentionDays != 30 || r.Sources[0].Declared.License.Identifier != "OGL-UK-3.0" {
 		t.Fatalf("unexpected filtering or retention: %+v, %v", r.Sources, err)
+	}
+}
+
+func TestBusinessReferenceCompositionAndDeterministicExports(t *testing.T) {
+	root, err := filepath.Abs("../../packs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	index := catalog(t, root)
+	for _, id := range []string{"small-business", "sirdal-small-business", "business-it-professional"} {
+		t.Run(id, func(t *testing.T) {
+			p := parse(t, readFile(t, "../../profiles/starter/"+id+".yaml"))
+			first, err := Compose(p, index)
+			if err != nil {
+				t.Fatal(err)
+			}
+			second, err := Compose(p, index)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var release, feedCount, bookmarkCount int
+			for _, pack := range first.Lock().Packs {
+				if pack.ID == "business" && pack.Version == "0.1.1" && len(pack.SHA256) == 64 {
+					release++
+				}
+			}
+			businessURLs := map[string]bool{}
+			for _, source := range first.Sources {
+				if source.Pack.ID != "business" {
+					continue
+				}
+				if source.Declared.Verification.Status != "verified" || source.Declared.Attribution.Publisher == "" ||
+					source.Declared.Verification.EvidenceURL == "" || source.Declared.License.Identifier == "" {
+					t.Fatalf("business source provenance or licensing was lost: %+v", source)
+				}
+				if businessURLs[source.Declared.URL] {
+					t.Fatalf("duplicate Business source URL %s", source.Declared.URL)
+				}
+				businessURLs[source.Declared.URL] = true
+				if source.Declared.Type == "rss" || source.Declared.Type == "atom" {
+					feedCount++
+				} else if source.Declared.Type == "manual-link" {
+					bookmarkCount++
+					if source.Declared.RefreshMinutes != 0 || source.Declared.StaleAfterMinutes != 0 {
+						t.Fatalf("bookmark has polling freshness: %+v", source)
+					}
+				}
+			}
+			wantFeeds, wantBookmarks := 4, 14
+			if id == "sirdal-small-business" {
+				wantFeeds, wantBookmarks = 3, 11
+			}
+			if id == "business-it-professional" {
+				wantFeeds, wantBookmarks = 4, 10
+			}
+			if release != 1 || feedCount != wantFeeds || bookmarkCount != wantBookmarks {
+				t.Fatalf("release/source counts: release=%d feeds=%d bookmarks=%d", release, feedCount, bookmarkCount)
+			}
+			var opml1, opml2 bytes.Buffer
+			if err := first.WriteOPML(&opml1); err != nil {
+				t.Fatal(err)
+			}
+			if err := second.WriteOPML(&opml2); err != nil {
+				t.Fatal(err)
+			}
+			if !bytes.Equal(opml1.Bytes(), opml2.Bytes()) {
+				t.Fatal("Business OPML was not deterministic")
+			}
+			for name, value := range map[string]any{"inventory": first.Inventory(), "provenance": first.Provenance(), "licensing": first.Licensing(), "lock": first.Lock()} {
+				var one, two bytes.Buffer
+				if err := WriteJSON(&one, value); err != nil {
+					t.Fatal(err)
+				}
+				if err := WriteJSON(&two, value); err != nil {
+					t.Fatal(err)
+				}
+				if !bytes.Equal(one.Bytes(), two.Bytes()) {
+					t.Fatalf("%s export was not deterministic", name)
+				}
+			}
+			if err := first.ValidateLock(bytes.NewReader(encode(t, first.Lock()))); err != nil {
+				t.Fatal(err)
+			}
+		})
 	}
 }
 

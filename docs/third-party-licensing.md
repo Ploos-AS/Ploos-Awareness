@@ -84,3 +84,9 @@ go-yaml v3.0.1 under Apache-2.0 with MIT-licensed ported files. Keep their
 upstream license and notice texts with redistributed binaries as required.
 [JSON Schema library](https://github.com/santhosh-tekuri/jsonschema/tree/v5.3.1)
 and [YAML library](https://github.com/go-yaml/yaml/tree/v3.0.1)
+
+The [Business Pack source register](business-pack.md) records its SSB and
+Skatteetaten feed terms plus each manual publisher link. Pack metadata is MIT
+licensed; that grant does not cover publisher content. Lovdata RSS is excluded
+from the usable business pack because the publisher's service terms restrict
+use to private, noncommercial purposes.

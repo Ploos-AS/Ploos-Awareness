@@ -94,13 +94,17 @@ def verify_compose():
 
 def verify_dashboard_and_packs():
     pages = {
-        "en": ["Today", "News", "Local", "Business", "Technology", "Operational status", "Norway", "Sirdal", "Church"],
-        "nb": ["I dag", "Nyheter", "Lokalt", "Næringsliv", "Teknologi", "Driftsstatus", "Norge", "Sirdal", "Kirke"],
-        "nn": ["I dag", "Nyhende", "Lokalt", "Næringsliv", "Teknologi", "Driftsstatus", "Norge", "Sirdal", "Kyrkje"],
+        "en": ["Today", "News", "Local", "Business", "Technology", "Operational status", "Norway", "Sirdal", "Church", "Business awareness"],
+        "nb": ["I dag", "Nyheter", "Lokalt", "Næringsliv", "Teknologi", "Driftsstatus", "Norge", "Sirdal", "Kirke", "Næringsliv"],
+        "nn": ["I dag", "Nyhende", "Lokalt", "Næringsliv", "Teknologi", "Driftsstatus", "Norge", "Sirdal", "Kyrkje", "Næringsliv"],
     }
-    slugs = ["today", "news", "local", "business", "technology", "status", "norway", "sirdal", "church"]
+    slugs = ["today", "news", "local", "business", "technology", "status", "norway", "sirdal", "church", "business-awareness"]
     feeds_by_locale = {}
+    starter_feeds_by_locale = {}
     norway_pack = yaml.load(Path("packs/starter/norway.yaml").read_text(), Loader=UniqueKeysLoader)
+    original_business_pack = yaml.load(Path("packs/starter/business.yaml").read_text(), Loader=UniqueKeysLoader)
+    it_pack = yaml.load(Path("packs/starter/it.yaml").read_text(), Loader=UniqueKeysLoader)
+    starter_packs = [original_business_pack, it_pack, norway_pack]
     sirdal_pack = yaml.load(Path("packs/starter/sirdal.yaml").read_text(), Loader=UniqueKeysLoader)
     church_pack = yaml.load(Path("packs/starter/church.yaml").read_text(), Loader=UniqueKeysLoader)
     freshness_notices = {
@@ -116,6 +120,10 @@ def verify_dashboard_and_packs():
         assert all(feed["title"] and urlsplit(feed["url"]).scheme == "https" for feed in feeds)
         assert any(widget.get("timezones", [{}])[0].get("timezone") == "${TZ}" for widget in widgets)
         feeds_by_locale[locale] = {feed["url"] for feed in feeds}
+        starter_feeds_by_locale[locale] = {
+            source.get("localized_urls", {}).get(locale, source["url"])
+            for pack in starter_packs for source in pack["sources"] if source["type"] == "rss"
+        }
         norway = next(page for page in dashboard["pages"] if page["slug"] == "norway")
         norway_widgets = [widget for col in norway["columns"] for widget in col["widgets"]]
         norway_feed_widgets = [widget for widget in norway_widgets if widget["type"] == "rss"]
@@ -155,6 +163,38 @@ def verify_dashboard_and_packs():
                 "Kyrkjekalender", "Kurs og konferansar", "Tilskot og søknadsfristar",
                 "Frivillig arbeid", "Digitalisering og tryggleik"]
 
+        business_pack = yaml.load(Path("packs/starter/releases/business-0.1.1.yaml").read_text(), Loader=UniqueKeysLoader)
+        business = next(page for page in dashboard["pages"] if page["slug"] == "business-awareness")
+        business_widgets = [widget for col in business["columns"] for widget in col["widgets"]]
+        business_feeds = [feed for widget in business_widgets if widget["type"] == "rss" for feed in widget["feeds"]]
+        expected_business_feeds = {
+            item.get("localized_urls", {}).get(locale, item["url"]): item["name"][locale]
+            for item in business_pack["sources"] if item["type"] == "rss"
+        }
+        assert {feed["url"]: feed["title"] for feed in business_feeds} == expected_business_feeds
+        business_links = [link for widget in business_widgets if widget["type"] == "bookmarks"
+                          for group in widget["groups"] for link in group["links"]]
+        expected_business_links = {item["url"]: item["name"][locale] for item in business_pack["sources"]
+                                   if item["type"] == "manual-link"}
+        assert len(business_links) == len(expected_business_links)
+        assert {link["url"]: link["title"] for link in business_links} == expected_business_links
+        notice = business["head-widgets"][0]["source"].lower()
+        assert {"en": "stale feed", "nb": "gammal straum", "nn": "gammal straum"}[locale] in notice
+        assert {"en": "bookmarks do not measure freshness", "nb": "bokmerke måler ikkje aktualitet",
+                "nn": "bokmerke måler ikkje aktualitet"}[locale] in notice
+        assert any(widget["type"] == "rss" for widget in business_widgets)
+        assert all(widget["type"] in {"rss", "bookmarks"} for widget in business_widgets)
+        for section in business_pack["dashboard_sections"]:
+            categories = set(section["categories"])
+            if any(item["type"] in {"rss", "atom"} and item["category"] in categories
+                   for item in business_pack["sources"]):
+                assert any(widget["type"] == "rss" and widget["title"].startswith(section["name"][locale])
+                           for widget in business_widgets)
+            if any(item["type"] == "manual-link" and item["category"] in categories
+                   for item in business_pack["sources"]):
+                assert any(widget["type"] == "bookmarks" and widget["title"].startswith(section["name"][locale])
+                           for widget in business_widgets)
+
         sirdal = next(page for page in dashboard["pages"] if page["slug"] == "sirdal")
         widget_order = [section["name"][locale] for section in sirdal_pack["dashboard_sections"]]
         sirdal_widgets = [widget for col in sirdal["columns"] for widget in col["widgets"]]
@@ -178,7 +218,7 @@ def verify_dashboard_and_packs():
     assert [pack.attrib["text"] for pack in packs] == ["Næringsliv", "IT", "Norge"]
     subscriptions = [feed for pack in packs for feed in pack.findall("outline")]
     urls = {feed.attrib["xmlUrl"] for feed in subscriptions}
-    assert len(urls) == len(subscriptions) and urls == feeds_by_locale["nb"]
+    assert len(urls) == len(subscriptions) and urls == starter_feeds_by_locale["nb"]
     assert all(pack.findall("outline") for pack in packs)
     for feed in subscriptions:
         assert feed.get("type") == "rss" and feed.get("text")

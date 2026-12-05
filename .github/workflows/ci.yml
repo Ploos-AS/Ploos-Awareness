@@ -47,6 +47,9 @@ jobs:
             config/glance/nn/glance.yml
             docs/sirdal-pack.md
             docs/church-pack.md
+            docs/business-pack.md
+            packs/starter/releases/business-0.1.1.yaml
+            profiles/starter/business-it-professional.yaml
             packs/starter/sirdal.yaml
             packs/starter/church.yaml
             profiles/starter/church-norway.yaml
@@ -89,7 +92,7 @@ jobs:
         run: |
           go test -mod=readonly ./...
           go build -mod=readonly -o "$RUNNER_TEMP/awareness-pack" ./cmd/awareness-pack
-          for manifest in packs/starter/*.yaml packs/examples/*.yaml; do
+          for manifest in packs/starter/*.yaml packs/starter/releases/*.yaml packs/examples/*.yaml; do
             "$RUNNER_TEMP/awareness-pack" validate "$manifest"
           done
           "$RUNNER_TEMP/awareness-pack" opml -locale nb packs/starter/*.yaml > "$RUNNER_TEMP/starter.opml"
@@ -111,8 +114,8 @@ jobs:
           with open(sys.argv[1], encoding="utf-8") as index:
               catalog = json.load(index)
           stats = catalog["statistics"]
-          assert (stats["pack_count"], stats["version_count"]) == (10, 13)
-          assert (stats["source_count"], stats["verified_sources"], stats["unverified_sources"]) == (46, 46, 0)
+          assert (stats["pack_count"], stats["version_count"]) == (10, 14)
+          assert (stats["source_count"], stats["verified_sources"], stats["unverified_sources"]) == (64, 64, 0)
           assert sum(item["status"] == "illustrative" for item in catalog["releases"]) == 7
           PY
       - name: Validate profiles, deterministic exports and lockfiles
@@ -167,7 +170,7 @@ jobs:
           YAML
           compose=(docker compose -f compose.yaml -f compose.standalone.yaml -f "$RUNNER_TEMP/offline-publishers.yaml")
           "${compose[@]}" up -d --wait --wait-timeout 180
-          for page in today news local business technology status norway sirdal church; do
+          for page in today news local business technology status norway sirdal church business-awareness; do
             curl --max-time 30 --fail --silent --show-error "http://localhost:8080/$page" >/dev/null
           done
           curl --max-time 30 --fail --silent --show-error "http://localhost:8080/assets/norway.css" > "$RUNNER_TEMP/norway.css"
@@ -180,6 +183,8 @@ jobs:
             curl --max-time 30 --fail --silent --show-error "http://localhost:8080/church" >/dev/null
           done
           grep -Fq 'Nyhende' "$RUNNER_TEMP/sirdal.nn.html"
+          curl --max-time 30 --fail --silent --show-error "http://localhost:8080/business-awareness" > "$RUNNER_TEMP/business.nn.html"
+          grep -Fq 'Næringsliv' "$RUNNER_TEMP/business.nn.html"
       - name: Show container diagnostics on failure
         if: failure()
         run: |

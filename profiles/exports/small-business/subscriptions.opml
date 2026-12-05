@@ -5,16 +5,16 @@
   </head>
   <body>
     <outline text="Næringsliv">
+      <outline text="Skatteetaten – skattekalender for bedrift" type="rss" xmlUrl="https://www.skatteetaten.no/rss/skattekalender-for-bedrift/" htmlUrl="https://www.skatteetaten.no/"></outline>
+      <outline text="Skatteetaten – uttalelser" type="rss" xmlUrl="https://www.skatteetaten.no/rss/rettskilder/uttalelser/" htmlUrl="https://www.skatteetaten.no/"></outline>
+      <outline text="Skatteetaten – nyheter og pressemeldinger" type="rss" xmlUrl="https://www.skatteetaten.no/rss/presse/pressemeldinger/" htmlUrl="https://www.skatteetaten.no/"></outline>
       <outline text="SSB – arbeid og lønn" type="rss" xmlUrl="https://www.ssb.no/rss/arbeid-og-lonn" htmlUrl="https://www.ssb.no/arbeid-og-lonn"></outline>
     </outline>
     <outline text="IT">
       <outline text="UK National Cyber Security Centre" type="rss" xmlUrl="https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml" htmlUrl="https://www.ncsc.gov.uk/information/rss-feeds"></outline>
     </outline>
     <outline text="Norge">
-      <outline text="Høringer fra DSB" type="rss" xmlUrl="https://www.dsb.no/rss/rss-dsb---horinger/" htmlUrl="https://www.dsb.no/"></outline>
-      <outline text="Beredskapsnyheter fra DSB" type="rss" xmlUrl="https://www.dsb.no/rss/rss-dsb---aktuelt/" htmlUrl="https://www.dsb.no/"></outline>
       <outline text="Oppdateringer fra Regjeringen.no" type="rss" xmlUrl="https://www.regjeringen.no/no/rss/Rss/2581966/" htmlUrl="https://www.regjeringen.no/no/aktuelt/rss/id2581966/"></outline>
-      <outline text="SSB – nasjonale publiseringer" type="rss" xmlUrl="https://www.ssb.no/rss/" htmlUrl="https://www.ssb.no/diverse/rss"></outline>
       <outline text="SSB – kommende publiseringer" type="rss" xmlUrl="https://www.ssb.no/rss/statkal" htmlUrl="https://www.ssb.no/diverse/rss"></outline>
     </outline>
   </body>

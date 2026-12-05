@@ -1,15 +1,221 @@
 {
   "schema_version": "0.1",
   "profile_id": "sirdal-small-business",
-  "profile_version": "0.1.0",
+  "profile_version": "0.1.1",
   "profile_status": "deployable",
   "sources": [
+    {
+      "ref": "business/arbeidstilsynet-news",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "attribution": {
+        "publisher": "Arbeidstilsynet",
+        "url": "https://www.arbeidstilsynet.no/nyheter/"
+      },
+      "license": {
+        "identifier": "Link-only; rights not granted",
+        "terms_url": "https://www.arbeidstilsynet.no/nyheter/",
+        "notes": "Direct link only; no scraping or content redistribution. Follow publisher and item-specific terms."
+      }
+    },
+    {
+      "ref": "business/datatilsynet-news",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "attribution": {
+        "publisher": "Datatilsynet",
+        "url": "https://www.datatilsynet.no/aktuelt/"
+      },
+      "license": {
+        "identifier": "Link-only; rights not granted",
+        "terms_url": "https://www.datatilsynet.no/aktuelt/",
+        "notes": "Direct link only; no scraping or republication. Follow item-specific rights."
+      }
+    },
+    {
+      "ref": "business/doffin-procurement",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "attribution": {
+        "publisher": "Doffin / Norwegian Agency for Public and Financial Management",
+        "url": "https://www.doffin.no/"
+      },
+      "license": {
+        "identifier": "Link-only; rights not granted",
+        "terms_url": "https://www.doffin.no/",
+        "notes": "Publisher interface requires JavaScript. No search automation or notice data is collected. Check each procurement notice and its documents."
+      }
+    },
+    {
+      "ref": "business/innovasjon-norge-funding",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "attribution": {
+        "publisher": "Innovation Norway",
+        "url": "https://www.innovasjonnorge.no/"
+      },
+      "license": {
+        "identifier": "Link-only; rights not granted",
+        "terms_url": "https://www.innovasjonnorge.no/",
+        "notes": "Direct publisher link; use current navigation to find eligibility, open calls, and courses. No deadline data is extracted. Follow item-specific terms."
+      }
+    },
+    {
+      "ref": "business/nav-employer-information",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "attribution": {
+        "publisher": "NAV",
+        "url": "https://www.nav.no/arbeidsgiver"
+      },
+      "license": {
+        "identifier": "Link-only; rights not granted",
+        "terms_url": "https://www.nav.no/arbeidsgiver",
+        "notes": "Direct publisher link only. NAV employer services may require operator authentication; credentials are not stored in this pack."
+      }
+    },
+    {
+      "ref": "business/nav-training-and-support",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "attribution": {
+        "publisher": "NAV",
+        "url": "https://www.nav.no/arbeidsgiver"
+      },
+      "license": {
+        "identifier": "Link-only; rights not granted",
+        "terms_url": "https://www.nav.no/arbeidsgiver/soknader",
+        "notes": "Direct publisher link. Check eligibility and deadlines at NAV; no deadline extraction is performed."
+      }
+    },
+    {
+      "ref": "business/norges-bank-rates",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "attribution": {
+        "publisher": "Norges Bank",
+        "url": "https://www.norges-bank.no/"
+      },
+      "license": {
+        "identifier": "Link-only; rights not granted",
+        "terms_url": "https://www.norges-bank.no/tema/Statistikk/Valutakurser/",
+        "notes": "Direct link only. Any data reuse must follow the Bank's terms and the specific dataset's conditions."
+      }
+    },
+    {
+      "ref": "business/norsis-guidance",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "attribution": {
+        "publisher": "NorSIS",
+        "url": "https://norsis.no/"
+      },
+      "license": {
+        "identifier": "Link-only; rights not granted",
+        "terms_url": "https://norsis.no/fakta-og-veiledninger/",
+        "notes": "Direct link only. Reuse rights can vary by contributor; follow each item's terms."
+      }
+    },
+    {
+      "ref": "business/nsm-warnings",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "attribution": {
+        "publisher": "Norwegian National Security Authority (NSM)",
+        "url": "https://nsm.no/"
+      },
+      "license": {
+        "identifier": "Link-only; rights not granted",
+        "terms_url": "https://nsm.no/",
+        "notes": "Direct publisher link only. Follow item-specific terms; this bookmark is not an emergency alert channel."
+      }
+    },
+    {
+      "ref": "business/nve-energy",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "attribution": {
+        "publisher": "Norwegian Water Resources and Energy Directorate (NVE)",
+        "url": "https://www.nve.no/energi/"
+      },
+      "license": {
+        "identifier": "Link-only; rights not granted",
+        "terms_url": "https://www.nve.no/energi/",
+        "notes": "Direct link only. No API data is collected; follow dataset-specific reuse terms."
+      }
+    },
+    {
+      "ref": "business/skatteetaten-business-tax-calendar",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "attribution": {
+        "publisher": "Skatteetaten",
+        "url": "https://www.skatteetaten.no/"
+      },
+      "license": {
+        "identifier": "Publisher RSS terms; no blanket redistribution grant",
+        "terms_url": "https://www.skatteetaten.no/rss/",
+        "notes": "Publisher-produced feed for local reading. Verify deadlines and applicability at Skatteetaten before action; no deadline interpretation or reminders are generated by this pack."
+      },
+      "retention_days": 14
+    },
+    {
+      "ref": "business/skatteetaten-press-releases",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "attribution": {
+        "publisher": "Skatteetaten",
+        "url": "https://www.skatteetaten.no/"
+      },
+      "license": {
+        "identifier": "Publisher RSS terms; no blanket redistribution grant",
+        "terms_url": "https://www.skatteetaten.no/rss/",
+        "notes": "Use for local reading with visible publisher attribution and a source link. Review item-specific rights; this subscription page does not grant blanket commercial republication rights."
+      },
+      "retention_days": 14
+    },
     {
       "ref": "business/ssb-labour-and-wages",
       "pack": {
         "id": "business",
-        "version": "0.1.0",
-        "sha256": "b6ecb2b7897438c3362a6a4012fe714b3740ddac78e1d431657c50e0643b45b2"
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
       },
       "attribution": {
         "publisher": "Statistics Norway",
@@ -21,6 +227,23 @@
         "notes": "Credit the publisher, link the license, and indicate material changes. Check third-party rights."
       },
       "retention_days": 30
+    },
+    {
+      "ref": "business/ssb-statistics",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "attribution": {
+        "publisher": "Statistics Norway",
+        "url": "https://www.ssb.no/"
+      },
+      "license": {
+        "identifier": "CC-BY-4.0; check exceptions",
+        "terms_url": "https://www.ssb.no/en/diverse/lisens",
+        "notes": "Link-only in this source record. Follow CC BY 4.0 attribution, license-link, modification notice, confidentiality, and third-party exceptions for any reuse."
+      }
     },
     {
       "ref": "norway/government-updates",
@@ -334,8 +557,8 @@
   "packs": [
     {
       "id": "business",
-      "version": "0.1.0",
-      "sha256": "b6ecb2b7897438c3362a6a4012fe714b3740ddac78e1d431657c50e0643b45b2",
+      "version": "0.1.1",
+      "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17",
       "status": "usable",
       "license": "MIT"
     },

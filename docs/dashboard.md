@@ -12,7 +12,11 @@ and upstream feed items keep their original language.
 - **News** shows national statistical releases.
 - **Local** links to the published municipal updates for Oslo as an example.
   Substitute a verified link or feed for your municipality.
-- **Business** follows labour and wage statistics.
+- **Business** follows labour and wage statistics from the initial starter view.
+- **Business awareness / Næringsliv** separates documented RSS feeds by
+  information category and direct publisher bookmarks. It distinguishes feed
+  timestamps from bookmark links and warns that missing or stale entries are
+  not current information. See the [Business Pack source register](business-pack.md).
 - **Technology** follows public cybersecurity guidance and news.
 - **Norway / Norge** groups publisher excerpts and direct links for
   national news, government, business, digital security and public
@@ -26,8 +30,8 @@ and upstream feed items keep their original language.
   container health.
 
 Glance displays publisher names, publication ages when supplied, and
-links to original items. Feed widgets refresh on demand with a 30-minute
-cache. A widget outage does not take down the navigation or other pages.
+links to original items. Feed widgets refresh on demand with a per-widget cache (30 minutes by default;
+the Business Pack reference widgets use 60 minutes). A widget outage does not take down the navigation or other pages.
 Use FreshRSS for subscriptions and durable history, including articles
 already fetched when an upstream source goes offline.
 
