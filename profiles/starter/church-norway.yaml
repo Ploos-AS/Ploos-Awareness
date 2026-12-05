@@ -1,0 +1,34 @@
+schema_version: '0.1'
+id: church-norway
+version: 0.1.0
+status: deployable
+name:
+  en: Church Norway
+  nb: Kirke-Norge
+  nn: Kyrkje-Noreg
+description:
+  en: Public information for Norwegian churches, parishes and church administration.
+  nb: Offentlig informasjon for norske kirker, menigheter og kirkeforvaltning.
+  nn: Offentleg informasjon for norske kyrkjer, kyrkjelydar og kyrkjeadministrasjon.
+packs:
+- id: church
+  version: 0.1.0
+- id: norway
+  version: 0.1.1
+preferred_language: nb
+timezone: Europe/Oslo
+geographic_scope:
+  kind: country
+  country: 'NO'
+dashboard_section_order:
+- church/church-news
+- church/diocese
+- church/administration
+- church/church-calendar
+- church/courses
+- church/grants
+- church/voluntary-work
+- church/digitalization-security
+- church/resources-tools
+notification_preferences:
+  enabled: false

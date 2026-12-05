@@ -1,37 +1,43 @@
 schema_version: '0.1'
 status: illustrative
 id: church
-version: 0.1.0
+version: 0.0.1
 name:
-  en: Church
-  nb: Kirke
+  en: Church (illustrative)
+  nb: Kirke (illustrativ)
+  nn: Kyrkje (døme)
 description:
-  en: Plan public church news and event notices while excluding member or pastoral records.
-  nb: Planlegg offentlige kirkenyheter og arrangementer uten medlems- eller sjelesorgopplysninger.
+  en: A source-free example profile for public church information. It does not include member or pastoral
+    information.
+  nb: Et eksempel uten kilder for offentlig kirkeinformasjon. Det omfatter ikke medlems- eller sjelesorgopplysninger.
+  nn: Eit døme utan kjelder for offentleg kyrkjeinformasjon. Det omfattar ikkje medlems- eller sjelesorgopplysningar.
 publisher:
   name: Ploos AS
 license: MIT
 category: organization
 languages:
-  - en
-  - nb
+- en
+- nb
+- nn
 geographic_scope:
   kind: global
 dependencies: []
 information_categories:
-  - id: public-events
-    name:
-      en: Public events
-      nb: Offentlige arrangementer
+- id: public-events
+  name:
+    en: Public events
+    nb: Offentlige arrangementer
+    nn: Offentlige arrangementer
 sources: []
 priority: normal
 tags:
-  - community
+- community
 dashboard_sections:
-  - id: public-events
-    name:
-      en: Public events
-      nb: Offentlige arrangementer
-    categories:
-      - public-events
+- id: public-events
+  name:
+    en: Public events
+    nb: Offentlige arrangementer
+    nn: Offentlige arrangementer
+  categories:
+  - public-events
 notification_rules: []

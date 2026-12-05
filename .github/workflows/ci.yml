@@ -46,7 +46,11 @@ jobs:
             config/glance/nb/glance.yml
             config/glance/nn/glance.yml
             docs/sirdal-pack.md
+            docs/church-pack.md
             packs/starter/sirdal.yaml
+            packs/starter/church.yaml
+            profiles/starter/church-norway.yaml
+            profiles/starter/sirdal-church.yaml
             scripts/generate-profile-exports
             config/rss-bridge/config.ini.php
             packs/starter.opml
@@ -107,8 +111,8 @@ jobs:
           with open(sys.argv[1], encoding="utf-8") as index:
               catalog = json.load(index)
           stats = catalog["statistics"]
-          assert (stats["pack_count"], stats["version_count"]) == (10, 12)
-          assert (stats["source_count"], stats["verified_sources"], stats["unverified_sources"]) == (30, 30, 0)
+          assert (stats["pack_count"], stats["version_count"]) == (10, 13)
+          assert (stats["source_count"], stats["verified_sources"], stats["unverified_sources"]) == (46, 46, 0)
           assert sum(item["status"] == "illustrative" for item in catalog["releases"]) == 7
           PY
       - name: Validate profiles, deterministic exports and lockfiles
@@ -125,7 +129,7 @@ jobs:
             cmp "$RUNNER_TEMP/$command" "$RUNNER_TEMP/$command.reordered"
           done
           "$cli" profile validate-lock "$profile" "$RUNNER_TEMP/lock"
-          if "$cli" profile opml profiles/examples/sirdal-church.yaml > "$RUNNER_TEMP/illustrative.opml"; then
+          if "$cli" profile opml profiles/examples/sirdal-tourism.yaml > "$RUNNER_TEMP/illustrative.opml"; then
             echo "Illustrative profile unexpectedly produced OPML" >&2
             exit 1
           fi
@@ -163,7 +167,7 @@ jobs:
           YAML
           compose=(docker compose -f compose.yaml -f compose.standalone.yaml -f "$RUNNER_TEMP/offline-publishers.yaml")
           "${compose[@]}" up -d --wait --wait-timeout 180
-          for page in today news local business technology status norway sirdal; do
+          for page in today news local business technology status norway sirdal church; do
             curl --max-time 30 --fail --silent --show-error "http://localhost:8080/$page" >/dev/null
           done
           curl --max-time 30 --fail --silent --show-error "http://localhost:8080/assets/norway.css" > "$RUNNER_TEMP/norway.css"
@@ -173,8 +177,12 @@ jobs:
             AWARENESS_LOCALE="$locale" AWARENESS_TZ=America/New_York "${compose[@]}" up -d --wait --wait-timeout 180
             curl --max-time 30 --fail --silent --show-error "http://localhost:8080/sirdal" > "$RUNNER_TEMP/sirdal.$locale.html"
             grep -Fq 'Sirdal' "$RUNNER_TEMP/sirdal.$locale.html"
+            curl --max-time 30 --fail --silent --show-error "http://localhost:8080/church" > "$RUNNER_TEMP/church.$locale.html"
+            if [[ "$locale" == nn ]]; then grep -Fq 'Nytt frå kyrkja' "$RUNNER_TEMP/church.$locale.html"; else grep -Fq 'Nytt fra kirken' "$RUNNER_TEMP/church.$locale.html"; fi
           done
           grep -Fq 'Nyhende' "$RUNNER_TEMP/sirdal.nn.html"
+          curl --max-time 30 --fail --silent --show-error "http://localhost:8080/church" > "$RUNNER_TEMP/church.nn.html"
+          grep -Fq 'Nytt frå kyrkja' "$RUNNER_TEMP/church.nn.html"
       - name: Show container diagnostics on failure
         if: failure()
         run: |

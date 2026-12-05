@@ -103,9 +103,10 @@ The checksums detect drift and do not authenticate publishers.
 ## Reference profiles
 
 The [deployable profiles](../profiles/starter/) cover Norway, Small Business,
-and IT Professional. The [illustrative profiles](../profiles/examples/)
-cover Sirdal Church, Sirdal Tourism, Nonprofit, Agriculture, Construction,
-and Local Preparedness. All profiles use the existing pack releases.
+IT Professional, Church Norway, and Sirdal Church. The
+[illustrative profiles](../profiles/examples/) cover Sirdal Tourism, Nonprofit,
+Agriculture, Construction, and Local Preparedness. All profiles use exact
+existing pack releases.
 
 Ploos Awareness is not a replacement for official emergency notification
 systems. Follow official alerts and instructions directly.

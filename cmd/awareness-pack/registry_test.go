@@ -21,13 +21,13 @@ func TestRegistryCommands(t *testing.T) {
 	}{
 		{"list", []string{"-category", "geographic", "-country", "NO", "-language", "en"}, []string{`"id": "norway"`, `"id": "sirdal"`}},
 		{"list", []string{"-scope", "municipality", "-scope-name", "Sirdal kommune", "-status", "illustrative"}, []string{`"id": "sirdal"`}},
-		{"list", []string{"-verification", "verified", "-status", "usable"}, []string{`"id": "business"`, `"id": "it"`, `"id": "norway"`}},
+		{"list", []string{"-verification", "verified", "-status", "usable"}, []string{`"id": "business"`, `"id": "church"`, `"id": "it"`, `"id": "norway"`}},
 		{"inspect", []string{"-version", "0.1.0", "it"}, []string{`"status": "usable"`, `"method": "publisher-documentation"`, `"sha256":`}},
 		{"versions", []string{"it"}, []string{`"0.1.0"`}},
 		{"search", []string{"NÆRINGSLIV"}, []string{`"id": "business"`}},
 		{"resolve", []string{"norway"}, []string{`"id": "norway"`}},
-		{"validate", nil, []string{"Validated 10 pack(s), 12 version(s)."}},
-		{"export", nil, []string{`"registry_version": "0.1"`, `"source_count": 30`}},
+		{"validate", nil, []string{"Validated 10 pack(s), 13 version(s)."}},
+		{"export", nil, []string{`"registry_version": "0.1"`, `"source_count": 46`}},
 	}
 	for i, tc := range cases {
 		t.Run(fmt.Sprintf("%s-%d", tc.command, i), func(t *testing.T) {

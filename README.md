@@ -20,7 +20,9 @@ systems.** Follow official alerts and instructions directly.
 
 The standalone reference stack runs on Linux amd64. It includes an English,
 Bokmål, and Nynorsk Glance dashboard, persistent FreshRSS subscriptions,
-and private feed generators. Start with Docker Engine, Docker Compose v2,
+and private feed generators. Its Norway, Sirdal, and Church reference views
+use publisher links and feeds with source attribution and explicit freshness
+limitations. Start with Docker Engine, Docker Compose v2,
 and host timezone data installed.
 
 ```sh
@@ -47,6 +49,8 @@ and Ploos Edge integration.
 - [Pack Composition v0.1](docs/pack-composition.md)
 - [Norway Pack v0.1](docs/norway-pack.md)
 - [Sirdal Pack v0.1](docs/sirdal-pack.md)
+- [Church Pack v0.1](docs/church-pack.md)
+- [Church Pack v0.1](docs/church-pack.md)
 - [Author a municipality pack](docs/municipality-packs.md)
 - [Deployment](docs/deployment.md)
 - [Third-party licensing](docs/third-party-licensing.md)

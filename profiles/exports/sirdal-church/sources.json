@@ -1,9 +1,1287 @@
 {
   "schema_version": "0.1",
   "profile_id": "sirdal-church",
-  "profile_version": "0.1.1",
-  "profile_status": "illustrative",
+  "profile_version": "0.1.2",
+  "profile_status": "deployable",
   "sources": [
+    {
+      "ref": "church/church-calendar",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "church-calendar",
+        "name": {
+          "en": "National church events calendar",
+          "nb": "Den norske kirkes arrangementskalender",
+          "nn": "Den norske kyrkja sin arrangementskalender"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://skjerikirken.no/",
+        "category": "calendar",
+        "attribution": {
+          "publisher": "Den norske kirke",
+          "url": "https://skjerikirken.no/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://skjerikirken.no/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://skjerikirken.no/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://skjerikirken.no/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/church-grants-portal",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "church-grants-portal",
+        "name": {
+          "en": "Church Council grants portal guidance",
+          "nb": "Informasjon om Kirkerådets tilskuddsportal",
+          "nn": "Informasjon om tilskotsportalen til Kyrkjerådet"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.kirken.no/nb-NO/om-kirken/for-medarbeidere/sok-om-stotte/om%20tilskuddsportalen/",
+        "category": "grants",
+        "attribution": {
+          "publisher": "Den norske kirke · Kirkerådet",
+          "url": "https://www.kirken.no/nb-NO/om-kirken/for-medarbeidere/sok-om-stotte/om%20tilskuddsportalen/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://www.kirken.no/nb-NO/om-kirken/for-medarbeidere/sok-om-stotte/om%20tilskuddsportalen/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.kirken.no/nb-NO/om-kirken/for-medarbeidere/sok-om-stotte/om%20tilskuddsportalen/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.kirken.no/nb-NO/om-kirken/for-medarbeidere/sok-om-stotte/om%20tilskuddsportalen/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/den-norske-kirke-news",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "den-norske-kirke-news",
+        "name": {
+          "en": "National news from the Church of Norway",
+          "nb": "Nasjonale nyheter fra Den norske kirke",
+          "nn": "Nasjonale nyhende frå Den norske kyrkja"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.kirken.no/nb-NO/om-kirken/aktuelt/",
+        "category": "church-news",
+        "attribution": {
+          "publisher": "Den norske kirke",
+          "url": "https://www.kirken.no/nb-NO/om-kirken/aktuelt/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://www.kirken.no/nb-NO/om-kirken/aktuelt/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.kirken.no/nb-NO/om-kirken/aktuelt/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.kirken.no/nb-NO/om-kirken/aktuelt/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/frivillighet-norge-news",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "frivillighet-norge-news",
+        "name": {
+          "en": "Voluntary sector resources",
+          "nb": "Ressurser fra Frivillighet Norge",
+          "nn": "Ressursar frå Frivillighet Norge"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.frivillighetnorge.no/",
+        "category": "volunteering",
+        "attribution": {
+          "publisher": "Frivillighet Norge",
+          "url": "https://www.frivillighetnorge.no/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://www.frivillighetnorge.no/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.frivillighetnorge.no/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.frivillighetnorge.no/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/ka-courses",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ka-courses",
+        "name": {
+          "en": "KA courses and conferences",
+          "nb": "KAs kurs og konferanser",
+          "nn": "KA sine kurs og konferansar"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://webportal.ka.no/Course/Main/Course",
+        "category": "courses",
+        "attribution": {
+          "publisher": "KA Arbeidsgiverorganisasjon for kirkelige virksomheter",
+          "url": "https://webportal.ka.no/Course/Main/Course"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://webportal.ka.no/Course/Main/Course",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://webportal.ka.no/Course/Main/Course",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://webportal.ka.no/Course/Main/Course",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/kirkepartner",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "kirkepartner",
+        "name": {
+          "en": "Kirkepartner public information",
+          "nb": "Offentlig informasjon fra Kirkepartner",
+          "nn": "Offentleg informasjon frå Kirkepartner"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.kirken.no/nb-NO/kirkepartner/om-kirkepartner/",
+        "category": "resources-tools",
+        "attribution": {
+          "publisher": "Kirkepartner",
+          "url": "https://www.kirken.no/nb-NO/kirkepartner/om-kirkepartner/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://www.kirken.no/nb-NO/kirkepartner/om-kirkepartner/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.kirken.no/nb-NO/kirkepartner/om-kirkepartner/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.kirken.no/nb-NO/kirkepartner/om-kirkepartner/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/kirkeradet-decisions",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "kirkeradet-decisions",
+        "name": {
+          "en": "Church Council papers and decisions",
+          "nb": "Saksdokumenter og vedtak fra Kirkerådet",
+          "nn": "Saksdokument og vedtak frå Kyrkjerådet"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.kirken.no/nb-NO/om-kirken/slik-styres-kirken/kirkeradet/saksdokumenter-og-vedtak/",
+        "category": "regulations",
+        "attribution": {
+          "publisher": "Kirkerådet · Den norske kirke",
+          "url": "https://www.kirken.no/nb-NO/om-kirken/slik-styres-kirken/kirkeradet/saksdokumenter-og-vedtak/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://www.kirken.no/nb-NO/om-kirken/slik-styres-kirken/kirkeradet/saksdokumenter-og-vedtak/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.kirken.no/nb-NO/om-kirken/slik-styres-kirken/kirkeradet/saksdokumenter-og-vedtak/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.kirken.no/nb-NO/om-kirken/slik-styres-kirken/kirkeradet/saksdokumenter-og-vedtak/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/ressursbanken-children-youth",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ressursbanken-children-youth",
+        "name": {
+          "en": "Teaching and learning resources",
+          "nb": "Ressurser for undervisning og læring",
+          "nn": "Ressursar for undervisning og læring"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://ressursbanken.kirken.no/nb-NO/trosopplaering/",
+        "category": "children-youth",
+        "attribution": {
+          "publisher": "Ressursbanken · Den norske kirke",
+          "url": "https://ressursbanken.kirken.no/nb-NO/trosopplaering/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://ressursbanken.kirken.no/nb-NO/trosopplaering/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://ressursbanken.kirken.no/nb-NO/trosopplaering/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://ressursbanken.kirken.no/nb-NO/trosopplaering/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/ressursbanken-church-buildings",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ressursbanken-church-buildings",
+        "name": {
+          "en": "Church buildings and cultural heritage",
+          "nb": "Kirkebygg og kulturarv",
+          "nn": "Kyrkjebygg og kulturarv"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://ressursbanken.kirken.no/nb-NO/kirkebygg-og-kulturarv/",
+        "category": "church-buildings",
+        "attribution": {
+          "publisher": "Ressursbanken · Den norske kirke",
+          "url": "https://ressursbanken.kirken.no/nb-NO/kirkebygg-og-kulturarv/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://ressursbanken.kirken.no/nb-NO/kirkebygg-og-kulturarv/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://ressursbanken.kirken.no/nb-NO/kirkebygg-og-kulturarv/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://ressursbanken.kirken.no/nb-NO/kirkebygg-og-kulturarv/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/ressursbanken-diaconia",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ressursbanken-diaconia",
+        "name": {
+          "en": "Diaconal and community resources",
+          "nb": "Ressurser for diakoni og fellesskap",
+          "nn": "Ressursar for diakoni og fellesskap"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://ressursbanken.kirken.no/nb-NO/diakoni/",
+        "category": "diaconal-work",
+        "attribution": {
+          "publisher": "Ressursbanken · Den norske kirke",
+          "url": "https://ressursbanken.kirken.no/nb-NO/diakoni/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://ressursbanken.kirken.no/nb-NO/diakoni/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://ressursbanken.kirken.no/nb-NO/diakoni/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://ressursbanken.kirken.no/nb-NO/diakoni/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/ressursbanken-digitalization",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ressursbanken-digitalization",
+        "name": {
+          "en": "Digitalization in the Church of Norway",
+          "nb": "Digitalisering i Den norske kirke",
+          "nn": "Digitalisering i Den norske kyrkja"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://ressursbanken.kirken.no/nb-NO/digitalisering/felleslosninger/digitalisering/",
+        "category": "digitalization",
+        "attribution": {
+          "publisher": "Ressursbanken · Den norske kirke",
+          "url": "https://ressursbanken.kirken.no/nb-NO/digitalisering/felleslosninger/digitalisering/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://ressursbanken.kirken.no/nb-NO/digitalisering/felleslosninger/digitalisering/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://ressursbanken.kirken.no/nb-NO/digitalisering/felleslosninger/digitalisering/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://ressursbanken.kirken.no/nb-NO/digitalisering/felleslosninger/digitalisering/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/ressursbanken-funding",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ressursbanken-funding",
+        "name": {
+          "en": "Church grant and support guidance",
+          "nb": "Veiledning om kirkens tilskudd og støtte",
+          "nn": "Rettleiing om tilskot og støtte i kyrkja"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://ressursbanken.kirken.no/nb-NO/stotte/utlysninger_nyheter/om-tilskudd-og-stotte/",
+        "category": "grants",
+        "attribution": {
+          "publisher": "Ressursbanken · Den norske kirke",
+          "url": "https://ressursbanken.kirken.no/nb-NO/stotte/utlysninger_nyheter/om-tilskudd-og-stotte/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://ressursbanken.kirken.no/nb-NO/stotte/utlysninger_nyheter/om-tilskudd-og-stotte/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://ressursbanken.kirken.no/nb-NO/stotte/utlysninger_nyheter/om-tilskudd-og-stotte/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://ressursbanken.kirken.no/nb-NO/stotte/utlysninger_nyheter/om-tilskudd-og-stotte/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/ressursbanken-security",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ressursbanken-security",
+        "name": {
+          "en": "Digital safety guidance",
+          "nb": "Råd om digital trygghet",
+          "nn": "Råd om digital tryggleik"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://ressursbanken.kirken.no/nb-NO/administrasjon/nyheter/2026/digital-dommekraft-holder-deg-og-kirken-trygg/",
+        "category": "information-security",
+        "attribution": {
+          "publisher": "Ressursbanken · Den norske kirke",
+          "url": "https://ressursbanken.kirken.no/nb-NO/administrasjon/nyheter/2026/digital-dommekraft-holder-deg-og-kirken-trygg/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://ressursbanken.kirken.no/nb-NO/administrasjon/nyheter/2026/digital-dommekraft-holder-deg-og-kirken-trygg/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://ressursbanken.kirken.no/nb-NO/administrasjon/nyheter/2026/digital-dommekraft-holder-deg-og-kirken-trygg/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://ressursbanken.kirken.no/nb-NO/administrasjon/nyheter/2026/digital-dommekraft-holder-deg-og-kirken-trygg/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/ressursbanken-volunteering",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ressursbanken-volunteering",
+        "name": {
+          "en": "Resources for church volunteering",
+          "nb": "Ressurser om frivillighet i kirken",
+          "nn": "Ressursar om frivillig arbeid i kyrkja"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://ressursbanken.kirken.no/nb-NO/diakoni/frivillighet/frivillighet%20-%20samleside/",
+        "category": "volunteering",
+        "attribution": {
+          "publisher": "Ressursbanken · Den norske kirke",
+          "url": "https://ressursbanken.kirken.no/nb-NO/diakoni/frivillighet/frivillighet%20-%20samleside/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://ressursbanken.kirken.no/nb-NO/diakoni/frivillighet/frivillighet%20-%20samleside/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://ressursbanken.kirken.no/nb-NO/diakoni/frivillighet/frivillighet%20-%20samleside/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://ressursbanken.kirken.no/nb-NO/diakoni/frivillighet/frivillighet%20-%20samleside/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/riksantikvaren-church-grants",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "riksantikvaren-church-grants",
+        "name": {
+          "en": "Grants for historic church buildings",
+          "nb": "Tilskudd til kulturhistorisk verdifulle kirkebygg",
+          "nn": "Tilskot til kulturhistorisk verdifulle kyrkjebygg"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://riksantikvaren.no/tilskudd/oversikt-over-tilskuddsordninger/tilskotsordningar-for-kulturhistorisk-verdfulle-kyrkjer/",
+        "category": "church-buildings",
+        "attribution": {
+          "publisher": "Riksantikvaren",
+          "url": "https://riksantikvaren.no/tilskudd/oversikt-over-tilskuddsordninger/tilskotsordningar-for-kulturhistorisk-verdfulle-kyrkjer/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://riksantikvaren.no/tilskudd/oversikt-over-tilskuddsordninger/tilskotsordningar-for-kulturhistorisk-verdfulle-kyrkjer/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://riksantikvaren.no/tilskudd/oversikt-over-tilskuddsordninger/tilskotsordningar-for-kulturhistorisk-verdfulle-kyrkjer/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://riksantikvaren.no/tilskudd/oversikt-over-tilskuddsordninger/tilskotsordningar-for-kulturhistorisk-verdfulle-kyrkjer/",
+      "priority": "normal"
+    },
+    {
+      "ref": "church/stavanger-diocese-news",
+      "pack": {
+        "id": "church",
+        "version": "0.1.0",
+        "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "stavanger-diocese-news",
+        "name": {
+          "en": "Stavanger Diocese news",
+          "nb": "Nyheter fra Stavanger bispedømme",
+          "nn": "Nyhende frå Stavanger bispedøme"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.kirken.no/nb-NO/bispedommer/stavanger/aktuelt/",
+        "category": "diocesan-news",
+        "attribution": {
+          "publisher": "Stavanger bispedømme · Den norske kirke",
+          "url": "https://www.kirken.no/nb-NO/bispedommer/stavanger/aktuelt/"
+        },
+        "license": {
+          "identifier": "Link-only · rights not granted",
+          "terms_url": "https://www.kirken.no/nb-NO/bispedommer/stavanger/aktuelt/",
+          "notes": "Direct publisher link only. This manifest does not fetch, cache, summarize, or redistribute page content. Follow publisher access terms and item-specific rights. Manual link: freshness and availability are not measured by Ploos Awareness."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.kirken.no/nb-NO/bispedommer/stavanger/aktuelt/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.kirken.no/nb-NO/bispedommer/stavanger/aktuelt/",
+      "priority": "normal"
+    },
+    {
+      "ref": "norway/brreg-status-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "brreg-status-link",
+        "name": {
+          "en": "Brønnøysund Register Centre service status",
+          "nb": "Driftsmeldinger fra Brønnøysundregistrene"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.brreg.no/driftsmeldinger/",
+        "category": "public-administration",
+        "attribution": {
+          "publisher": "Brønnøysundregistrene",
+          "url": "https://www.brreg.no/driftsmeldinger/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.brreg.no/driftsmeldinger/",
+          "notes": "Open the publisher site directly. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.brreg.no/driftsmeldinger/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.brreg.no/driftsmeldinger/",
+      "priority": "normal"
+    },
+    {
+      "ref": "norway/dsb-consultations",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "dsb-consultations",
+        "name": {
+          "en": "DSB consultations",
+          "nb": "Høringer fra DSB"
+        },
+        "language": "nb",
+        "type": "rss",
+        "url": "https://www.dsb.no/rss/rss-dsb---horinger/",
+        "category": "regulatory-updates",
+        "attribution": {
+          "publisher": "Direktoratet for samfunnssikkerhet og beredskap",
+          "url": "https://www.dsb.no/"
+        },
+        "license": {
+          "identifier": "DSB RSS terms",
+          "terms_url": "https://www.dsb.no/rss/",
+          "notes": "Clearly credit Direktoratet for samfunnssikkerhet og beredskap, link visibly to dsb.no, and separate its content from other material."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.dsb.no/rss/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal",
+        "refresh_minutes": 120,
+        "stale_after_minutes": 1440,
+        "retention_days": 30
+      },
+      "effective_url": "https://www.dsb.no/rss/rss-dsb---horinger/",
+      "priority": "normal",
+      "refresh_minutes": 120,
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/dsb-news",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "dsb-news",
+        "name": {
+          "en": "DSB preparedness news",
+          "nb": "Beredskapsnyheter fra DSB"
+        },
+        "language": "nb",
+        "type": "rss",
+        "url": "https://www.dsb.no/rss/rss-dsb---aktuelt/",
+        "category": "preparedness",
+        "attribution": {
+          "publisher": "Direktoratet for samfunnssikkerhet og beredskap",
+          "url": "https://www.dsb.no/"
+        },
+        "license": {
+          "identifier": "DSB RSS terms",
+          "terms_url": "https://www.dsb.no/rss/",
+          "notes": "Clearly credit Direktoratet for samfunnssikkerhet og beredskap, link visibly to dsb.no, and separate its content from other material."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.dsb.no/rss/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal",
+        "refresh_minutes": 60,
+        "stale_after_minutes": 1440,
+        "retention_days": 30
+      },
+      "effective_url": "https://www.dsb.no/rss/rss-dsb---aktuelt/",
+      "priority": "normal",
+      "refresh_minutes": 60,
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/government-updates",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "government-updates",
+        "name": {
+          "en": "Regjeringen.no updates",
+          "nb": "Oppdateringer fra Regjeringen.no"
+        },
+        "language": "no",
+        "type": "rss",
+        "url": "https://www.regjeringen.no/no/rss/Rss/2581966/",
+        "category": "government-announcements",
+        "attribution": {
+          "publisher": "Regjeringen.no",
+          "url": "https://www.regjeringen.no/no/aktuelt/rss/id2581966/"
+        },
+        "license": {
+          "identifier": "Publisher RSS subscription",
+          "terms_url": "https://www.regjeringen.no/no/om-nettstedet/hjelp/rss/id476715/",
+          "notes": "Local RSS reading with original links. No blanket republication rights; review the rights on each item and its media."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.regjeringen.no/no/aktuelt/rss/id2581966/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal",
+        "refresh_minutes": 30,
+        "stale_after_minutes": 120,
+        "retention_days": 30
+      },
+      "effective_url": "https://www.regjeringen.no/no/rss/Rss/2581966/",
+      "priority": "normal",
+      "refresh_minutes": 30,
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/met-weather-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "met-weather-link",
+        "name": {
+          "en": "MET weather warning information",
+          "nb": "Farevarsler fra Meteorologisk institutt"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler",
+        "category": "weather",
+        "attribution": {
+          "publisher": "Meteorologisk institutt",
+          "url": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler/deling-av-farevarsel",
+          "notes": "Open the publisher site directly. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler/deling-av-farevarsel",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler",
+      "priority": "normal"
+    },
+    {
+      "ref": "norway/nrk-news-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "nrk-news-link",
+        "name": {
+          "en": "NRK national news",
+          "nb": "Nyheter fra NRK"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.nrk.no/",
+        "category": "national-news",
+        "attribution": {
+          "publisher": "NRK",
+          "url": "https://www.nrk.no/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://info.nrk.no/nyheter/",
+          "notes": "Open the publisher site directly. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://info.nrk.no/nyheter/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.nrk.no/",
+      "priority": "normal"
+    },
+    {
+      "ref": "norway/nsm-advisories-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "nsm-advisories-link",
+        "name": {
+          "en": "NSM advisories",
+          "nb": "Varsler fra NSM"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/",
+        "category": "digital-security",
+        "attribution": {
+          "publisher": "Nasjonal sikkerhetsmyndighet",
+          "url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://nsm.no/hold-deg-oppdatert/",
+          "notes": "Open the publisher site directly. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://nsm.no/hold-deg-oppdatert/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/",
+      "priority": "normal"
+    },
+    {
+      "ref": "norway/ssb-national-releases",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ssb-national-releases",
+        "name": {
+          "en": "Statistics Norway — national releases",
+          "nb": "SSB – nasjonale publiseringer"
+        },
+        "language": "nb",
+        "type": "rss",
+        "url": "https://www.ssb.no/rss/",
+        "localized_urls": {
+          "en": "https://www.ssb.no/en/rss/"
+        },
+        "category": "national-statistics",
+        "attribution": {
+          "publisher": "Statistics Norway",
+          "url": "https://www.ssb.no/diverse/rss"
+        },
+        "license": {
+          "identifier": "CC-BY-4.0",
+          "terms_url": "https://www.ssb.no/en/diverse/lisens",
+          "notes": "Credit the publisher, link the license, and indicate material changes. Check third-party rights."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.ssb.no/en/diverse/rss",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal",
+        "refresh_minutes": 30,
+        "stale_after_minutes": 120,
+        "retention_days": 30
+      },
+      "effective_url": "https://www.ssb.no/rss/",
+      "priority": "normal",
+      "refresh_minutes": 30,
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/ssb-release-calendar",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ssb-release-calendar",
+        "name": {
+          "en": "Statistics Norway — upcoming releases",
+          "nb": "SSB – kommende publiseringer"
+        },
+        "language": "nb",
+        "type": "rss",
+        "url": "https://www.ssb.no/rss/statkal",
+        "localized_urls": {
+          "en": "https://www.ssb.no/en/rss/statkal"
+        },
+        "category": "business-economy",
+        "attribution": {
+          "publisher": "Statistics Norway",
+          "url": "https://www.ssb.no/diverse/rss"
+        },
+        "license": {
+          "identifier": "CC-BY-4.0",
+          "terms_url": "https://www.ssb.no/en/diverse/lisens",
+          "notes": "Credit Statistics Norway, link the license, indicate material changes, and check third-party rights."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.ssb.no/diverse/rss",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal",
+        "refresh_minutes": 60,
+        "stale_after_minutes": 1440,
+        "retention_days": 30
+      },
+      "effective_url": "https://www.ssb.no/rss/statkal",
+      "priority": "normal",
+      "refresh_minutes": 60,
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/tilskudd-grants-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "tilskudd-grants-link",
+        "name": {
+          "en": "Tilskudd.no grants",
+          "nb": "Tilskuddsordninger på Tilskudd.no"
+        },
+        "language": "nn",
+        "type": "manual-link",
+        "url": "https://tilskudd.lottstift.no/ordninger",
+        "category": "funding",
+        "attribution": {
+          "publisher": "Lotteri- og stiftelsestilsynet",
+          "url": "https://tilskudd.lottstift.no/ordninger"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://tilskudd.lottstift.no/om-tilskudd-no",
+          "notes": "Open the publisher site directly. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://tilskudd.lottstift.no/om-tilskudd-no",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://tilskudd.lottstift.no/ordninger",
+      "priority": "normal"
+    },
+    {
+      "ref": "norway/vegvesen-traffic-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "vegvesen-traffic-link",
+        "name": {
+          "en": "Statens vegvesen traffic service",
+          "nb": "Trafikk fra Statens vegvesen"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.vegvesen.no/trafikk",
+        "category": "traffic",
+        "attribution": {
+          "publisher": "Statens vegvesen",
+          "url": "https://www.vegvesen.no/trafikk"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2021/08/slar-sammen-veimeldingstjenester-pa-vegvesen.no",
+          "notes": "Open the publisher site directly. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2021/08/slar-sammen-veimeldingstjenester-pa-vegvesen.no",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.vegvesen.no/trafikk",
+      "priority": "normal"
+    },
     {
       "ref": "sirdal/agder-grants",
       "pack": {
