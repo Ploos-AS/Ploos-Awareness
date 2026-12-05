@@ -75,6 +75,8 @@ def verify_compose():
     assert localized["environment"]["TZ"] == "America/New_York"
     assert localized["environment"]["FRESHRSS_URL"] == "http://reader.localhost:9081"
     assert any(mount["source"].endswith("/config/glance/nb") for mount in localized["volumes"])
+    nynorsk = resolved("compose.standalone.yaml", AWARENESS_LOCALE="nn")["services"]["glance"]
+    assert any(mount["source"].endswith("/config/glance/nn") for mount in nynorsk["volumes"])
 
     generators = ["-f", "compose.generators.yaml"]
     without_key = subprocess.run(
@@ -92,12 +94,18 @@ def verify_compose():
 
 def verify_dashboard_and_packs():
     pages = {
-        "en": ["Today", "News", "Local", "Business", "Technology", "Operational status", "Norway"],
-        "nb": ["I dag", "Nyheter", "Lokalt", "Næringsliv", "Teknologi", "Driftsstatus", "Norge"],
+        "en": ["Today", "News", "Local", "Business", "Technology", "Operational status", "Norway", "Sirdal"],
+        "nb": ["I dag", "Nyheter", "Lokalt", "Næringsliv", "Teknologi", "Driftsstatus", "Norge", "Sirdal"],
+        "nn": ["I dag", "Nyhende", "Lokalt", "Næringsliv", "Teknologi", "Driftsstatus", "Norge", "Sirdal"],
     }
-    slugs = ["today", "news", "local", "business", "technology", "status", "norway"]
+    slugs = ["today", "news", "local", "business", "technology", "status", "norway", "sirdal"]
     feeds_by_locale = {}
     norway_pack = yaml.load(Path("packs/starter/norway.yaml").read_text(), Loader=UniqueKeysLoader)
+    sirdal_pack = yaml.load(Path("packs/starter/sirdal.yaml").read_text(), Loader=UniqueKeysLoader)
+    freshness_notices = {
+        "en": "Freshness is unconfirmed", "nb": "Aktualitet er ikke bekreftet",
+        "nn": "Aktualitet er ikkje stadfesta",
+    }
     for locale, names in pages.items():
         dashboard = yaml.load(Path(f"config/glance/{locale}/glance.yml").read_text(), Loader=UniqueKeysLoader)
         assert [page["name"] for page in dashboard["pages"]] == names
@@ -107,7 +115,7 @@ def verify_dashboard_and_packs():
         assert all(feed["title"] and urlsplit(feed["url"]).scheme == "https" for feed in feeds)
         assert any(widget.get("timezones", [{}])[0].get("timezone") == "${TZ}" for widget in widgets)
         feeds_by_locale[locale] = {feed["url"] for feed in feeds}
-        norway = dashboard["pages"][-1]
+        norway = dashboard["pages"][-2]
         norway_widgets = [widget for col in norway["columns"] for widget in col["widgets"]]
         norway_feed_widgets = [widget for widget in norway_widgets if widget["type"] == "rss"]
         pack_feeds = {
@@ -119,12 +127,29 @@ def verify_dashboard_and_packs():
         assert dashboard["theme"]["custom-css-file"] == "/assets/norway.css"
         css = Path(f"config/glance/{locale}/assets/norway.css").read_text()
         assert ".norway-feed .list-horizontal-text > li:first-child" in css and "display: none;" in css
-        assert ("Freshness is unconfirmed" if locale == "en" else "Aktualitet er ikke bekreftet") in norway["head-widgets"][0]["source"]
+        assert freshness_notices[locale] in norway["head-widgets"][0]["source"]
         bookmarks = {
             link["url"] for widget in norway_widgets if widget["type"] == "bookmarks"
             for group in widget["groups"] for link in group["links"]
         }
         assert {item["url"] for item in norway_pack["sources"] if item["type"] == "manual-link"} <= bookmarks
+
+        sirdal = dashboard["pages"][-1]
+        widget_order = [section["name"][locale] for section in sirdal_pack["dashboard_sections"]]
+        sirdal_widgets = [widget for col in sirdal["columns"] for widget in col["widgets"]]
+        assert [widget["title"] for widget in sirdal_widgets] == widget_order
+        assert all(widget["type"] == "bookmarks" for widget in sirdal_widgets)
+        localities = ["Tonstad", "Tjørhom", "Sinnes", "Suleskard", "Øvre Sirdal"]
+        assert all(name in sirdal["head-widgets"][0]["source"] for name in localities)
+        expected_links = {
+            item.get("localized_urls", {}).get(locale, item["url"]): item["name"][locale]
+            for item in sirdal_pack["sources"]
+        }
+        links = [
+            (item["url"], item["title"]) for widget in sirdal_widgets
+            for group in widget["groups"] for item in group["links"]
+        ]
+        assert len(links) == len(expected_links) and dict(links) == expected_links
 
     opml = ElementTree.parse("packs/starter.opml").getroot()
     assert opml.tag == "opml" and opml.get("version") == "2.0" and opml.findtext("head/title")
@@ -148,4 +173,4 @@ if __name__ == "__main__":
         yaml.load(path.read_text(), Loader=UniqueKeysLoader)
     verify_compose()
     verify_dashboard_and_packs()
-    print("Compose topology, YAML, both locales, and OPML passed.")
+    print("Compose topology, YAML, all three locales, and OPML passed.")

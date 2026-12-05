@@ -1,19 +1,21 @@
 schema_version: '0.1'
 id: sirdal-tourism
-version: 0.1.0
+version: 0.1.1
 status: illustrative
 name:
   en: Sirdal Tourism
   nb: Sirdal reiseliv
+  nn: Sirdal reiseliv
 description:
-  en: Example profile for visitor and municipal notices.
-  nb: Eksempelprofil for besøksmeldinger og kommunale meldinger.
+  en: Example for visitor and municipal notices.
+  nb: Eksempel for besøksmeldinger og kommunale meldinger.
+  nn: Døme for besøksmeldingar og kommunale meldingar.
 packs:
   - id: sirdal
-    version: 0.1.0
+    version: 0.1.1
   - id: tourism
     version: 0.1.0
-preferred_language: nb
+preferred_language: nn
 timezone: Europe/Oslo
 geographic_scope:
   kind: municipality
@@ -21,3 +23,6 @@ geographic_scope:
   name:
     en: Sirdal municipality
     nb: Sirdal kommune
+    nn: Sirdal kommune
+notification_preferences:
+  enabled: false

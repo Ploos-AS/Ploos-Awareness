@@ -1,0 +1,28 @@
+schema_version: '0.1'
+id: sirdal-preparedness
+version: 0.1.0
+status: illustrative
+name:
+  en: Sirdal Preparedness
+  nb: Sirdal beredskap
+  nn: Sirdal beredskap
+description:
+  en: Example for local preparedness. Follow official warnings.
+  nb: Eksempel for lokal beredskap. Følg offisielle varsler.
+  nn: Døme for lokal beredskap. Følg offisielle varsel.
+packs:
+  - id: sirdal
+    version: 0.1.1
+  - id: preparedness
+    version: 0.1.0
+preferred_language: nn
+timezone: Europe/Oslo
+geographic_scope:
+  kind: municipality
+  country: 'NO'
+  name:
+    en: Sirdal municipality
+    nb: Sirdal kommune
+    nn: Sirdal kommune
+notification_preferences:
+  enabled: false

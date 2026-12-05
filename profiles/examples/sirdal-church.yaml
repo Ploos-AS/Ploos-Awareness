@@ -1,19 +1,21 @@
 schema_version: '0.1'
 id: sirdal-church
-version: 0.1.0
+version: 0.1.1
 status: illustrative
 name:
   en: Sirdal Church
   nb: Sirdal kirke
+  nn: Sirdal kyrkje
 description:
-  en: Example profile for public church and municipal updates.
-  nb: Eksempelprofil for offentlige kirkelige og kommunale oppdateringer.
+  en: Example for public church and municipal notices.
+  nb: Eksempel for offentlige kirkelige og kommunale meldinger.
+  nn: Døme for offentlege kyrkjelege og kommunale meldingar.
 packs:
   - id: sirdal
-    version: 0.1.0
+    version: 0.1.1
   - id: church
     version: 0.1.0
-preferred_language: nb
+preferred_language: nn
 timezone: Europe/Oslo
 geographic_scope:
   kind: municipality
@@ -21,3 +23,6 @@ geographic_scope:
   name:
     en: Sirdal municipality
     nb: Sirdal kommune
+    nn: Sirdal kommune
+notification_preferences:
+  enabled: false

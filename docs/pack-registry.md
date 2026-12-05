@@ -88,9 +88,10 @@ Statistics count distinct pack IDs and total releases separately. Source
 counts sum source records across all versions, and languages, geographic
 coverage, and categories are reported as sorted sets of declared values.
 
-The bundled registry contains three usable starters and seven illustrative
-packs. Source endpoints and verification evidence are carried through from
-their manifests without rechecking the upstream publisher.
+The bundled registry includes usable starter releases for Business, IT,
+Norway, and Sirdal, alongside illustrative releases. Source endpoints and
+verification evidence are carried through from their manifests without
+rechecking the upstream publisher.
 
 ## Future distribution and integration
 

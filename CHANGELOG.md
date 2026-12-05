@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added the Sirdal municipality pack and dashboard in English, Bokmål,
+  and Nynorsk, with three deployable and four illustrative profiles.
+- Added a municipality authoring guide and isolated dashboard smoke
+  tests from publisher networks.
+
 - Expanded the Norway Pack with publisher-documented feeds and bookmarks,
   a bilingual Glance view, and generated artifacts for three profiles.
 - Added an opt-in RSS and Atom checker with network and response limits.

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Ploos Awareness subscriptions</title>
+  </head>
+  <body>
+    <outline text="Norway">
+      <outline text="DSB preparedness news" type="rss" xmlUrl="https://www.dsb.no/rss/rss-dsb---aktuelt/" htmlUrl="https://www.dsb.no/"></outline>
+      <outline text="Regjeringen.no updates" type="rss" xmlUrl="https://www.regjeringen.no/no/rss/Rss/2581966/" htmlUrl="https://www.regjeringen.no/no/aktuelt/rss/id2581966/"></outline>
+    </outline>
+  </body>
+</opml>

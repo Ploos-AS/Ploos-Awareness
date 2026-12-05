@@ -18,10 +18,10 @@ without a cloud account or AI provider.
 **Ploos Awareness is not a replacement for official emergency notification
 systems.** Follow official alerts and instructions directly.
 
-The standalone reference stack runs on Linux amd64. It includes a bilingual
-Glance dashboard, persistent FreshRSS subscriptions, and private feed
-generators. Start with Docker Engine, Docker Compose v2, and host timezone
-data installed.
+The standalone reference stack runs on Linux amd64. It includes an English,
+Bokmål, and Nynorsk Glance dashboard, persistent FreshRSS subscriptions,
+and private feed generators. Start with Docker Engine, Docker Compose v2,
+and host timezone data installed.
 
 ```sh
 cp .env.example .env
@@ -46,6 +46,8 @@ and Ploos Edge integration.
 - [Pack Registry v0.1](docs/pack-registry.md)
 - [Pack Composition v0.1](docs/pack-composition.md)
 - [Norway Pack v0.1](docs/norway-pack.md)
+- [Sirdal Pack v0.1](docs/sirdal-pack.md)
+- [Author a municipality pack](docs/municipality-packs.md)
 - [Deployment](docs/deployment.md)
 - [Third-party licensing](docs/third-party-licensing.md)
 - [Privacy](docs/privacy.md)

@@ -1,0 +1,503 @@
+schema_version: '0.1'
+status: usable
+id: sirdal
+version: 0.1.1
+name:
+  en: Sirdal
+  nb: Sirdal
+  nn: Sirdal
+description:
+  en: Publisher links for Sirdal in Agder, including Tonstad, Tjørhom, Sinnes, Suleskard
+    and Øvre Sirdal.
+  nb: Kildelenker for Sirdal i Agder, inkludert Tonstad, Tjørhom, Sinnes, Suleskard
+    og Øvre Sirdal.
+  nn: Kjeldelenkjer for Sirdal i Agder, med Tonstad, Tjørhom, Sinnes, Suleskard
+    og Øvre Sirdal.
+publisher:
+  name: Ploos AS
+license: MIT
+category: geographic
+languages:
+  - en
+  - nb
+  - nn
+geographic_scope:
+  kind: municipality
+  country: 'NO'
+  name:
+    en: Sirdal municipality
+    nb: Sirdal kommune
+    nn: Sirdal kommune
+dependencies: []
+information_categories:
+  - id: local-news
+    name:
+      en: Local news
+      nb: Lokale nyheter
+      nn: Lokale nyhende
+  - id: municipal-notices
+    name:
+      en: Municipal announcements
+      nb: Kommunale kunngjøringer
+      nn: Kommunale kunngjeringar
+  - id: regional-news
+    name:
+      en: Regional news
+      nb: Regionale nyheter
+      nn: Regionale nyhende
+  - id: business-development
+    name:
+      en: Business and development
+      nb: Næring og utvikling
+      nn: Næring og utvikling
+  - id: weather
+    name:
+      en: Weather information
+      nb: Værinformasjon
+      nn: Vêrinformasjon
+  - id: traffic
+    name:
+      en: Traffic information
+      nb: Trafikkinformasjon
+      nn: Trafikkinformasjon
+  - id: preparedness
+    name:
+      en: Public preparedness
+      nb: Offentlig beredskap
+      nn: Offentleg beredskap
+  - id: events
+    name:
+      en: Events
+      nb: Arrangementer
+      nn: Arrangement
+  - id: tourism
+    name:
+      en: Tourism
+      nb: Reiseliv
+      nn: Reiseliv
+  - id: funding
+    name:
+      en: Grants and funding
+      nb: Tilskudd og finansiering
+      nn: Tilskot og finansiering
+sources:
+  - id: municipal-news
+    name:
+      en: Sirdal municipal news
+      nb: Nyheter fra Sirdal kommune
+      nn: Nyhende frå Sirdal kommune
+    type: manual-link
+    url: https://www.sirdal.kommune.no/nyhetsarkiv
+    language: 'no'
+    category: local-news
+    attribution:
+      publisher: Sirdal kommune
+      url: https://www.sirdal.kommune.no/nyhetsarkiv
+    license:
+      identifier: Link-only
+      terms_url: https://www.sirdal.kommune.no/nyhetsarkiv
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.sirdal.kommune.no/nyhetsarkiv
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: sirdalmedia
+    name:
+      en: SirdalMedia · local coverage
+      nb: SirdalMedia · lokale nyheter
+      nn: SirdalMedia · lokale nyhende
+    type: manual-link
+    url: https://sirdalmedia.no/
+    language: 'no'
+    category: local-news
+    attribution:
+      publisher: SirdalMedia
+      url: https://sirdalmedia.no/
+    license:
+      identifier: Link-only
+      terms_url: https://sirdalmedia.no/
+      notes: Direct link only. Subscriber articles remain subject to SirdalMedia
+        access and usage terms.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://sirdalmedia.no/
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: avisen-agder
+    name:
+      en: Avisen Agder · local coverage
+      nb: Avisen Agder · lokale nyheter
+      nn: Avisen Agder · lokale nyhende
+    type: manual-link
+    url: https://www.avisenagder.no/sirdal/
+    language: nb
+    category: local-news
+    attribution:
+      publisher: Avisen Agder
+      url: https://www.avisenagder.no/sirdal/
+    license:
+      identifier: Link-only
+      terms_url: https://www.avisenagder.no/sirdal/
+      notes: Direct link only. Access and any subscription requirements are handled
+        by Avisen Agder.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.avisenagder.no/sirdal/
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: municipal-announcements
+    name:
+      en: Sirdal plans and notices
+      nb: Planer og kunngjøringer
+      nn: Planar og kunngjeringar
+    type: manual-link
+    url: https://www.sirdal.kommune.no/kunngjoringer
+    language: 'no'
+    category: municipal-notices
+    attribution:
+      publisher: Sirdal kommune
+      url: https://www.sirdal.kommune.no/kunngjoringer
+    license:
+      identifier: Link-only
+      terms_url: https://www.sirdal.kommune.no/kunngjoringer
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.sirdal.kommune.no/kunngjoringer
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: agder-updates
+    name:
+      en: Agder county updates
+      nb: Nytt fra Agder fylkeskommune
+      nn: Nytt frå Agder fylkeskommune
+    type: manual-link
+    url: https://agderfk.no/aktuelt/
+    language: nb
+    category: regional-news
+    attribution:
+      publisher: Agder fylkeskommune
+      url: https://agderfk.no/aktuelt/
+    license:
+      identifier: Link-only
+      terms_url: https://agderfk.no/aktuelt/
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://agderfk.no/aktuelt/
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: nrk-sorlandet
+    name:
+      en: NRK Sørlandet regional news
+      nb: Distriktsnyheter fra NRK Sørlandet
+      nn: Distriktsnyhende frå NRK Sørlandet
+    type: manual-link
+    url: https://tv.nrk.no/serie/distriktsnyheter-soerlandet
+    language: 'no'
+    category: regional-news
+    attribution:
+      publisher: NRK Sørlandet
+      url: https://tv.nrk.no/serie/distriktsnyheter-soerlandet
+    license:
+      identifier: Link-only
+      terms_url: https://info.nrk.no/kontakt/distriktskontor/
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://tv.nrk.no/serie/distriktsnyheter-soerlandet
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: sirdalsvekst
+    name:
+      en: Sirdalsvekst business support
+      nb: Næringsstøtte fra Sirdalsvekst
+      nn: Næringsstøtte frå Sirdalsvekst
+    type: manual-link
+    url: https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst
+    language: 'no'
+    category: business-development
+    attribution:
+      publisher: Sirdalsvekst KF
+      url: https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst
+    license:
+      identifier: Link-only
+      terms_url: https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: sirdal-business-association
+    name:
+      en: Sirdal business association
+      nb: Sirdal Næringsforening
+      nn: Sirdal Næringsforening
+    type: manual-link
+    url: https://www.sirdalnaeringsforening.no/
+    language: 'no'
+    category: business-development
+    attribution:
+      publisher: Sirdal Næringsforening
+      url: https://www.sirdalnaeringsforening.no/
+    license:
+      identifier: Link-only
+      terms_url: https://www.sirdalnaeringsforening.no/
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.sirdalnaeringsforening.no/
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: met-weather
+    name:
+      en: MET weather information
+      nb: Værinformasjon fra Meteorologisk institutt
+      nn: Vêrinformasjon frå Meteorologisk institutt
+    type: manual-link
+    url: https://www.met.no/vaer-og-klima
+    language: 'no'
+    category: weather
+    attribution:
+      publisher: Meteorologisk institutt
+      url: https://www.met.no/vaer-og-klima
+    license:
+      identifier: Link-only
+      terms_url: https://www.met.no/vaer-og-klima
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.met.no/vaer-og-klima
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: road-conditions
+    name:
+      en: Statens vegvesen traffic map
+      nb: Trafikkart fra Statens vegvesen
+      nn: Trafikkart frå Statens vegvesen
+    type: manual-link
+    url: https://www.vegvesen.no/trafikk/hvaskjer
+    language: nb
+    category: traffic
+    attribution:
+      publisher: Statens vegvesen
+      url: https://www.vegvesen.no/trafikk/hvaskjer
+    license:
+      identifier: Link-only
+      terms_url: https://www.vegvesen.no/trafikk/hvaskjer
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.vegvesen.no/trafikk/hvaskjer
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: municipal-preparedness
+    name:
+      en: Sirdal emergency preparedness
+      nb: Beredskap i Sirdal kommune
+      nn: Beredskap i Sirdal kommune
+    type: manual-link
+    url: https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap
+    language: 'no'
+    category: preparedness
+    attribution:
+      publisher: Sirdal kommune
+      url: https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap
+    license:
+      identifier: Link-only
+      terms_url: https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: varsom
+    name:
+      en: Varsom natural hazard warnings
+      nb: Naturfarevarsler fra Varsom
+      nn: Naturfarevarsel frå Varsom
+    type: manual-link
+    url: https://www.varsom.no/
+    language: 'no'
+    category: preparedness
+    attribution:
+      publisher: Varsom (NVE and partners)
+      url: https://www.varsom.no/
+    license:
+      identifier: Link-only
+      terms_url: https://www.varsom.no/
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.varsom.no/
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: municipal-culture
+    name:
+      en: Cinema and cultural events
+      nb: Kino og kulturarrangementer
+      nn: Kino og kulturarrangement
+    type: manual-link
+    url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus
+    language: 'no'
+    category: events
+    attribution:
+      publisher: Sirdal kommune
+      url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus
+    license:
+      identifier: Link-only
+      terms_url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: visit-sirdal
+    name:
+      en: Visit Sirdal 365
+      nb: Visit Sirdal 365
+      nn: Visit Sirdal 365
+    type: manual-link
+    url: https://visitsirdal365.no/
+    localized_urls:
+      en: https://visitsirdal365.no/en/
+    language: 'no'
+    category: tourism
+    attribution:
+      publisher: Visit Sirdal 365
+      url: https://visitsirdal365.no/
+    license:
+      identifier: Link-only
+      terms_url: https://visitsirdal365.no/
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://visitsirdal365.no/
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: municipal-grants
+    name:
+      en: Sirdal grants and funding
+      nb: Tilskuddsordninger i Sirdal
+      nn: Tilskotsordningar i Sirdal
+    type: manual-link
+    url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger
+    language: 'no'
+    category: funding
+    attribution:
+      publisher: Sirdal kommune
+      url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger
+    license:
+      identifier: Link-only
+      terms_url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger
+      reviewed_on: '2026-12-04'
+    priority: normal
+  - id: agder-grants
+    name:
+      en: Agder county grants
+      nb: Tilskudd fra Agder fylkeskommune
+      nn: Tilskot frå Agder fylkeskommune
+    type: manual-link
+    url: https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/
+    language: nb
+    category: funding
+    attribution:
+      publisher: Agder fylkeskommune
+      url: https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/
+    license:
+      identifier: Link-only
+      terms_url: https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/
+      notes: Direct link with publisher credit only. No content collection or redistribution.
+    verification:
+      status: verified
+      method: publisher-documentation
+      evidence_url: https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/
+      reviewed_on: '2026-12-04'
+    priority: normal
+priority: normal
+tags:
+  - municipality-4228
+  - agder-42
+  - local
+  - tonstad
+  - tjorhom
+  - sinnes
+  - suleskard
+  - ovre-sirdal
+dashboard_sections:
+  - id: local-news
+    name:
+      en: Local news
+      nb: Lokale nyheter
+      nn: Lokale nyhende
+    categories:
+      - local-news
+  - id: municipal-notices
+    name:
+      en: Municipal announcements
+      nb: Kommunale kunngjøringer
+      nn: Kommunale kunngjeringar
+    categories:
+      - municipal-notices
+  - id: regional-news
+    name:
+      en: Regional news
+      nb: Regionale nyheter
+      nn: Regionale nyhende
+    categories:
+      - regional-news
+  - id: business-development
+    name:
+      en: Business opportunities
+      nb: Næringsmuligheter
+      nn: Næringsmoglegheiter
+    categories:
+      - business-development
+      - funding
+  - id: events
+    name:
+      en: Events
+      nb: Arrangementer
+      nn: Arrangement
+    categories:
+      - events
+      - tourism
+  - id: weather-and-traffic
+    name:
+      en: Weather and traffic
+      nb: Vær og trafikk
+      nn: Vêr og trafikk
+    categories:
+      - weather
+      - traffic
+  - id: preparedness
+    name:
+      en: Public preparedness
+      nb: Offentlig beredskap
+      nn: Offentleg beredskap
+    categories:
+      - preparedness
+notification_rules: []

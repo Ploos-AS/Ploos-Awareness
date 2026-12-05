@@ -44,6 +44,10 @@ seven scenarios without proposing unreviewed sources.
 Use a [versioned awareness profile](pack-composition.md) to compose
 local releases with source settings and a reproducible checksum lockfile.
 
+[Sirdal](sirdal-pack.md) is the first usable municipality pack. Use the
+[municipality authoring guide](municipality-packs.md) to review local
+sources and combine them with the national baseline.
+
 ## Reference subscriptions
 
 The runnable stack ships three starter categories as

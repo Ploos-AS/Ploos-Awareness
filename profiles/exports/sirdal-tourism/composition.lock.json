@@ -1,0 +1,19 @@
+{
+  "lock_version": "0.1",
+  "profile_id": "sirdal-tourism",
+  "profile_version": "0.1.1",
+  "profile_status": "illustrative",
+  "profile_sha256": "ca2e2395b0b443bf18c5b0adef6cfa7659cf43b54df4449fb119c6c27cf2647a",
+  "packs": [
+    {
+      "id": "sirdal",
+      "version": "0.1.1",
+      "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+    },
+    {
+      "id": "tourism",
+      "version": "0.1.0",
+      "sha256": "d9df3ad02747cdc3c9afdaf622c8f2aa2c27f5b52441f42ffda878ca7c0da557"
+    }
+  ]
+}

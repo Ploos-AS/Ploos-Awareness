@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -lt 2 ]]; then
+    printf 'Usage: %s AWARENESS_PACK_BINARY OUTPUT_DIRECTORY [PROFILE.yaml ...]\n' "$0" >&2
+    exit 2
+fi
+
+cli=$(realpath -- "$1")
+output=$(realpath -m -- "$2")
+shift 2
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+if [[ $# -eq 0 ]]; then
+    set -- profiles/starter/*.yaml profiles/examples/sirdal-*.yaml
+fi
+
+mkdir -p -- "$output"
+"$cli" opml -locale nb packs/starter/*.yaml > "$output/starter.opml"
+for profile in "$@"; do
+    case "$profile" in
+        profiles/starter/*.yaml|profiles/examples/*.yaml) ;;
+        *)
+            printf 'Expected a reference profile path, got %s\n' "$profile" >&2
+            exit 2
+            ;;
+    esac
+    id=${profile##*/}
+    destination="$output/${id%.yaml}"
+    mkdir -p -- "$destination"
+    if [[ "$profile" == profiles/starter/* ]]; then
+        "$cli" profile opml "$profile" > "$destination/subscriptions.opml"
+    fi
+    "$cli" profile inventory "$profile" > "$destination/sources.json"
+    "$cli" profile provenance "$profile" > "$destination/provenance.json"
+    "$cli" profile licensing "$profile" > "$destination/licensing.json"
+    "$cli" profile lock "$profile" > "$destination/composition.lock.json"
+    "$cli" profile validate-lock "$profile" "$destination/composition.lock.json"
+done

@@ -44,6 +44,10 @@ jobs:
             config/caddy/Caddyfile
             config/glance/en/glance.yml
             config/glance/nb/glance.yml
+            config/glance/nn/glance.yml
+            docs/sirdal-pack.md
+            packs/starter/sirdal.yaml
+            scripts/generate-profile-exports
             config/rss-bridge/config.ini.php
             packs/starter.opml
             scripts/awareness
@@ -81,7 +85,9 @@ jobs:
         run: |
           go test -mod=readonly ./...
           go build -mod=readonly -o "$RUNNER_TEMP/awareness-pack" ./cmd/awareness-pack
-          "$RUNNER_TEMP/awareness-pack" validate packs/starter/*.yaml packs/examples/*.yaml
+          for manifest in packs/starter/*.yaml packs/examples/*.yaml; do
+            "$RUNNER_TEMP/awareness-pack" validate "$manifest"
+          done
           "$RUNNER_TEMP/awareness-pack" opml -locale nb packs/starter/*.yaml > "$RUNNER_TEMP/starter.opml"
           diff -u packs/starter.opml "$RUNNER_TEMP/starter.opml"
           "$RUNNER_TEMP/awareness-pack" inventory packs/starter/*.yaml > "$RUNNER_TEMP/sources.json"
@@ -101,8 +107,8 @@ jobs:
           with open(sys.argv[1], encoding="utf-8") as index:
               catalog = json.load(index)
           stats = catalog["statistics"]
-          assert (stats["pack_count"], stats["version_count"]) == (10, 11)
-          assert (stats["source_count"], stats["verified_sources"], stats["unverified_sources"]) == (14, 14, 0)
+          assert (stats["pack_count"], stats["version_count"]) == (10, 12)
+          assert (stats["source_count"], stats["verified_sources"], stats["unverified_sources"]) == (30, 30, 0)
           assert sum(item["status"] == "illustrative" for item in catalog["releases"]) == 7
           PY
       - name: Validate profiles, deterministic exports and lockfiles
@@ -124,15 +130,15 @@ jobs:
             exit 1
           fi
           test ! -s "$RUNNER_TEMP/illustrative.opml"
-      - name: Check reproducible Norway profile artifacts
+      - name: Check reproducible reference profile artifacts
         shell: bash
         run: |
-          scripts/generate-norway-exports "$RUNNER_TEMP/awareness-pack" "$RUNNER_TEMP/norway-exports"
+          scripts/generate-profile-exports "$RUNNER_TEMP/awareness-pack" "$RUNNER_TEMP/norway-exports"
           cmp packs/starter.opml "$RUNNER_TEMP/norway-exports/starter.opml"
           rm "$RUNNER_TEMP/norway-exports/starter.opml"
           diff -ru profiles/exports "$RUNNER_TEMP/norway-exports"
       - name: ShellCheck
-        run: shellcheck scripts/awareness scripts/generate-norway-exports
+        run: shellcheck scripts/awareness scripts/generate-norway-exports scripts/generate-profile-exports
       - name: Scan for secrets
         run: |
           docker run --rm --network none -v "$PWD:/workspace:ro" \
@@ -141,23 +147,34 @@ jobs:
         shell: bash
         run: |
           compose=(docker compose -f compose.yaml -f compose.standalone.yaml)
-          for locale in en nb; do
+          for locale in en nb nn; do
             AWARENESS_LOCALE="$locale" "${compose[@]}" run --rm --no-deps glance config:validate
           done
           "${compose[@]}" run --rm --no-deps caddy caddy validate --config /etc/caddy/Caddyfile
       - name: Smoke test standalone deployment
         shell: bash
         run: |
-          scripts/awareness start
-          for page in today news local business technology status norway; do
+          cat > "$RUNNER_TEMP/offline-publishers.yaml" <<'YAML'
+          networks:
+            glance-egress:
+              internal: true
+            freshrss-egress:
+              internal: true
+          YAML
+          compose=(docker compose -f compose.yaml -f compose.standalone.yaml -f "$RUNNER_TEMP/offline-publishers.yaml")
+          "${compose[@]}" up -d --wait --wait-timeout 180
+          for page in today news local business technology status norway sirdal; do
             curl --max-time 30 --fail --silent --show-error "http://localhost:8080/$page" >/dev/null
           done
           curl --max-time 30 --fail --silent --show-error "http://localhost:8080/assets/norway.css" > "$RUNNER_TEMP/norway.css"
           grep -Fq '.norway-feed .list-horizontal-text' "$RUNNER_TEMP/norway.css"
           curl --max-time 30 --fail --silent --show-error --location "http://localhost:8081/" >/dev/null
-          AWARENESS_LOCALE=nb AWARENESS_TZ=America/New_York scripts/awareness start
-          curl --max-time 30 --fail --silent --show-error "http://localhost:8080/today" > "$RUNNER_TEMP/today.html"
-          grep -Fq 'I dag' "$RUNNER_TEMP/today.html"
+          for locale in nb nn; do
+            AWARENESS_LOCALE="$locale" AWARENESS_TZ=America/New_York "${compose[@]}" up -d --wait --wait-timeout 180
+            curl --max-time 30 --fail --silent --show-error "http://localhost:8080/sirdal" > "$RUNNER_TEMP/sirdal.$locale.html"
+            grep -Fq 'Sirdal' "$RUNNER_TEMP/sirdal.$locale.html"
+          done
+          grep -Fq 'Nyhende' "$RUNNER_TEMP/sirdal.nn.html"
       - name: Show container diagnostics on failure
         if: failure()
         run: |

@@ -1,0 +1,24 @@
+{
+  "lock_version": "0.1",
+  "profile_id": "sirdal-small-business",
+  "profile_version": "0.1.0",
+  "profile_status": "deployable",
+  "profile_sha256": "da75d2358d09a2c3e7c5f34874512d8c7d7c5e5c3c1d08a4a40f524a9823f54e",
+  "packs": [
+    {
+      "id": "business",
+      "version": "0.1.0",
+      "sha256": "b6ecb2b7897438c3362a6a4012fe714b3740ddac78e1d431657c50e0643b45b2"
+    },
+    {
+      "id": "norway",
+      "version": "0.1.1",
+      "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+    },
+    {
+      "id": "sirdal",
+      "version": "0.1.1",
+      "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+    }
+  ]
+}

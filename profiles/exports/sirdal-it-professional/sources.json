@@ -1,0 +1,463 @@
+{
+  "schema_version": "0.1",
+  "profile_id": "sirdal-it-professional",
+  "profile_version": "0.1.0",
+  "profile_status": "deployable",
+  "sources": [
+    {
+      "ref": "it/ncsc-public-updates",
+      "pack": {
+        "id": "it",
+        "version": "0.1.0",
+        "sha256": "bbe9f81601f3c938f7c1a361b2710fcc473d89d153731655fc4b2d700a080bb4"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "global"
+      },
+      "declared": {
+        "id": "ncsc-public-updates",
+        "name": {
+          "en": "UK National Cyber Security Centre",
+          "nb": "UK National Cyber Security Centre"
+        },
+        "type": "rss",
+        "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+        "category": "cybersecurity",
+        "attribution": {
+          "publisher": "UK National Cyber Security Centre",
+          "url": "https://www.ncsc.gov.uk/information/rss-feeds"
+        },
+        "license": {
+          "identifier": "OGL-UK-3.0",
+          "terms_url": "https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions",
+          "notes": "Acknowledge the source and link the license. Review third-party material and logo exclusions."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.ncsc.gov.uk/information/rss-feeds",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal",
+        "refresh_minutes": 30,
+        "stale_after_minutes": 120,
+        "retention_days": 30
+      },
+      "effective_url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+      "priority": "normal",
+      "refresh_minutes": 30,
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/government-updates",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "government-updates",
+        "name": {
+          "en": "Regjeringen.no updates",
+          "nb": "Oppdateringer fra Regjeringen.no"
+        },
+        "language": "no",
+        "type": "rss",
+        "url": "https://www.regjeringen.no/no/rss/Rss/2581966/",
+        "category": "government-announcements",
+        "attribution": {
+          "publisher": "Regjeringen.no",
+          "url": "https://www.regjeringen.no/no/aktuelt/rss/id2581966/"
+        },
+        "license": {
+          "identifier": "Publisher RSS subscription",
+          "terms_url": "https://www.regjeringen.no/no/om-nettstedet/hjelp/rss/id476715/",
+          "notes": "Local RSS reading with original links. No blanket republication rights; review the rights on each item and its media."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.regjeringen.no/no/aktuelt/rss/id2581966/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal",
+        "refresh_minutes": 30,
+        "stale_after_minutes": 120,
+        "retention_days": 30
+      },
+      "effective_url": "https://www.regjeringen.no/no/rss/Rss/2581966/",
+      "priority": "normal",
+      "refresh_minutes": 30,
+      "retention_days": 30
+    },
+    {
+      "ref": "norway/nsm-advisories-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "nsm-advisories-link",
+        "name": {
+          "en": "NSM advisories",
+          "nb": "Varsler fra NSM"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/",
+        "category": "digital-security",
+        "attribution": {
+          "publisher": "Nasjonal sikkerhetsmyndighet",
+          "url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://nsm.no/hold-deg-oppdatert/",
+          "notes": "Open the publisher site directly. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://nsm.no/hold-deg-oppdatert/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/municipal-announcements",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "municipal-announcements",
+        "name": {
+          "en": "Sirdal plans and notices",
+          "nb": "Planer og kunngjøringer",
+          "nn": "Planar og kunngjeringar"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.sirdal.kommune.no/kunngjoringer",
+        "category": "municipal-notices",
+        "attribution": {
+          "publisher": "Sirdal kommune",
+          "url": "https://www.sirdal.kommune.no/kunngjoringer"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.sirdal.kommune.no/kunngjoringer",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.sirdal.kommune.no/kunngjoringer",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.sirdal.kommune.no/kunngjoringer",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/municipal-preparedness",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "municipal-preparedness",
+        "name": {
+          "en": "Sirdal emergency preparedness",
+          "nb": "Beredskap i Sirdal kommune",
+          "nn": "Beredskap i Sirdal kommune"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap",
+        "category": "preparedness",
+        "attribution": {
+          "publisher": "Sirdal kommune",
+          "url": "https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/road-conditions",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "road-conditions",
+        "name": {
+          "en": "Statens vegvesen traffic map",
+          "nb": "Trafikkart fra Statens vegvesen",
+          "nn": "Trafikkart frå Statens vegvesen"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.vegvesen.no/trafikk/hvaskjer",
+        "category": "traffic",
+        "attribution": {
+          "publisher": "Statens vegvesen",
+          "url": "https://www.vegvesen.no/trafikk/hvaskjer"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.vegvesen.no/trafikk/hvaskjer",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.vegvesen.no/trafikk/hvaskjer",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.vegvesen.no/trafikk/hvaskjer",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/sirdal-business-association",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "sirdal-business-association",
+        "name": {
+          "en": "Sirdal business association",
+          "nb": "Sirdal Næringsforening",
+          "nn": "Sirdal Næringsforening"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.sirdalnaeringsforening.no/",
+        "category": "business-development",
+        "attribution": {
+          "publisher": "Sirdal Næringsforening",
+          "url": "https://www.sirdalnaeringsforening.no/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.sirdalnaeringsforening.no/",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.sirdalnaeringsforening.no/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.sirdalnaeringsforening.no/",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/sirdalsvekst",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "sirdalsvekst",
+        "name": {
+          "en": "Sirdalsvekst business support",
+          "nb": "Næringsstøtte fra Sirdalsvekst",
+          "nn": "Næringsstøtte frå Sirdalsvekst"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst",
+        "category": "business-development",
+        "attribution": {
+          "publisher": "Sirdalsvekst KF",
+          "url": "https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst",
+      "priority": "normal"
+    },
+    {
+      "ref": "sirdal/varsom",
+      "pack": {
+        "id": "sirdal",
+        "version": "0.1.1",
+        "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "municipality",
+        "country": "NO",
+        "name": {
+          "en": "Sirdal municipality",
+          "nb": "Sirdal kommune",
+          "nn": "Sirdal kommune"
+        }
+      },
+      "declared": {
+        "id": "varsom",
+        "name": {
+          "en": "Varsom natural hazard warnings",
+          "nb": "Naturfarevarsler fra Varsom",
+          "nn": "Naturfarevarsel frå Varsom"
+        },
+        "language": "no",
+        "type": "manual-link",
+        "url": "https://www.varsom.no/",
+        "category": "preparedness",
+        "attribution": {
+          "publisher": "Varsom (NVE and partners)",
+          "url": "https://www.varsom.no/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://www.varsom.no/",
+          "notes": "Direct link with publisher credit only. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.varsom.no/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.varsom.no/",
+      "priority": "normal"
+    }
+  ]
+}

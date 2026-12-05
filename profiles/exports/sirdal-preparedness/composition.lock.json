@@ -1,0 +1,19 @@
+{
+  "lock_version": "0.1",
+  "profile_id": "sirdal-preparedness",
+  "profile_version": "0.1.0",
+  "profile_status": "illustrative",
+  "profile_sha256": "1f21ce22dbe906e45190a7ec0e226712eb30a1370b746a398b8f84e635724a8c",
+  "packs": [
+    {
+      "id": "preparedness",
+      "version": "0.1.0",
+      "sha256": "0c72a608c2660bab8293711864ea8d5c833d991c439bd7340ff64a3d6531561e"
+    },
+    {
+      "id": "sirdal",
+      "version": "0.1.1",
+      "sha256": "deea2a9e8a12b5305e340ecf3eff97e801a5723014958166276de68e7017ef2f"
+    }
+  ]
+}

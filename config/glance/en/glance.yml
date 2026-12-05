@@ -191,3 +191,75 @@ pages:
             feeds:
               - title: Direktoratet for samfunnssikkerhet og beredskap
                 url: https://www.dsb.no/rss/rss-dsb---horinger/
+  - name: Sirdal
+    slug: sirdal
+    head-widgets:
+      - type: html
+        source: <p>Open the publisher for current information. Select the locality
+          in the relevant service.</p><p>Tonstad · Tjørhom · Sinnes · Suleskard ·
+          Øvre Sirdal</p>
+    columns:
+      - size: full
+        widgets:
+          - type: bookmarks
+            title: Local news
+            groups:
+              - links:
+                  - title: Sirdal municipal news
+                    url: https://www.sirdal.kommune.no/nyhetsarkiv
+                  - title: SirdalMedia · local coverage
+                    url: https://sirdalmedia.no/
+                  - title: Avisen Agder · local coverage
+                    url: https://www.avisenagder.no/sirdal/
+          - type: bookmarks
+            title: Municipal announcements
+            groups:
+              - links:
+                  - title: Sirdal plans and notices
+                    url: https://www.sirdal.kommune.no/kunngjoringer
+          - type: bookmarks
+            title: Regional news
+            groups:
+              - links:
+                  - title: Agder county updates
+                    url: https://agderfk.no/aktuelt/
+                  - title: NRK Sørlandet regional news
+                    url: https://tv.nrk.no/serie/distriktsnyheter-soerlandet
+          - type: bookmarks
+            title: Business opportunities
+            groups:
+              - links:
+                  - title: Sirdalsvekst business support
+                    url: https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst
+                  - title: Sirdal business association
+                    url: https://www.sirdalnaeringsforening.no/
+                  - title: Sirdal grants and funding
+                    url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger
+                  - title: Agder county grants
+                    url: https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/
+      - size: small
+        widgets:
+          - type: bookmarks
+            title: Events
+            groups:
+              - links:
+                  - title: Cinema and cultural events
+                    url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus
+                  - title: Visit Sirdal 365
+                    url: https://visitsirdal365.no/en/
+          - type: bookmarks
+            title: Weather and traffic
+            groups:
+              - links:
+                  - title: MET weather information
+                    url: https://www.met.no/vaer-og-klima
+                  - title: Statens vegvesen traffic map
+                    url: https://www.vegvesen.no/trafikk/hvaskjer
+          - type: bookmarks
+            title: Public preparedness
+            groups:
+              - links:
+                  - title: Sirdal emergency preparedness
+                    url: https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap
+                  - title: Varsom natural hazard warnings
+                    url: https://www.varsom.no/

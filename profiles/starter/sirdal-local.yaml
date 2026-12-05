@@ -1,0 +1,45 @@
+schema_version: '0.1'
+id: sirdal-local
+version: 0.1.0
+status: deployable
+name:
+  en: Sirdal Local
+  nb: Sirdal lokalt
+  nn: Sirdal lokalt
+description:
+  en: Local announcements, events and public information for Sirdal.
+  nb: Lokale kunngjøringer, arrangementer og offentlig informasjon for Sirdal.
+  nn: Lokale kunngjeringar, arrangement og offentleg informasjon for Sirdal.
+packs:
+  - id: sirdal
+    version: 0.1.1
+  - id: norway
+    version: 0.1.1
+preferred_language: nn
+timezone: Europe/Oslo
+geographic_scope:
+  kind: municipality
+  country: 'NO'
+  name:
+    en: Sirdal municipality
+    nb: Sirdal kommune
+    nn: Sirdal kommune
+enabled_categories:
+  - sirdal/local-news
+  - sirdal/municipal-notices
+  - sirdal/regional-news
+  - sirdal/business-development
+  - sirdal/weather
+  - sirdal/traffic
+  - sirdal/preparedness
+  - sirdal/events
+  - sirdal/tourism
+  - sirdal/funding
+  - norway/government-announcements
+  - norway/preparedness
+dashboard_section_order:
+  - sirdal/municipal-notices
+  - sirdal/local-news
+  - sirdal/regional-news
+notification_preferences:
+  enabled: false
