@@ -8,7 +8,7 @@ standalone host and in Ploos Edge. Standalone mode supplies its own local
 ingress and administration. Edge mode may supply ingress and lifecycle
 management through explicit interfaces. See [deployment](deployment.md).
 
-Native components will use Go. The reference deployment uses Compose.
+Native components will use Go. The optional [Engine Foundation](engine/README.md) introduces the first local normalized store and read-only API without replacing the current Glance/FreshRSS reference data path. The reference deployment uses Compose.
 The project [records its decisions](adr/0001-local-first.md) in ADRs.
 
 ## Information flow

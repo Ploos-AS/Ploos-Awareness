@@ -92,6 +92,26 @@ def verify_compose():
     assert not Path("config/rss-bridge/whitelist.txt").read_text().strip()
 
 
+def verify_engine_compose():
+    command = ["docker", "compose", "--env-file", ".env.example", "--profile", "engine", "-f", "compose.yaml", "config", "--format", "json"]
+    config = json.loads(subprocess.check_output(command, text=True))
+    service = config["services"]["awareness-engine"]
+    assert service["profiles"] == ["engine"]
+    assert not service.get("ports") and not service.get("privileged")
+    assert service["user"] == "65532:65532" and service["read_only"]
+    assert "no-new-privileges:true" in service["security_opt"]
+    assert service["cap_drop"] == ["ALL"]
+    assert "observations" in service["networks"] and config["networks"]["observations"]["internal"]
+    assert not any("sock" in str(mount) for mount in service.get("volumes", []))
+    mounts = service["volumes"]
+    assert any(m["type"] == "volume" and m["target"] == "/var/lib/awareness" for m in mounts)
+    assert int(service["mem_limit"]) == 256 * 1024 * 1024 and service["cpus"] == 0.5
+    assert "caddy" not in config["services"]
+    engine_config = yaml.load((ROOT / "config/engine.yaml").read_text(), Loader=UniqueKeysLoader)
+    assert engine_config["network_access"] == {"mode": "disabled", "allowed_hosts": []}
+    assert engine_config["sources"]["enabled"] == []
+
+
 def verify_dashboard_and_packs():
     pages = {
         "en": ["Today", "News", "Local", "Business", "Technology", "Operational status", "Norway", "Sirdal", "Church", "Business awareness"],
@@ -233,5 +253,6 @@ if __name__ == "__main__":
                  *ROOT.glob(".github/workflows/*.yml")]:
         yaml.load(path.read_text(), Loader=UniqueKeysLoader)
     verify_compose()
+    verify_engine_compose()
     verify_dashboard_and_packs()
-    print("Compose topology, YAML, all three locales, and OPML passed.")
+    print("Compose topology and engine isolation, YAML, all three locales, and OPML passed.")
