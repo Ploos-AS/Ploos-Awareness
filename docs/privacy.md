@@ -22,3 +22,12 @@ AI summaries are opt-in. A local model can process selected records on the
 host. Any future external processing requires an explicit choice of provider
 and data scope. Omit credentials and sensitive data from model input and
 record the destination when processing leaves the host.
+
+## Church Pack boundary
+
+The Church Pack contains links to public information only. Do not connect the
+platform to church membership registers, pastoral care records, confidential
+calendars, case management, or personnel records. Do not enter sensitive
+personal information in profiles, source settings, notifications, or dashboard
+bookmarks. Ploos Awareness supplements approved church IT systems and does
+not replace them.

@@ -1,7 +1,10 @@
 # Starter awareness packs
 
 The [Norway](starter/norway.yaml), [Business](starter/business.yaml),
-and [IT](starter/it.yaml) manifests generate [starter.opml](starter.opml).
+[IT](starter/it.yaml), and [Church](starter/church.yaml) manifests are
+usable starter packs. The Norway, Business, and IT feeds generate
+[starter.opml](starter.opml); the Church Pack contains direct public
+publisher links and adds no automated subscriptions.
 The endpoints are taken from publisher documentation. The Glance locale
 files use the corresponding SSB language feeds and the original UK NCSC
 feed. No publisher articles are bundled here.
@@ -50,6 +53,12 @@ from republication without appropriate permission.
 The Local page links to the Oslo municipality news and press releases
 website. It is a bookmark and does not retrieve or redistribute content.
 [Oslo municipality](https://aktuelt.oslo.kommune.no/)
+
+## Church
+
+The [Church Pack source register](../docs/church-pack.md) documents publisher
+evidence, direct-link-only use, and the Church Norway and Sirdal Church
+profiles.
 
 ## Illustrative packs
 

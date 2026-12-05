@@ -1,0 +1,19 @@
+{
+  "lock_version": "0.1",
+  "profile_id": "church-norway",
+  "profile_version": "0.1.0",
+  "profile_status": "deployable",
+  "profile_sha256": "3b5bc3d4ca626ca5d2d0534eca193db89452c0d9a8f553f85573ccfbaa320d6f",
+  "packs": [
+    {
+      "id": "church",
+      "version": "0.1.0",
+      "sha256": "c65143edb33b8e663fb874fd9a1a139d257a5b0efb21cdb9ebf4dad49c79492c"
+    },
+    {
+      "id": "norway",
+      "version": "0.1.1",
+      "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+    }
+  ]
+}

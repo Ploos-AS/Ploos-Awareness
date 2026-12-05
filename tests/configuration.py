@@ -94,14 +94,15 @@ def verify_compose():
 
 def verify_dashboard_and_packs():
     pages = {
-        "en": ["Today", "News", "Local", "Business", "Technology", "Operational status", "Norway", "Sirdal"],
-        "nb": ["I dag", "Nyheter", "Lokalt", "Næringsliv", "Teknologi", "Driftsstatus", "Norge", "Sirdal"],
-        "nn": ["I dag", "Nyhende", "Lokalt", "Næringsliv", "Teknologi", "Driftsstatus", "Norge", "Sirdal"],
+        "en": ["Today", "News", "Local", "Business", "Technology", "Operational status", "Norway", "Sirdal", "Church"],
+        "nb": ["I dag", "Nyheter", "Lokalt", "Næringsliv", "Teknologi", "Driftsstatus", "Norge", "Sirdal", "Kirke"],
+        "nn": ["I dag", "Nyhende", "Lokalt", "Næringsliv", "Teknologi", "Driftsstatus", "Norge", "Sirdal", "Kyrkje"],
     }
-    slugs = ["today", "news", "local", "business", "technology", "status", "norway", "sirdal"]
+    slugs = ["today", "news", "local", "business", "technology", "status", "norway", "sirdal", "church"]
     feeds_by_locale = {}
     norway_pack = yaml.load(Path("packs/starter/norway.yaml").read_text(), Loader=UniqueKeysLoader)
     sirdal_pack = yaml.load(Path("packs/starter/sirdal.yaml").read_text(), Loader=UniqueKeysLoader)
+    church_pack = yaml.load(Path("packs/starter/church.yaml").read_text(), Loader=UniqueKeysLoader)
     freshness_notices = {
         "en": "Freshness is unconfirmed", "nb": "Aktualitet er ikke bekreftet",
         "nn": "Aktualitet er ikkje stadfesta",
@@ -115,7 +116,7 @@ def verify_dashboard_and_packs():
         assert all(feed["title"] and urlsplit(feed["url"]).scheme == "https" for feed in feeds)
         assert any(widget.get("timezones", [{}])[0].get("timezone") == "${TZ}" for widget in widgets)
         feeds_by_locale[locale] = {feed["url"] for feed in feeds}
-        norway = dashboard["pages"][-2]
+        norway = next(page for page in dashboard["pages"] if page["slug"] == "norway")
         norway_widgets = [widget for col in norway["columns"] for widget in col["widgets"]]
         norway_feed_widgets = [widget for widget in norway_widgets if widget["type"] == "rss"]
         pack_feeds = {
@@ -134,7 +135,27 @@ def verify_dashboard_and_packs():
         }
         assert {item["url"] for item in norway_pack["sources"] if item["type"] == "manual-link"} <= bookmarks
 
-        sirdal = dashboard["pages"][-1]
+        church = next(page for page in dashboard["pages"] if page["slug"] == "church")
+        church_widgets = [widget for col in church["columns"] for widget in col["widgets"]]
+        church_links = {
+            link["url"]: link["title"] for widget in church_widgets for group in widget["groups"]
+            for link in group["links"]
+        }
+        assert set(church_links) == {item["url"] for item in church_pack["sources"]}
+        assert all(item["type"] == "manual-link" and item["verification"]["status"] == "verified"
+                   for item in church_pack["sources"])
+        assert all(church_links[item["url"]] == item["name"][locale]
+                   for item in church_pack["sources"])
+        freshness = church["head-widgets"][0]["source"]
+        assert {"en": "does not measure freshness", "nb": "måler ikke aktualitet",
+                "nn": "måler ikkje aktualitet"}[locale] in freshness
+        if locale == "nn":
+            assert [widget["title"] for widget in church_widgets][:8] == [
+                "Nytt frå kyrkja", "Bispedømet", "Administrasjon og regelverk",
+                "Kyrkjekalender", "Kurs og konferansar", "Tilskot og søknadsfristar",
+                "Frivillig arbeid", "Digitalisering og tryggleik"]
+
+        sirdal = next(page for page in dashboard["pages"] if page["slug"] == "sirdal")
         widget_order = [section["name"][locale] for section in sirdal_pack["dashboard_sections"]]
         sirdal_widgets = [widget for col in sirdal["columns"] for widget in col["widgets"]]
         assert [widget["title"] for widget in sirdal_widgets] == widget_order

@@ -1,0 +1,46 @@
+schema_version: '0.1'
+id: sirdal-church
+version: 0.1.2
+status: deployable
+name:
+  en: Sirdal Church
+  nb: Sirdal kirke
+  nn: Sirdal kyrkje
+description:
+  en: Public awareness sources for Sirdal parish administration, combined with national church and public
+    information. Does not include membership, pastoral care or personnel data.
+  nb: Offentlige informasjonskilder for Sirdal kyrkjelyd, sammen med nasjonal kirke- og offentlig informasjon.
+    Omfatter ikke medlems-, sjelesorg- eller personalopplysninger.
+  nn: Offentlege informasjonskjelder for Sirdal kyrkjelyd, saman med nasjonal kyrkje- og offentleg informasjon.
+    Omfattar ikkje medlems-, sjelesorg- eller personalopplysningar.
+packs:
+- id: sirdal
+  version: 0.1.1
+- id: church
+  version: 0.1.0
+- id: norway
+  version: 0.1.1
+preferred_language: nn
+timezone: Europe/Oslo
+geographic_scope:
+  kind: municipality
+  country: 'NO'
+  name:
+    en: Sirdal municipality
+    nb: Sirdal kommune
+    nn: Sirdal kommune
+dashboard_section_order:
+- church/church-news
+- church/diocese
+- church/administration
+- church/church-calendar
+- church/courses
+- church/grants
+- church/voluntary-work
+- church/digitalization-security
+- church/resources-tools
+- sirdal/municipal-notices
+- sirdal/local-news
+- sirdal/regional-news
+notification_preferences:
+  enabled: false

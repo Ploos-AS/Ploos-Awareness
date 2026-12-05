@@ -263,3 +263,80 @@ pages:
                     url: https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap
                   - title: Varsom natural hazard warnings
                     url: https://www.varsom.no/
+  - name: Church
+    slug: church
+    head-widgets:
+    - type: html
+      source: <p>These are direct publisher links. Check each publisher for current information. Ploos Awareness does
+        not measure freshness for bookmarks.</p>
+    columns:
+    - size: full
+      widgets:
+      - type: bookmarks
+        title: Church news
+        groups:
+        - links:
+          - title: National news from the Church of Norway
+            url: https://www.kirken.no/nb-NO/om-kirken/aktuelt/
+      - type: bookmarks
+        title: Diocese of Stavanger
+        groups:
+        - links:
+          - title: Stavanger Diocese news
+            url: https://www.kirken.no/nb-NO/bispedommer/stavanger/aktuelt/
+      - type: bookmarks
+        title: Administration and regulations
+        groups:
+        - links:
+          - title: Church Council papers and decisions
+            url: https://www.kirken.no/nb-NO/om-kirken/slik-styres-kirken/kirkeradet/saksdokumenter-og-vedtak/
+      - type: bookmarks
+        title: Church calendar
+        groups:
+        - links:
+          - title: National church events calendar
+            url: https://skjerikirken.no/
+      - type: bookmarks
+        title: Courses and conferences
+        groups:
+        - links:
+          - title: KA courses and conferences
+            url: https://webportal.ka.no/Course/Main/Course
+      - type: bookmarks
+        title: Grants and deadlines
+        groups:
+        - links:
+          - title: Church grant and support guidance
+            url: https://ressursbanken.kirken.no/nb-NO/stotte/utlysninger_nyheter/om-tilskudd-og-stotte/
+          - title: Church Council grants portal guidance
+            url: https://www.kirken.no/nb-NO/om-kirken/for-medarbeidere/sok-om-stotte/om%20tilskuddsportalen/
+      - type: bookmarks
+        title: Voluntary work
+        groups:
+        - links:
+          - title: Resources for church volunteering
+            url: https://ressursbanken.kirken.no/nb-NO/diakoni/frivillighet/frivillighet%20-%20samleside/
+          - title: Voluntary sector resources
+            url: https://www.frivillighetnorge.no/
+          - title: Diaconal and community resources
+            url: https://ressursbanken.kirken.no/nb-NO/diakoni/
+          - title: Teaching and learning resources
+            url: https://ressursbanken.kirken.no/nb-NO/trosopplaering/
+      - type: bookmarks
+        title: Digitalization and security
+        groups:
+        - links:
+          - title: Digitalization in the Church of Norway
+            url: https://ressursbanken.kirken.no/nb-NO/digitalisering/felleslosninger/digitalisering/
+          - title: Digital safety guidance
+            url: https://ressursbanken.kirken.no/nb-NO/administrasjon/nyheter/2026/digital-dommekraft-holder-deg-og-kirken-trygg/
+      - type: bookmarks
+        title: Resources and tools
+        groups:
+        - links:
+          - title: Kirkepartner public information
+            url: https://www.kirken.no/nb-NO/kirkepartner/om-kirkepartner/
+          - title: Grants for historic church buildings
+            url: https://riksantikvaren.no/tilskudd/oversikt-over-tilskuddsordninger/tilskotsordningar-for-kulturhistorisk-verdfulle-kyrkjer/
+          - title: Church buildings and cultural heritage
+            url: https://ressursbanken.kirken.no/nb-NO/kirkebygg-og-kulturarv/

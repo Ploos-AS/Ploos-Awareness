@@ -262,3 +262,81 @@ pages:
                     url: https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap
                   - title: Naturfarevarsel frå Varsom
                     url: https://www.varsom.no/
+
+  - name: Kyrkje
+    slug: church
+    head-widgets:
+    - type: html
+      source: <p>Dette er direkte lenkjer til utgjevarane. Sjekk kjelda for oppdatert informasjon. Ploos Awareness
+        måler ikkje aktualitet for bokmerke.</p>
+    columns:
+    - size: full
+      widgets:
+      - type: bookmarks
+        title: Nytt frå kyrkja
+        groups:
+        - links:
+          - title: Nasjonale nyhende frå Den norske kyrkja
+            url: https://www.kirken.no/nb-NO/om-kirken/aktuelt/
+      - type: bookmarks
+        title: Bispedømet
+        groups:
+        - links:
+          - title: Nyhende frå Stavanger bispedøme
+            url: https://www.kirken.no/nb-NO/bispedommer/stavanger/aktuelt/
+      - type: bookmarks
+        title: Administrasjon og regelverk
+        groups:
+        - links:
+          - title: Saksdokument og vedtak frå Kyrkjerådet
+            url: https://www.kirken.no/nb-NO/om-kirken/slik-styres-kirken/kirkeradet/saksdokumenter-og-vedtak/
+      - type: bookmarks
+        title: Kyrkjekalender
+        groups:
+        - links:
+          - title: Den norske kyrkja sin arrangementskalender
+            url: https://skjerikirken.no/
+      - type: bookmarks
+        title: Kurs og konferansar
+        groups:
+        - links:
+          - title: KA sine kurs og konferansar
+            url: https://webportal.ka.no/Course/Main/Course
+      - type: bookmarks
+        title: Tilskot og søknadsfristar
+        groups:
+        - links:
+          - title: Rettleiing om tilskot og støtte i kyrkja
+            url: https://ressursbanken.kirken.no/nb-NO/stotte/utlysninger_nyheter/om-tilskudd-og-stotte/
+          - title: Informasjon om tilskotsportalen til Kyrkjerådet
+            url: https://www.kirken.no/nb-NO/om-kirken/for-medarbeidere/sok-om-stotte/om%20tilskuddsportalen/
+      - type: bookmarks
+        title: Frivillig arbeid
+        groups:
+        - links:
+          - title: Ressursar om frivillig arbeid i kyrkja
+            url: https://ressursbanken.kirken.no/nb-NO/diakoni/frivillighet/frivillighet%20-%20samleside/
+          - title: Ressursar frå Frivillighet Norge
+            url: https://www.frivillighetnorge.no/
+          - title: Ressursar for diakoni og fellesskap
+            url: https://ressursbanken.kirken.no/nb-NO/diakoni/
+          - title: Ressursar for undervisning og læring
+            url: https://ressursbanken.kirken.no/nb-NO/trosopplaering/
+      - type: bookmarks
+        title: Digitalisering og tryggleik
+        groups:
+        - links:
+          - title: Digitalisering i Den norske kyrkja
+            url: https://ressursbanken.kirken.no/nb-NO/digitalisering/felleslosninger/digitalisering/
+          - title: Råd om digital tryggleik
+            url: https://ressursbanken.kirken.no/nb-NO/administrasjon/nyheter/2026/digital-dommekraft-holder-deg-og-kirken-trygg/
+      - type: bookmarks
+        title: Ressursar og verktøy
+        groups:
+        - links:
+          - title: Offentleg informasjon frå Kirkepartner
+            url: https://www.kirken.no/nb-NO/kirkepartner/om-kirkepartner/
+          - title: Tilskot til kulturhistorisk verdifulle kyrkjebygg
+            url: https://riksantikvaren.no/tilskudd/oversikt-over-tilskuddsordninger/tilskotsordningar-for-kulturhistorisk-verdfulle-kyrkjer/
+          - title: Kyrkjebygg og kulturarv
+            url: https://ressursbanken.kirken.no/nb-NO/kirkebygg-og-kulturarv/

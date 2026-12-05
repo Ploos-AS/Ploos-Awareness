@@ -365,7 +365,7 @@ func TestSirdalReferenceComposition(t *testing.T) {
 		{"starter", "sirdal-local", "nn", "deployable"},
 		{"starter", "sirdal-small-business", "nb", "deployable"},
 		{"starter", "sirdal-it-professional", "en", "deployable"},
-		{"examples", "sirdal-church", "nn", "illustrative"},
+		{"starter", "sirdal-church", "nn", "deployable"},
 		{"examples", "sirdal-tourism", "nn", "illustrative"},
 		{"examples", "sirdal-nonprofit", "nn", "illustrative"},
 		{"examples", "sirdal-preparedness", "nn", "illustrative"},
@@ -417,6 +417,83 @@ func TestSirdalReferenceComposition(t *testing.T) {
 			}
 			if err := r.ValidateLock(bytes.NewReader(encode(t, lock))); err != nil {
 				t.Fatal(err)
+			}
+		})
+	}
+}
+
+func TestChurchReferenceCompositionAndDeterministicExports(t *testing.T) {
+	root, err := filepath.Abs("../../packs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	index := catalog(t, root)
+	for _, id := range []string{"church-norway", "sirdal-church"} {
+		t.Run(id, func(t *testing.T) {
+			p := parse(t, readFile(t, "../../profiles/starter/"+id+".yaml"))
+			first, err := Compose(p, index)
+			if err != nil {
+				t.Fatal(err)
+			}
+			second, err := Compose(p, index)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var churchSources int
+			for _, source := range first.Sources {
+				if source.Pack.ID != "church" {
+					continue
+				}
+				churchSources++
+				if source.Declared.Type != "manual-link" || source.Declared.Verification.Status != "verified" ||
+					source.Declared.Attribution.Publisher == "" || source.Declared.License.Identifier != "Link-only · rights not granted" ||
+					source.RefreshMinutes != 0 || source.RetentionDays != 0 {
+					t.Fatalf("Church source metadata was not retained as a non-polled bookmark: %+v", source)
+				}
+			}
+			if churchSources != 16 {
+				t.Fatalf("got %d Church sources, want 16", churchSources)
+			}
+			for _, pack := range first.Packs {
+				if pack.ID == "preparedness" {
+					t.Fatal("Church profiles must not imply the optional Preparedness pack")
+				}
+			}
+			var opml1, opml2 bytes.Buffer
+			if err := first.WriteOPML(&opml1); err != nil {
+				t.Fatal(err)
+			}
+			if err := second.WriteOPML(&opml2); err != nil {
+				t.Fatal(err)
+			}
+			if !bytes.Equal(opml1.Bytes(), opml2.Bytes()) {
+				t.Fatal("OPML export was not deterministic")
+			}
+			for name, value := range map[string]any{
+				"inventory": first.Inventory(), "provenance": first.Provenance(),
+				"licensing": first.Licensing(), "lock": first.Lock(),
+			} {
+				var one, two bytes.Buffer
+				if err := WriteJSON(&one, value); err != nil {
+					t.Fatal(err)
+				}
+				var other any
+				switch name {
+				case "inventory":
+					other = second.Inventory()
+				case "provenance":
+					other = second.Provenance()
+				case "licensing":
+					other = second.Licensing()
+				case "lock":
+					other = second.Lock()
+				}
+				if err := WriteJSON(&two, other); err != nil {
+					t.Fatal(err)
+				}
+				if !bytes.Equal(one.Bytes(), two.Bytes()) {
+					t.Fatalf("%s export was not deterministic", name)
+				}
 			}
 		})
 	}

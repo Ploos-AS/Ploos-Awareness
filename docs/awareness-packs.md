@@ -50,9 +50,10 @@ sources and combine them with the national baseline.
 
 ## Reference subscriptions
 
-The runnable stack ships three starter categories as
-[OPML](../packs/starter.opml). Norway follows national statistics, Business
-follows Norwegian labour and wage releases, and IT follows UK NCSC news
-and guidance. See the [source register](../packs/README.md) for endpoint
+The runnable stack ships verified RSS subscriptions for Norway, Business,
+and IT as [OPML](../packs/starter.opml). Church uses publisher bookmarks and
+does not add automated subscriptions. Norway follows national statistics,
+Business follows Norwegian labour and wage releases, and IT follows UK NCSC
+news and guidance. See the [source register](../packs/README.md) for endpoint
 evidence and usage terms. OPML import creates subscriptions and categories.
 Dashboard configuration stays in the Glance locale files.
