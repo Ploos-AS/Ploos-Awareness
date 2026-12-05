@@ -49,7 +49,12 @@ them using `docker save` and `docker load`, and then start the stack locally.
 
 ## Optional native engine
 
-The Engine Foundation is separate from the current Glance/FreshRSS ingestion path. Start it only when needed with `docker compose --profile engine up -d --build awareness-engine`. It has no published port or Caddy route and stores its SQLite database in the persistent `awareness-engine-data` volume. See the [engine guide](engine/README.md) for configuration, API, backup, and resource details.
+The Engine Foundation is separate from the current Glance/FreshRSS ingestion
+path. Start it only when needed with
+`docker compose --profile engine up -d --build awareness-engine`. It has no
+published port or Caddy route and stores its SQLite database in the persistent
+`awareness-engine-data` volume. See the [engine guide](engine/README.md) for
+configuration, API, backup, and resource details.
 
 ## Ploos Edge integration
 

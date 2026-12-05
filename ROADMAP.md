@@ -34,10 +34,14 @@
 
 ## Native information engine
 
-- Add live RSS/Atom and public API adapters after source-specific SSRF, rate-limit, attribution, and freshness policies are implemented.
-- Add ingestion scheduling, source-health retention, briefings, and notifications with explicit local controls.
-- Establish API authentication and access policy before any Caddy or Ploos Edge ingress.
-- Exercise SQLite backup/restore, migration upgrades, and retention under real deployments.
+- Add live RSS/Atom and public API adapters after source-specific SSRF,
+  rate-limit, attribution, and freshness policies are implemented.
+- Add ingestion scheduling, source-health retention, briefings, and
+  notifications with explicit local controls.
+- Establish API authentication and access policy before any Caddy or Ploos Edge
+  ingress.
+- Exercise SQLite backup/restore, migration upgrades, and retention under real
+  deployments.
 
 ## Awareness workflows
 

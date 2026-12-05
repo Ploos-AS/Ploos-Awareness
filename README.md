@@ -36,7 +36,11 @@ for the [FreshRSS setup](docs/freshrss.md). See the
 [deployment guide](docs/deployment.md) for ports, resources, upgrades,
 and Ploos Edge integration.
 
-The optional native Go engine provides a local SQLite store and read-only HTTP API. It has no live adapters or polling in this release. See the [Engine Foundation v0.1 guide](docs/engine/README.md). Enable it explicitly with `docker compose --profile engine up -d --build awareness-engine`; it has no published host port.
+The optional native Go engine provides a local SQLite store and read-only HTTP
+API. It has no live adapters or polling in this release. See the
+[Engine Foundation v0.1 guide](docs/engine/README.md). Enable it explicitly
+with `docker compose --profile engine up -d --build awareness-engine`; it has
+no published host port.
 
 ## Documentation
 

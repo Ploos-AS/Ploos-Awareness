@@ -68,7 +68,8 @@ adding any ingress.
 - `GET /readyz`: SQLite readiness.
 - `GET /api/v1/status`: instance identity, locale, timezone and counts.
 - `GET /api/v1/sources`: stable, ID-sorted source list.
-- `GET /api/v1/sources/{id}`: one source or a stable `not_found` error. URL encode qualified source IDs such as `norway/source-id` as one path value.
+- `GET /api/v1/sources/{id}`: one source or a stable `not_found` error. URL
+  encode qualified source IDs such as `norway/source-id` as one path value.
 - `GET /api/v1/items`: items ordered by retrieval time descending then ID;
   query filters `source`, `category`, `language`, `geographic_relevance`,
   and `severity`; `limit` defaults to 50 and is bounded by configuration,
