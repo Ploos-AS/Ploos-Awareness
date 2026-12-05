@@ -1,25 +1,399 @@
 {
   "schema_version": "0.1",
   "profile_id": "sirdal-small-business",
-  "profile_version": "0.1.0",
+  "profile_version": "0.1.1",
   "profile_status": "deployable",
   "sources": [
     {
-      "ref": "business/ssb-labour-and-wages",
+      "ref": "business/arbeidstilsynet-news",
       "pack": {
         "id": "business",
-        "version": "0.1.0",
-        "sha256": "b6ecb2b7897438c3362a6a4012fe714b3740ddac78e1d431657c50e0643b45b2"
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
       },
       "pack_languages": [
         "en",
-        "nb"
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://www.arbeidstilsynet.no/nyheter/",
+      "effective_url": "https://www.arbeidstilsynet.no/nyheter/",
+      "attribution": {
+        "publisher": "Arbeidstilsynet",
+        "url": "https://www.arbeidstilsynet.no/nyheter/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.arbeidstilsynet.no/nyheter/",
+        "reviewed_on": "2026-12-05"
+      }
+    },
+    {
+      "ref": "business/datatilsynet-news",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://www.datatilsynet.no/aktuelt/",
+      "effective_url": "https://www.datatilsynet.no/aktuelt/",
+      "attribution": {
+        "publisher": "Datatilsynet",
+        "url": "https://www.datatilsynet.no/aktuelt/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.datatilsynet.no/aktuelt/",
+        "reviewed_on": "2026-12-05"
+      }
+    },
+    {
+      "ref": "business/doffin-procurement",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://www.doffin.no/",
+      "effective_url": "https://www.doffin.no/",
+      "attribution": {
+        "publisher": "Doffin / Norwegian Agency for Public and Financial Management",
+        "url": "https://www.doffin.no/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.doffin.no/",
+        "reviewed_on": "2026-12-05"
+      }
+    },
+    {
+      "ref": "business/innovasjon-norge-funding",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://www.innovasjonnorge.no/",
+      "effective_url": "https://www.innovasjonnorge.no/",
+      "attribution": {
+        "publisher": "Innovation Norway",
+        "url": "https://www.innovasjonnorge.no/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.innovasjonnorge.no/",
+        "reviewed_on": "2026-12-05"
+      }
+    },
+    {
+      "ref": "business/nav-employer-information",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://www.nav.no/arbeidsgiver",
+      "effective_url": "https://www.nav.no/arbeidsgiver",
+      "attribution": {
+        "publisher": "NAV",
+        "url": "https://www.nav.no/arbeidsgiver"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.nav.no/arbeidsgiver",
+        "reviewed_on": "2026-12-05"
+      }
+    },
+    {
+      "ref": "business/nav-training-and-support",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://www.nav.no/arbeidsgiver/soknader",
+      "effective_url": "https://www.nav.no/arbeidsgiver/soknader",
+      "attribution": {
+        "publisher": "NAV",
+        "url": "https://www.nav.no/arbeidsgiver"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.nav.no/arbeidsgiver",
+        "reviewed_on": "2026-12-05"
+      }
+    },
+    {
+      "ref": "business/norges-bank-rates",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://www.norges-bank.no/tema/Statistikk/Valutakurser/",
+      "effective_url": "https://www.norges-bank.no/tema/Statistikk/Valutakurser/",
+      "attribution": {
+        "publisher": "Norges Bank",
+        "url": "https://www.norges-bank.no/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.norges-bank.no/",
+        "reviewed_on": "2026-12-05"
+      }
+    },
+    {
+      "ref": "business/norsis-guidance",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://norsis.no/fakta-og-veiledninger/",
+      "effective_url": "https://norsis.no/fakta-og-veiledninger/",
+      "attribution": {
+        "publisher": "NorSIS",
+        "url": "https://norsis.no/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://norsis.no/gjenbruk/",
+        "reviewed_on": "2026-12-05"
+      }
+    },
+    {
+      "ref": "business/nsm-warnings",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://nsm.no/",
+      "effective_url": "https://nsm.no/",
+      "attribution": {
+        "publisher": "Norwegian National Security Authority (NSM)",
+        "url": "https://nsm.no/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://nsm.no/hold-deg-oppdatert/",
+        "reviewed_on": "2026-12-05"
+      }
+    },
+    {
+      "ref": "business/nve-energy",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://www.nve.no/energi/",
+      "effective_url": "https://www.nve.no/energi/",
+      "attribution": {
+        "publisher": "Norwegian Water Resources and Energy Directorate (NVE)",
+        "url": "https://www.nve.no/energi/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.nve.no/",
+        "reviewed_on": "2026-12-05"
+      }
+    },
+    {
+      "ref": "business/skatteetaten-business-tax-calendar",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
       ],
       "pack_geographic_scope": {
         "kind": "country",
         "country": "NO"
       },
       "type": "rss",
+      "language": "nb",
+      "url": "https://www.skatteetaten.no/rss/skattekalender-for-bedrift/",
+      "effective_url": "https://www.skatteetaten.no/rss/skattekalender-for-bedrift/",
+      "attribution": {
+        "publisher": "Skatteetaten",
+        "url": "https://www.skatteetaten.no/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.skatteetaten.no/rss/",
+        "reviewed_on": "2026-12-05"
+      }
+    },
+    {
+      "ref": "business/skatteetaten-press-releases",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "rss",
+      "language": "nb",
+      "url": "https://www.skatteetaten.no/rss/presse/pressemeldinger/",
+      "effective_url": "https://www.skatteetaten.no/rss/presse/pressemeldinger/",
+      "attribution": {
+        "publisher": "Skatteetaten",
+        "url": "https://www.skatteetaten.no/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.skatteetaten.no/rss/",
+        "reviewed_on": "2026-12-05"
+      }
+    },
+    {
+      "ref": "business/ssb-labour-and-wages",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "rss",
+      "language": "nb",
       "url": "https://www.ssb.no/rss/arbeid-og-lonn",
       "localized_urls": {
         "en": "https://www.ssb.no/en/rss/arbeid-og-lonn"
@@ -34,6 +408,37 @@
         "method": "publisher-documentation",
         "evidence_url": "https://www.ssb.no/en/diverse/rss",
         "reviewed_on": "2026-12-04"
+      }
+    },
+    {
+      "ref": "business/ssb-statistics",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "type": "manual-link",
+      "language": "nb",
+      "url": "https://www.ssb.no/",
+      "effective_url": "https://www.ssb.no/",
+      "attribution": {
+        "publisher": "Statistics Norway",
+        "url": "https://www.ssb.no/"
+      },
+      "verification": {
+        "status": "verified",
+        "method": "publisher-documentation",
+        "evidence_url": "https://www.ssb.no/en/diverse/rss",
+        "reviewed_on": "2026-12-05"
       }
     },
     {

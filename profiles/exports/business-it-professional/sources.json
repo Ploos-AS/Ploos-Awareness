@@ -1,0 +1,835 @@
+{
+  "schema_version": "0.1",
+  "profile_id": "business-it-professional",
+  "profile_version": "0.1.0",
+  "profile_status": "deployable",
+  "sources": [
+    {
+      "ref": "business/arbeidstilsynet-news",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "arbeidstilsynet-news",
+        "name": {
+          "en": "Norwegian Labour Inspection Authority — news",
+          "nb": "Arbeidstilsynet – nyheter",
+          "nn": "Arbeidstilsynet – nyheiter"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.arbeidstilsynet.no/nyheter/",
+        "category": "employment-workplace-safety",
+        "attribution": {
+          "publisher": "Arbeidstilsynet",
+          "url": "https://www.arbeidstilsynet.no/nyheter/"
+        },
+        "license": {
+          "identifier": "Link-only; rights not granted",
+          "terms_url": "https://www.arbeidstilsynet.no/nyheter/",
+          "notes": "Direct link only; no scraping or content redistribution. Follow publisher and item-specific terms."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.arbeidstilsynet.no/nyheter/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "high"
+      },
+      "effective_url": "https://www.arbeidstilsynet.no/nyheter/",
+      "priority": "high"
+    },
+    {
+      "ref": "business/datatilsynet-news",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "datatilsynet-news",
+        "name": {
+          "en": "Norwegian Data Protection Authority — news",
+          "nb": "Datatilsynet – nyheter",
+          "nn": "Datatilsynet – nyheiter"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.datatilsynet.no/aktuelt/",
+        "category": "privacy-cybersecurity",
+        "attribution": {
+          "publisher": "Datatilsynet",
+          "url": "https://www.datatilsynet.no/aktuelt/"
+        },
+        "license": {
+          "identifier": "Link-only; rights not granted",
+          "terms_url": "https://www.datatilsynet.no/aktuelt/",
+          "notes": "Direct link only; no scraping or republication. Follow item-specific rights."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.datatilsynet.no/aktuelt/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "high"
+      },
+      "effective_url": "https://www.datatilsynet.no/aktuelt/",
+      "priority": "high"
+    },
+    {
+      "ref": "business/doffin-procurement",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "doffin-procurement",
+        "name": {
+          "en": "Doffin — public procurement notices",
+          "nb": "Doffin – offentlige anskaffelser",
+          "nn": "Doffin – offentlege innkjøp"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.doffin.no/",
+        "category": "public-procurement",
+        "attribution": {
+          "publisher": "Doffin / Norwegian Agency for Public and Financial Management",
+          "url": "https://www.doffin.no/"
+        },
+        "license": {
+          "identifier": "Link-only; rights not granted",
+          "terms_url": "https://www.doffin.no/",
+          "notes": "Publisher interface requires JavaScript. No search automation or notice data is collected. Check each procurement notice and its documents."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.doffin.no/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.doffin.no/",
+      "priority": "normal"
+    },
+    {
+      "ref": "business/innovasjon-norge-funding",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "innovasjon-norge-funding",
+        "name": {
+          "en": "Innovation Norway — business development, funding and courses",
+          "nb": "Innovasjon Norge – bedriftsutvikling, finansiering og kurs",
+          "nn": "Innovasjon Noreg – verksemdsutvikling, finansiering og kurs"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.innovasjonnorge.no/",
+        "category": "business-development",
+        "attribution": {
+          "publisher": "Innovation Norway",
+          "url": "https://www.innovasjonnorge.no/"
+        },
+        "license": {
+          "identifier": "Link-only; rights not granted",
+          "terms_url": "https://www.innovasjonnorge.no/",
+          "notes": "Direct publisher link; use current navigation to find eligibility, open calls, and courses. No deadline data is extracted. Follow item-specific terms."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.innovasjonnorge.no/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.innovasjonnorge.no/",
+      "priority": "normal"
+    },
+    {
+      "ref": "business/nav-employer-information",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "nav-employer-information",
+        "name": {
+          "en": "NAV — employer information",
+          "nb": "NAV – arbeidsgiver",
+          "nn": "NAV – arbeidsgivar"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.nav.no/arbeidsgiver",
+        "category": "employment-workplace-safety",
+        "attribution": {
+          "publisher": "NAV",
+          "url": "https://www.nav.no/arbeidsgiver"
+        },
+        "license": {
+          "identifier": "Link-only; rights not granted",
+          "terms_url": "https://www.nav.no/arbeidsgiver",
+          "notes": "Direct publisher link only. NAV employer services may require operator authentication; credentials are not stored in this pack."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.nav.no/arbeidsgiver",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.nav.no/arbeidsgiver",
+      "priority": "normal"
+    },
+    {
+      "ref": "business/norges-bank-rates",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "norges-bank-rates",
+        "name": {
+          "en": "Norges Bank — exchange rates and economic information",
+          "nb": "Norges Bank – valutakurser og økonomi",
+          "nn": "Noregs Bank – valutakursar og økonomi"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.norges-bank.no/tema/Statistikk/Valutakurser/",
+        "category": "economic-indicators",
+        "attribution": {
+          "publisher": "Norges Bank",
+          "url": "https://www.norges-bank.no/"
+        },
+        "license": {
+          "identifier": "Link-only; rights not granted",
+          "terms_url": "https://www.norges-bank.no/tema/Statistikk/Valutakurser/",
+          "notes": "Direct link only. Any data reuse must follow the Bank's terms and the specific dataset's conditions."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.norges-bank.no/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.norges-bank.no/tema/Statistikk/Valutakurser/",
+      "priority": "normal"
+    },
+    {
+      "ref": "business/norsis-guidance",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "norsis-guidance",
+        "name": {
+          "en": "NorSIS — cybersecurity guidance",
+          "nb": "NorSIS – råd om digital sikkerhet",
+          "nn": "NorSIS – råd om digital tryggleik"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://norsis.no/fakta-og-veiledninger/",
+        "category": "privacy-cybersecurity",
+        "attribution": {
+          "publisher": "NorSIS",
+          "url": "https://norsis.no/"
+        },
+        "license": {
+          "identifier": "Link-only; rights not granted",
+          "terms_url": "https://norsis.no/fakta-og-veiledninger/",
+          "notes": "Direct link only. Reuse rights can vary by contributor; follow each item's terms."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://norsis.no/gjenbruk/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://norsis.no/fakta-og-veiledninger/",
+      "priority": "normal"
+    },
+    {
+      "ref": "business/nsm-warnings",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "nsm-warnings",
+        "name": {
+          "en": "National Security Authority — cybersecurity information",
+          "nb": "NSM – informasjon om digital sikkerhet",
+          "nn": "NSM – informasjon om digital tryggleik"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://nsm.no/",
+        "category": "privacy-cybersecurity",
+        "attribution": {
+          "publisher": "Norwegian National Security Authority (NSM)",
+          "url": "https://nsm.no/"
+        },
+        "license": {
+          "identifier": "Link-only; rights not granted",
+          "terms_url": "https://nsm.no/",
+          "notes": "Direct publisher link only. Follow item-specific terms; this bookmark is not an emergency alert channel."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://nsm.no/hold-deg-oppdatert/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "high"
+      },
+      "effective_url": "https://nsm.no/",
+      "priority": "high"
+    },
+    {
+      "ref": "business/regjeringen-business",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "regjeringen-business",
+        "name": {
+          "en": "Government announcements",
+          "nb": "Regjeringsnyheter",
+          "nn": "Regjeringsnyheiter"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.regjeringen.no/no/aktuelt/",
+        "category": "regulatory-updates",
+        "attribution": {
+          "publisher": "Government of Norway",
+          "url": "https://www.regjeringen.no/no/aktuelt/"
+        },
+        "license": {
+          "identifier": "Link-only; rights not granted",
+          "terms_url": "https://www.regjeringen.no/no/aktuelt/",
+          "notes": "Direct link only. Check reuse rights for each item and media asset."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.regjeringen.no/no/aktuelt/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.regjeringen.no/no/aktuelt/",
+      "priority": "normal"
+    },
+    {
+      "ref": "business/skatteetaten-business-tax-calendar",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "skatteetaten-business-tax-calendar",
+        "name": {
+          "en": "Norwegian Tax Administration — business tax calendar",
+          "nb": "Skatteetaten – skattekalender for bedrift",
+          "nn": "Skatteetaten – skattekalender for bedrift"
+        },
+        "language": "nb",
+        "type": "rss",
+        "url": "https://www.skatteetaten.no/rss/skattekalender-for-bedrift/",
+        "category": "tax-accounting",
+        "attribution": {
+          "publisher": "Skatteetaten",
+          "url": "https://www.skatteetaten.no/"
+        },
+        "license": {
+          "identifier": "Publisher RSS terms; no blanket redistribution grant",
+          "terms_url": "https://www.skatteetaten.no/rss/",
+          "notes": "Publisher-produced feed for local reading. Verify deadlines and applicability at Skatteetaten before action; no deadline interpretation or reminders are generated by this pack."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.skatteetaten.no/rss/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "high",
+        "refresh_minutes": 120,
+        "stale_after_minutes": 720,
+        "retention_days": 14
+      },
+      "effective_url": "https://www.skatteetaten.no/rss/skattekalender-for-bedrift/",
+      "priority": "high",
+      "refresh_minutes": 120,
+      "retention_days": 14
+    },
+    {
+      "ref": "business/skatteetaten-legal-statements",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "skatteetaten-legal-statements",
+        "name": {
+          "en": "Norwegian Tax Administration — legal statements",
+          "nb": "Skatteetaten – uttalelser",
+          "nn": "Skatteetaten – fråsegner"
+        },
+        "language": "nb",
+        "type": "rss",
+        "url": "https://www.skatteetaten.no/rss/rettskilder/uttalelser/",
+        "category": "regulatory-updates",
+        "attribution": {
+          "publisher": "Skatteetaten",
+          "url": "https://www.skatteetaten.no/"
+        },
+        "license": {
+          "identifier": "Publisher RSS terms; no blanket redistribution grant",
+          "terms_url": "https://www.skatteetaten.no/rss/",
+          "notes": "Local reading with attribution and a link to the original item. Check item-specific rights. This is not legal advice or a compliance determination."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.skatteetaten.no/rss/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal",
+        "refresh_minutes": 120,
+        "stale_after_minutes": 720,
+        "retention_days": 14
+      },
+      "effective_url": "https://www.skatteetaten.no/rss/rettskilder/uttalelser/",
+      "priority": "normal",
+      "refresh_minutes": 120,
+      "retention_days": 14
+    },
+    {
+      "ref": "business/skatteetaten-press-releases",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "skatteetaten-press-releases",
+        "name": {
+          "en": "Norwegian Tax Administration — news and press releases",
+          "nb": "Skatteetaten – nyheter og pressemeldinger",
+          "nn": "Skatteetaten – nyheiter og pressemeldingar"
+        },
+        "language": "nb",
+        "type": "rss",
+        "url": "https://www.skatteetaten.no/rss/presse/pressemeldinger/",
+        "category": "business-news",
+        "attribution": {
+          "publisher": "Skatteetaten",
+          "url": "https://www.skatteetaten.no/"
+        },
+        "license": {
+          "identifier": "Publisher RSS terms; no blanket redistribution grant",
+          "terms_url": "https://www.skatteetaten.no/rss/",
+          "notes": "Use for local reading with visible publisher attribution and a source link. Review item-specific rights; this subscription page does not grant blanket commercial republication rights."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.skatteetaten.no/rss/",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal",
+        "refresh_minutes": 60,
+        "stale_after_minutes": 360,
+        "retention_days": 14
+      },
+      "effective_url": "https://www.skatteetaten.no/rss/presse/pressemeldinger/",
+      "priority": "normal",
+      "refresh_minutes": 60,
+      "retention_days": 14
+    },
+    {
+      "ref": "business/ssb-labour-and-wages",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ssb-labour-and-wages",
+        "name": {
+          "en": "Statistics Norway — labour and wages",
+          "nb": "SSB – arbeid og lønn",
+          "nn": "SSB – arbeid og løn"
+        },
+        "language": "nb",
+        "type": "rss",
+        "url": "https://www.ssb.no/rss/arbeid-og-lonn",
+        "localized_urls": {
+          "en": "https://www.ssb.no/en/rss/arbeid-og-lonn"
+        },
+        "category": "employment-workplace-safety",
+        "attribution": {
+          "publisher": "Statistics Norway",
+          "url": "https://www.ssb.no/arbeid-og-lonn"
+        },
+        "license": {
+          "identifier": "CC-BY-4.0",
+          "terms_url": "https://www.ssb.no/en/diverse/lisens",
+          "notes": "Credit the publisher, link the license, and indicate material changes. Check third-party rights."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.ssb.no/en/diverse/rss",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal",
+        "refresh_minutes": 30,
+        "stale_after_minutes": 120,
+        "retention_days": 30
+      },
+      "effective_url": "https://www.ssb.no/rss/arbeid-og-lonn",
+      "priority": "normal",
+      "refresh_minutes": 30,
+      "retention_days": 14
+    },
+    {
+      "ref": "business/ssb-statistics",
+      "pack": {
+        "id": "business",
+        "version": "0.1.1",
+        "sha256": "104db4bed45d59a2767ab39da5b1f45aa08bb4a421f2dc4765fd353f4860af17"
+      },
+      "pack_languages": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ssb-statistics",
+        "name": {
+          "en": "Statistics Norway — statistics and release calendar",
+          "nb": "SSB – statistikk og publiseringskalender",
+          "nn": "SSB – statistikk og publiseringskalender"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://www.ssb.no/",
+        "category": "economic-indicators",
+        "attribution": {
+          "publisher": "Statistics Norway",
+          "url": "https://www.ssb.no/"
+        },
+        "license": {
+          "identifier": "CC-BY-4.0; check exceptions",
+          "terms_url": "https://www.ssb.no/en/diverse/lisens",
+          "notes": "Link-only in this source record. Follow CC BY 4.0 attribution, license-link, modification notice, confidentiality, and third-party exceptions for any reuse."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.ssb.no/en/diverse/rss",
+          "reviewed_on": "2026-12-05"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://www.ssb.no/",
+      "priority": "normal"
+    },
+    {
+      "ref": "it/ncsc-public-updates",
+      "pack": {
+        "id": "it",
+        "version": "0.1.0",
+        "sha256": "bbe9f81601f3c938f7c1a361b2710fcc473d89d153731655fc4b2d700a080bb4"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "global"
+      },
+      "declared": {
+        "id": "ncsc-public-updates",
+        "name": {
+          "en": "UK National Cyber Security Centre",
+          "nb": "UK National Cyber Security Centre"
+        },
+        "type": "rss",
+        "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+        "category": "cybersecurity",
+        "attribution": {
+          "publisher": "UK National Cyber Security Centre",
+          "url": "https://www.ncsc.gov.uk/information/rss-feeds"
+        },
+        "license": {
+          "identifier": "OGL-UK-3.0",
+          "terms_url": "https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions",
+          "notes": "Acknowledge the source and link the license. Review third-party material and logo exclusions."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.ncsc.gov.uk/information/rss-feeds",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal",
+        "refresh_minutes": 30,
+        "stale_after_minutes": 120,
+        "retention_days": 30
+      },
+      "effective_url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+      "priority": "normal",
+      "refresh_minutes": 30,
+      "retention_days": 14
+    },
+    {
+      "ref": "norway/nsm-advisories-link",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "nsm-advisories-link",
+        "name": {
+          "en": "NSM advisories",
+          "nb": "Varsler fra NSM"
+        },
+        "language": "nb",
+        "type": "manual-link",
+        "url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/",
+        "category": "digital-security",
+        "attribution": {
+          "publisher": "Nasjonal sikkerhetsmyndighet",
+          "url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/"
+        },
+        "license": {
+          "identifier": "Link-only",
+          "terms_url": "https://nsm.no/hold-deg-oppdatert/",
+          "notes": "Open the publisher site directly. No content collection or redistribution."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://nsm.no/hold-deg-oppdatert/",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal"
+      },
+      "effective_url": "https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/",
+      "priority": "normal"
+    },
+    {
+      "ref": "norway/ssb-national-releases",
+      "pack": {
+        "id": "norway",
+        "version": "0.1.1",
+        "sha256": "7ffff36c0a55fb9e8a389c86102a94a3a0370d823c69fd9ddb958007ec952033"
+      },
+      "pack_languages": [
+        "en",
+        "nb"
+      ],
+      "pack_geographic_scope": {
+        "kind": "country",
+        "country": "NO"
+      },
+      "declared": {
+        "id": "ssb-national-releases",
+        "name": {
+          "en": "Statistics Norway — national releases",
+          "nb": "SSB – nasjonale publiseringer"
+        },
+        "language": "nb",
+        "type": "rss",
+        "url": "https://www.ssb.no/rss/",
+        "localized_urls": {
+          "en": "https://www.ssb.no/en/rss/"
+        },
+        "category": "national-statistics",
+        "attribution": {
+          "publisher": "Statistics Norway",
+          "url": "https://www.ssb.no/diverse/rss"
+        },
+        "license": {
+          "identifier": "CC-BY-4.0",
+          "terms_url": "https://www.ssb.no/en/diverse/lisens",
+          "notes": "Credit the publisher, link the license, and indicate material changes. Check third-party rights."
+        },
+        "verification": {
+          "status": "verified",
+          "method": "publisher-documentation",
+          "evidence_url": "https://www.ssb.no/en/diverse/rss",
+          "reviewed_on": "2026-12-04"
+        },
+        "priority": "normal",
+        "refresh_minutes": 30,
+        "stale_after_minutes": 120,
+        "retention_days": 30
+      },
+      "effective_url": "https://www.ssb.no/rss/",
+      "priority": "normal",
+      "refresh_minutes": 30,
+      "retention_days": 14
+    }
+  ]
+}

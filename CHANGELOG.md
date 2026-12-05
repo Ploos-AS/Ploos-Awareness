@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added Business Pack v0.1.1 with three documented publisher RSS feeds,
+  14 direct bookmarks, English/Bokmål/Nynorsk labels, three composed
+  business profiles, and deterministic subscription and provenance exports.
+  The original Business Pack v0.1.0 remains unchanged.
+
 - Added the Church Pack v0.1 with publisher-reviewed public bookmarks, a
   localized Glance view, and deployable Church Norway and Sirdal Church
   profiles. Church records and other sensitive personal information remain

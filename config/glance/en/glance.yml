@@ -1,342 +1,455 @@
 server:
   assets-path: /app/config/assets
-
 theme:
   custom-css-file: /assets/norway.css
-
 branding:
   app-name: Ploos Awareness
   logo-text: Ploos Awareness
-
 pages:
-  - name: Today
-    slug: today
-    columns:
-      - size: small
-        widgets:
-          - type: clock
-            title: Site time
-            hour-format: 24h
-            timezones:
-              - timezone: ${TZ}
-                label: Site time
-          - type: calendar
-            title: Calendar
-            first-day-of-week: monday
-      - size: full
-        widgets:
-          - type: bookmarks
-            title: Start here
-            groups:
-              - links:
-                  - title: FreshRSS subscriptions
-                    url: ${FRESHRSS_URL}
-                  - title: Latest releases from Statistics Norway
-                    url: https://www.ssb.no/en
-          - type: rss
-            title: Latest public updates
-            cache: 30m
-            limit: 8
-            feeds:
-              - title: Statistics Norway (SSB)
-                url: https://www.ssb.no/en/rss/
-              - title: UK National Cyber Security Centre
-                url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
-  - name: News
-    slug: news
-    columns:
-      - size: full
-        widgets:
-          - type: rss
-            title: National updates
-            cache: 30m
-            feeds:
-              - title: Statistics Norway (SSB)
-                url: https://www.ssb.no/en/rss/
-  - name: Local
-    slug: local
-    columns:
-      - size: full
-        widgets:
-          - type: bookmarks
-            title: Municipal updates (Oslo example)
-            groups:
-              - links:
-                  - title: Oslo municipality news and press releases
-                    url: https://aktuelt.oslo.kommune.no/
-  - name: Business
-    slug: business
-    columns:
-      - size: full
-        widgets:
-          - type: rss
-            title: Labour and wages
-            cache: 30m
-            feeds:
-              - title: Statistics Norway (SSB)
-                url: https://www.ssb.no/en/rss/arbeid-og-lonn
-  - name: Technology
-    slug: technology
-    columns:
-      - size: full
-        widgets:
-          - type: rss
-            title: Cybersecurity news and guidance
-            cache: 30m
-            feeds:
-              - title: UK National Cyber Security Centre
-                url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
-  - name: Operational status
-    slug: status
-    columns:
-      - size: full
-        widgets:
-          - type: monitor
-            title: Internal service reachability
-            cache: 1m
-            sites:
-              - title: FreshRSS
-                url: ${FRESHRSS_URL}
-                check-url: http://freshrss/
-              - title: RSS-Bridge
-                url: /status
-                check-url: http://rss-bridge/
-              - title: RSSHub
-                url: /status
-                check-url: http://rsshub:1200/
-  - name: Norway
-    slug: norway
-    head-widgets:
-      - type: html
-        source: |
-          <p>Publisher excerpts. Freshness is unconfirmed. Open the publisher for current information. Follow official emergency notification channels.</p>
-    columns:
-      - size: small
-        widgets:
-          - type: bookmarks
-            title: National news
-            groups:
-              - links:
-                  - title: NRK national news
-                    url: https://www.nrk.no/
-          - type: bookmarks
-            title: Digital security
-            groups:
-              - links:
-                  - title: NSM advisories
-                    url: https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/
-          - type: bookmarks
-            title: Public information
-            groups:
-              - links:
-                  - title: Brønnøysund Register Centre service status
-                    url: https://www.brreg.no/driftsmeldinger/
-                  - title: MET weather warning information
-                    url: https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler
-                  - title: Statens vegvesen traffic service
-                    url: https://www.vegvesen.no/trafikk
-                  - title: Tilskudd.no grants
-                    url: https://tilskudd.lottstift.no/ordninger
-                  - title: Direktoratet for samfunnssikkerhet og beredskap (DSB)
-                    url: https://www.dsb.no/
-      - size: full
-        widgets:
-          - type: rss
-            title: Government announcements
-            css-class: norway-feed
-            style: vertical-list
-            preserve-order: true
-            cache: 30m
-            limit: 6
-            feeds:
-              - title: Regjeringen.no
-                url: https://www.regjeringen.no/no/rss/Rss/2581966/
-          - type: rss
-            title: Business and economy · SSB release calendar
-            css-class: norway-feed
-            style: vertical-list
-            preserve-order: true
-            cache: 60m
-            limit: 6
-            feeds:
-              - title: Statistics Norway
-                url: https://www.ssb.no/en/rss/statkal
-          - type: rss
-            title: National statistics · SSB
-            css-class: norway-feed
-            style: vertical-list
-            preserve-order: true
-            cache: 30m
-            limit: 6
-            feeds:
-              - title: Statistics Norway
-                url: https://www.ssb.no/en/rss/
-          - type: rss
-            title: Preparedness news · DSB
-            css-class: norway-feed
-            style: vertical-list
-            preserve-order: true
-            cache: 60m
-            limit: 6
-            feeds:
-              - title: Direktoratet for samfunnssikkerhet og beredskap
-                url: https://www.dsb.no/rss/rss-dsb---aktuelt/
-          - type: rss
-            title: Regulatory consultations · DSB
-            css-class: norway-feed
-            style: vertical-list
-            preserve-order: true
-            cache: 120m
-            limit: 6
-            feeds:
-              - title: Direktoratet for samfunnssikkerhet og beredskap
-                url: https://www.dsb.no/rss/rss-dsb---horinger/
-  - name: Sirdal
-    slug: sirdal
-    head-widgets:
-      - type: html
-        source: <p>Open the publisher for current information. Select the locality
-          in the relevant service.</p><p>Tonstad · Tjørhom · Sinnes · Suleskard ·
-          Øvre Sirdal</p>
-    columns:
-      - size: full
-        widgets:
-          - type: bookmarks
-            title: Local news
-            groups:
-              - links:
-                  - title: Sirdal municipal news
-                    url: https://www.sirdal.kommune.no/nyhetsarkiv
-                  - title: SirdalMedia · local coverage
-                    url: https://sirdalmedia.no/
-                  - title: Avisen Agder · local coverage
-                    url: https://www.avisenagder.no/sirdal/
-          - type: bookmarks
-            title: Municipal announcements
-            groups:
-              - links:
-                  - title: Sirdal plans and notices
-                    url: https://www.sirdal.kommune.no/kunngjoringer
-          - type: bookmarks
-            title: Regional news
-            groups:
-              - links:
-                  - title: Agder county updates
-                    url: https://agderfk.no/aktuelt/
-                  - title: NRK Sørlandet regional news
-                    url: https://tv.nrk.no/serie/distriktsnyheter-soerlandet
-          - type: bookmarks
-            title: Business opportunities
-            groups:
-              - links:
-                  - title: Sirdalsvekst business support
-                    url: https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst
-                  - title: Sirdal business association
-                    url: https://www.sirdalnaeringsforening.no/
-                  - title: Sirdal grants and funding
-                    url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger
-                  - title: Agder county grants
-                    url: https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/
-      - size: small
-        widgets:
-          - type: bookmarks
-            title: Events
-            groups:
-              - links:
-                  - title: Cinema and cultural events
-                    url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus
-                  - title: Visit Sirdal 365
-                    url: https://visitsirdal365.no/en/
-          - type: bookmarks
-            title: Weather and traffic
-            groups:
-              - links:
-                  - title: MET weather information
-                    url: https://www.met.no/vaer-og-klima
-                  - title: Statens vegvesen traffic map
-                    url: https://www.vegvesen.no/trafikk/hvaskjer
-          - type: bookmarks
-            title: Public preparedness
-            groups:
-              - links:
-                  - title: Sirdal emergency preparedness
-                    url: https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap
-                  - title: Varsom natural hazard warnings
-                    url: https://www.varsom.no/
-  - name: Church
-    slug: church
-    head-widgets:
-    - type: html
-      source: <p>These are direct publisher links. Check each publisher for current information. Ploos Awareness does
-        not measure freshness for bookmarks.</p>
-    columns:
-    - size: full
-      widgets:
-      - type: bookmarks
-        title: Church news
-        groups:
-        - links:
-          - title: National news from the Church of Norway
-            url: https://www.kirken.no/nb-NO/om-kirken/aktuelt/
-      - type: bookmarks
-        title: Diocese of Stavanger
-        groups:
-        - links:
-          - title: Stavanger Diocese news
-            url: https://www.kirken.no/nb-NO/bispedommer/stavanger/aktuelt/
-      - type: bookmarks
-        title: Administration and regulations
-        groups:
-        - links:
-          - title: Church Council papers and decisions
-            url: https://www.kirken.no/nb-NO/om-kirken/slik-styres-kirken/kirkeradet/saksdokumenter-og-vedtak/
-      - type: bookmarks
-        title: Church calendar
-        groups:
-        - links:
-          - title: National church events calendar
-            url: https://skjerikirken.no/
-      - type: bookmarks
-        title: Courses and conferences
-        groups:
-        - links:
-          - title: KA courses and conferences
-            url: https://webportal.ka.no/Course/Main/Course
-      - type: bookmarks
-        title: Grants and deadlines
-        groups:
-        - links:
-          - title: Church grant and support guidance
-            url: https://ressursbanken.kirken.no/nb-NO/stotte/utlysninger_nyheter/om-tilskudd-og-stotte/
-          - title: Church Council grants portal guidance
-            url: https://www.kirken.no/nb-NO/om-kirken/for-medarbeidere/sok-om-stotte/om%20tilskuddsportalen/
-      - type: bookmarks
-        title: Voluntary work
-        groups:
-        - links:
-          - title: Resources for church volunteering
-            url: https://ressursbanken.kirken.no/nb-NO/diakoni/frivillighet/frivillighet%20-%20samleside/
-          - title: Voluntary sector resources
-            url: https://www.frivillighetnorge.no/
-          - title: Diaconal and community resources
-            url: https://ressursbanken.kirken.no/nb-NO/diakoni/
-          - title: Teaching and learning resources
-            url: https://ressursbanken.kirken.no/nb-NO/trosopplaering/
-      - type: bookmarks
-        title: Digitalization and security
-        groups:
-        - links:
-          - title: Digitalization in the Church of Norway
-            url: https://ressursbanken.kirken.no/nb-NO/digitalisering/felleslosninger/digitalisering/
-          - title: Digital safety guidance
-            url: https://ressursbanken.kirken.no/nb-NO/administrasjon/nyheter/2026/digital-dommekraft-holder-deg-og-kirken-trygg/
-      - type: bookmarks
-        title: Resources and tools
-        groups:
-        - links:
-          - title: Kirkepartner public information
-            url: https://www.kirken.no/nb-NO/kirkepartner/om-kirkepartner/
-          - title: Grants for historic church buildings
-            url: https://riksantikvaren.no/tilskudd/oversikt-over-tilskuddsordninger/tilskotsordningar-for-kulturhistorisk-verdfulle-kyrkjer/
-          - title: Church buildings and cultural heritage
-            url: https://ressursbanken.kirken.no/nb-NO/kirkebygg-og-kulturarv/
+- name: Today
+  slug: today
+  columns:
+  - size: small
+    widgets:
+    - type: clock
+      title: Site time
+      hour-format: 24h
+      timezones:
+      - timezone: ${TZ}
+        label: Site time
+    - type: calendar
+      title: Calendar
+      first-day-of-week: monday
+  - size: full
+    widgets:
+    - type: bookmarks
+      title: Start here
+      groups:
+      - links:
+        - title: FreshRSS subscriptions
+          url: ${FRESHRSS_URL}
+        - title: Latest releases from Statistics Norway
+          url: https://www.ssb.no/en
+    - type: rss
+      title: Latest public updates
+      cache: 30m
+      limit: 8
+      feeds:
+      - title: Statistics Norway (SSB)
+        url: https://www.ssb.no/en/rss/
+      - title: UK National Cyber Security Centre
+        url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
+- name: News
+  slug: news
+  columns:
+  - size: full
+    widgets:
+    - type: rss
+      title: National updates
+      cache: 30m
+      feeds:
+      - title: Statistics Norway (SSB)
+        url: https://www.ssb.no/en/rss/
+- name: Local
+  slug: local
+  columns:
+  - size: full
+    widgets:
+    - type: bookmarks
+      title: Municipal updates (Oslo example)
+      groups:
+      - links:
+        - title: Oslo municipality news and press releases
+          url: https://aktuelt.oslo.kommune.no/
+- name: Business
+  slug: business
+  columns:
+  - size: full
+    widgets:
+    - type: rss
+      title: Labour and wages
+      cache: 30m
+      feeds:
+      - title: Statistics Norway (SSB)
+        url: https://www.ssb.no/en/rss/arbeid-og-lonn
+- name: Technology
+  slug: technology
+  columns:
+  - size: full
+    widgets:
+    - type: rss
+      title: Cybersecurity news and guidance
+      cache: 30m
+      feeds:
+      - title: UK National Cyber Security Centre
+        url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
+- name: Operational status
+  slug: status
+  columns:
+  - size: full
+    widgets:
+    - type: monitor
+      title: Internal service reachability
+      cache: 1m
+      sites:
+      - title: FreshRSS
+        url: ${FRESHRSS_URL}
+        check-url: http://freshrss/
+      - title: RSS-Bridge
+        url: /status
+        check-url: http://rss-bridge/
+      - title: RSSHub
+        url: /status
+        check-url: http://rsshub:1200/
+- name: Norway
+  slug: norway
+  head-widgets:
+  - type: html
+    source: '<p>Publisher excerpts. Freshness is unconfirmed. Open the publisher for
+      current information. Follow official emergency notification channels.</p>
+
+      '
+  columns:
+  - size: small
+    widgets:
+    - type: bookmarks
+      title: National news
+      groups:
+      - links:
+        - title: NRK national news
+          url: https://www.nrk.no/
+    - type: bookmarks
+      title: Digital security
+      groups:
+      - links:
+        - title: NSM advisories
+          url: https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/
+    - type: bookmarks
+      title: Public information
+      groups:
+      - links:
+        - title: Brønnøysund Register Centre service status
+          url: https://www.brreg.no/driftsmeldinger/
+        - title: MET weather warning information
+          url: https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler
+        - title: Statens vegvesen traffic service
+          url: https://www.vegvesen.no/trafikk
+        - title: Tilskudd.no grants
+          url: https://tilskudd.lottstift.no/ordninger
+        - title: Direktoratet for samfunnssikkerhet og beredskap (DSB)
+          url: https://www.dsb.no/
+  - size: full
+    widgets:
+    - type: rss
+      title: Government announcements
+      css-class: norway-feed
+      style: vertical-list
+      preserve-order: true
+      cache: 30m
+      limit: 6
+      feeds:
+      - title: Regjeringen.no
+        url: https://www.regjeringen.no/no/rss/Rss/2581966/
+    - type: rss
+      title: Business and economy · SSB release calendar
+      css-class: norway-feed
+      style: vertical-list
+      preserve-order: true
+      cache: 60m
+      limit: 6
+      feeds:
+      - title: Statistics Norway
+        url: https://www.ssb.no/en/rss/statkal
+    - type: rss
+      title: National statistics · SSB
+      css-class: norway-feed
+      style: vertical-list
+      preserve-order: true
+      cache: 30m
+      limit: 6
+      feeds:
+      - title: Statistics Norway
+        url: https://www.ssb.no/en/rss/
+    - type: rss
+      title: Preparedness news · DSB
+      css-class: norway-feed
+      style: vertical-list
+      preserve-order: true
+      cache: 60m
+      limit: 6
+      feeds:
+      - title: Direktoratet for samfunnssikkerhet og beredskap
+        url: https://www.dsb.no/rss/rss-dsb---aktuelt/
+    - type: rss
+      title: Regulatory consultations · DSB
+      css-class: norway-feed
+      style: vertical-list
+      preserve-order: true
+      cache: 120m
+      limit: 6
+      feeds:
+      - title: Direktoratet for samfunnssikkerhet og beredskap
+        url: https://www.dsb.no/rss/rss-dsb---horinger/
+- name: Sirdal
+  slug: sirdal
+  head-widgets:
+  - type: html
+    source: <p>Open the publisher for current information. Select the locality in
+      the relevant service.</p><p>Tonstad · Tjørhom · Sinnes · Suleskard · Øvre Sirdal</p>
+  columns:
+  - size: full
+    widgets:
+    - type: bookmarks
+      title: Local news
+      groups:
+      - links:
+        - title: Sirdal municipal news
+          url: https://www.sirdal.kommune.no/nyhetsarkiv
+        - title: SirdalMedia · local coverage
+          url: https://sirdalmedia.no/
+        - title: Avisen Agder · local coverage
+          url: https://www.avisenagder.no/sirdal/
+    - type: bookmarks
+      title: Municipal announcements
+      groups:
+      - links:
+        - title: Sirdal plans and notices
+          url: https://www.sirdal.kommune.no/kunngjoringer
+    - type: bookmarks
+      title: Regional news
+      groups:
+      - links:
+        - title: Agder county updates
+          url: https://agderfk.no/aktuelt/
+        - title: NRK Sørlandet regional news
+          url: https://tv.nrk.no/serie/distriktsnyheter-soerlandet
+    - type: bookmarks
+      title: Business opportunities
+      groups:
+      - links:
+        - title: Sirdalsvekst business support
+          url: https://www.sirdal.kommune.no/tjenester/naering/sirdalsvekst
+        - title: Sirdal business association
+          url: https://www.sirdalnaeringsforening.no/
+        - title: Sirdal grants and funding
+          url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/lag-og-foreninger/tilskuddsordninger
+        - title: Agder county grants
+          url: https://agderfk.no/vare-tjenester/tilskudd-stipend-og-priser/oversikt-over-tilskuddsordninger/
+  - size: small
+    widgets:
+    - type: bookmarks
+      title: Events
+      groups:
+      - links:
+        - title: Cinema and cultural events
+          url: https://www.sirdal.kommune.no/tjenester/kultur-idrett-og-fritid/kino-og-kulturhus
+        - title: Visit Sirdal 365
+          url: https://visitsirdal365.no/en/
+    - type: bookmarks
+      title: Weather and traffic
+      groups:
+      - links:
+        - title: MET weather information
+          url: https://www.met.no/vaer-og-klima
+        - title: Statens vegvesen traffic map
+          url: https://www.vegvesen.no/trafikk/hvaskjer
+    - type: bookmarks
+      title: Public preparedness
+      groups:
+      - links:
+        - title: Sirdal emergency preparedness
+          url: https://www.sirdal.kommune.no/tjenester/vakttelefoner-og-beredskap
+        - title: Varsom natural hazard warnings
+          url: https://www.varsom.no/
+- name: Church
+  slug: church
+  head-widgets:
+  - type: html
+    source: <p>These are direct publisher links. Check each publisher for current
+      information. Ploos Awareness does not measure freshness for bookmarks.</p>
+  columns:
+  - size: full
+    widgets:
+    - type: bookmarks
+      title: Church news
+      groups:
+      - links:
+        - title: National news from the Church of Norway
+          url: https://www.kirken.no/nb-NO/om-kirken/aktuelt/
+    - type: bookmarks
+      title: Diocese of Stavanger
+      groups:
+      - links:
+        - title: Stavanger Diocese news
+          url: https://www.kirken.no/nb-NO/bispedommer/stavanger/aktuelt/
+    - type: bookmarks
+      title: Administration and regulations
+      groups:
+      - links:
+        - title: Church Council papers and decisions
+          url: https://www.kirken.no/nb-NO/om-kirken/slik-styres-kirken/kirkeradet/saksdokumenter-og-vedtak/
+    - type: bookmarks
+      title: Church calendar
+      groups:
+      - links:
+        - title: National church events calendar
+          url: https://skjerikirken.no/
+    - type: bookmarks
+      title: Courses and conferences
+      groups:
+      - links:
+        - title: KA courses and conferences
+          url: https://webportal.ka.no/Course/Main/Course
+    - type: bookmarks
+      title: Grants and deadlines
+      groups:
+      - links:
+        - title: Church grant and support guidance
+          url: https://ressursbanken.kirken.no/nb-NO/stotte/utlysninger_nyheter/om-tilskudd-og-stotte/
+        - title: Church Council grants portal guidance
+          url: https://www.kirken.no/nb-NO/om-kirken/for-medarbeidere/sok-om-stotte/om%20tilskuddsportalen/
+    - type: bookmarks
+      title: Voluntary work
+      groups:
+      - links:
+        - title: Resources for church volunteering
+          url: https://ressursbanken.kirken.no/nb-NO/diakoni/frivillighet/frivillighet%20-%20samleside/
+        - title: Voluntary sector resources
+          url: https://www.frivillighetnorge.no/
+        - title: Diaconal and community resources
+          url: https://ressursbanken.kirken.no/nb-NO/diakoni/
+        - title: Teaching and learning resources
+          url: https://ressursbanken.kirken.no/nb-NO/trosopplaering/
+    - type: bookmarks
+      title: Digitalization and security
+      groups:
+      - links:
+        - title: Digitalization in the Church of Norway
+          url: https://ressursbanken.kirken.no/nb-NO/digitalisering/felleslosninger/digitalisering/
+        - title: Digital safety guidance
+          url: https://ressursbanken.kirken.no/nb-NO/administrasjon/nyheter/2026/digital-dommekraft-holder-deg-og-kirken-trygg/
+    - type: bookmarks
+      title: Resources and tools
+      groups:
+      - links:
+        - title: Kirkepartner public information
+          url: https://www.kirken.no/nb-NO/kirkepartner/om-kirkepartner/
+        - title: Grants for historic church buildings
+          url: https://riksantikvaren.no/tilskudd/oversikt-over-tilskuddsordninger/tilskotsordningar-for-kulturhistorisk-verdfulle-kyrkjer/
+        - title: Church buildings and cultural heritage
+          url: https://ressursbanken.kirken.no/nb-NO/kirkebygg-og-kulturarv/
+- name: Business awareness
+  slug: business-awareness
+  head-widgets:
+  - type: html
+    source: <p>These are publisher RSS feeds plus direct publisher bookmarks. A feed
+      only shows items returned by its publisher; a missing or stale feed is not current.
+      Bookmarks do not measure freshness. Verify deadlines, eligibility, legal obligations,
+      and urgent guidance with the publisher.</p>
+  columns:
+  - size: full
+    widgets:
+    - type: bookmarks
+      title: Useful business resources · direct publisher links
+      groups:
+      - links:
+        - title: Altinn — start and run a business
+          url: https://info.altinn.no/starte-og-drive/
+        - title: Brønnøysund Register Centre — RSS subscription guidance
+          url: https://www.brreg.no/driftsmeldinger/abonnere-pa-driftsmeldinger-eller-andre-nyheter-rss/
+    - type: rss
+      title: Business news · publisher feeds
+      css-class: business-feed
+      style: vertical-list
+      preserve-order: true
+      cache: 60m
+      limit: 6
+      feeds:
+      - title: Norwegian Tax Administration — news and press releases
+        url: https://www.skatteetaten.no/rss/presse/pressemeldinger/
+    - type: rss
+      title: Tax and accounting · publisher feeds
+      css-class: business-feed
+      style: vertical-list
+      preserve-order: true
+      cache: 60m
+      limit: 6
+      feeds:
+      - title: Norwegian Tax Administration — business tax calendar
+        url: https://www.skatteetaten.no/rss/skattekalender-for-bedrift/
+    - type: rss
+      title: Regulatory updates · publisher feeds
+      css-class: business-feed
+      style: vertical-list
+      preserve-order: true
+      cache: 60m
+      limit: 6
+      feeds:
+      - title: Norwegian Tax Administration — legal statements
+        url: https://www.skatteetaten.no/rss/rettskilder/uttalelser/
+    - type: bookmarks
+      title: Regulatory updates · direct publisher links
+      groups:
+      - links:
+        - title: Government announcements
+          url: https://www.regjeringen.no/no/aktuelt/
+    - type: rss
+      title: Employment and workplace safety · publisher feeds
+      css-class: business-feed
+      style: vertical-list
+      preserve-order: true
+      cache: 60m
+      limit: 6
+      feeds:
+      - title: Statistics Norway — labour and wages
+        url: https://www.ssb.no/en/rss/arbeid-og-lonn
+    - type: bookmarks
+      title: Employment and workplace safety · direct publisher links
+      groups:
+      - links:
+        - title: Norwegian Labour Inspection Authority — news
+          url: https://www.arbeidstilsynet.no/nyheter/
+        - title: NAV — employer information
+          url: https://www.nav.no/arbeidsgiver
+    - type: bookmarks
+      title: Grants and funding · direct publisher links
+      groups:
+      - links:
+        - title: NAV — employer support and schemes
+          url: https://www.nav.no/arbeidsgiver/soknader
+    - type: bookmarks
+      title: Public procurement · direct publisher links
+      groups:
+      - links:
+        - title: Doffin — public procurement notices
+          url: https://www.doffin.no/
+    - type: bookmarks
+      title: Privacy and cybersecurity · direct publisher links
+      groups:
+      - links:
+        - title: Norwegian Data Protection Authority — news
+          url: https://www.datatilsynet.no/aktuelt/
+        - title: National Security Authority — cybersecurity information
+          url: https://nsm.no/
+        - title: NorSIS — cybersecurity guidance
+          url: https://norsis.no/fakta-og-veiledninger/
+    - type: bookmarks
+      title: Economic indicators · direct publisher links
+      groups:
+      - links:
+        - title: Norges Bank — exchange rates and economic information
+          url: https://www.norges-bank.no/tema/Statistikk/Valutakurser/
+        - title: Statistics Norway — statistics and release calendar
+          url: https://www.ssb.no/
+    - type: bookmarks
+      title: Energy · direct publisher links
+      groups:
+      - links:
+        - title: Norwegian Water Resources and Energy Directorate — energy
+          url: https://www.nve.no/energi/
+    - type: bookmarks
+      title: Business development and training · direct publisher links
+      groups:
+      - links:
+        - title: Innovation Norway — business development, funding and courses
+          url: https://www.innovasjonnorge.no/

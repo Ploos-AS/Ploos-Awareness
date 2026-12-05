@@ -1,6 +1,6 @@
 schema_version: '0.1'
 id: sirdal-small-business
-version: 0.1.0
+version: 0.1.1
 status: deployable
 name:
   en: Sirdal Small Business
@@ -16,7 +16,7 @@ packs:
   - id: norway
     version: 0.1.1
   - id: business
-    version: 0.1.0
+    version: 0.1.1
 preferred_language: nb
 timezone: Europe/Oslo
 geographic_scope:
@@ -39,10 +39,27 @@ enabled_categories:
   - sirdal/funding
   - norway/business-economy
   - norway/government-announcements
-  - business/labour-and-wages
+  - business/employment-workplace-safety
+  - business/business-news
+  - business/tax-accounting
+  - business/grants-funding
+  - business/public-procurement
+  - business/privacy-cybersecurity
+  - business/economic-indicators
+  - business/energy
+  - business/training
+  - business/business-development
 dashboard_section_order:
   - sirdal/business-development
   - sirdal/municipal-notices
-  - business/labour-and-wages
+  - business/employment-workplace-safety
+  - business/business-news
+  - business/tax-accounting
+  - business/grants-funding
+  - business/public-procurement
+  - business/privacy-cybersecurity
+  - business/economic-indicators
+  - business/energy
+  - business/training
 notification_preferences:
   enabled: false

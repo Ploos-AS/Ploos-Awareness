@@ -1,10 +1,14 @@
 # Starter awareness packs
 
 The [Norway](starter/norway.yaml), [Business](starter/business.yaml),
-[IT](starter/it.yaml), and [Church](starter/church.yaml) manifests are
-usable starter packs. The Norway, Business, and IT feeds generate
-[starter.opml](starter.opml); the Church Pack contains direct public
-publisher links and adds no automated subscriptions.
+[IT](starter/it.yaml), and [Church](starter/church.yaml) manifests are usable
+starter packs. The Norway, original Business `0.1.0`, and IT feeds generate
+[starter.opml](starter.opml). Business `0.1.1` is stored under
+[starter/releases](starter/releases/business-0.1.1.yaml) so the earlier release
+remains available and profiles can select the expanded version exactly.
+Profile OPML exports include subscriptions from the selected Business release.
+The Church Pack contains direct public publisher links and adds no automated
+subscriptions.
 The endpoints are taken from publisher documentation. The Glance locale
 files use the corresponding SSB language feeds and the original UK NCSC
 feed. No publisher articles are bundled here.
